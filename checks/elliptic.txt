@@ -1,0 +1,9 @@
+EXACT conditional algebra: 21 zero residuals
+reflection, flux reversal, involution, Jacobian, quarter reflection, weight, kernel orders, kernel scale, HS primitive y, HS primitive x, HS original, Liouville jets, duplication, shift, four translates, Jacobi cubic, weight constant, kernel constant, boundary ratio, addition, modulus
+NUMERICAL only: 75 decimal digits, six pairs per parameter
+m = 0.125 c = 2.0005572008145017044 terms = 25 max scaled residual = 3.728e-75
+m = 0.5 c = 2.0150096025416077798 terms = 34 max scaled residual = 4.1e-75
+m = 0.9 c = 2.165289238185484298561 terms = 51 max scaled residual = 2.636e-75
+m = 0.99 c = 2.662724480356894567977 terms = 71 max scaled residual = 3.731e-75
+Tests: scale, reflection, R, s, addition, kernel, signed kernel, wp translates, Liouville, left even, right even
+Neumann flux decay: 8 endpoint ratios within 1e-6 of four

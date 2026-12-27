@@ -1,0 +1,8 @@
+PASS finite checks only, j=0..8, exact integers and rational numbers
+All k coefficients agree: right normal ordering, Laurent Bernoulli mean,
+principal-axis spin interpolation at N=0, weighted radial recurrence.
+All (k,z) coefficients agree for separate even and odd interpolation, z=1-N^2.
+Dimensions N=1..20, 90 unused dimension/degree pairs verified.
+25 strictly positive leading mixed coefficients, 5 exact (A,B) pairs.
+Rejected both mutations: missing 1/(i+1) and reversed Bernoulli B1.
+These diagnostics do not prove general identities or analytic trace statements.
