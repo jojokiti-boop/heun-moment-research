@@ -1,0 +1,1 @@
+All checks passed. 90 parameter/dimension cases, 990 normalized traces, 45 jet matrices, 315 commutators, 5445 jet moments.
