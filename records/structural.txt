@@ -1,0 +1,3 @@
+63 project modules. 599 distinct targets with matching query and axiom lists.
+45 direct Mathlib import roots in cache.sh. Source keyword screen passed.
+These are structural checks. Run check.sh to rebuild and recompute the reports.
