@@ -1,0 +1,842 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb}
+\usepackage[margin=1.15in,includeheadfoot]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Positive mixed coefficients in weighted Heun traces},pdfauthor={}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\diag}{\operatorname{diag}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\title[Positive mixed coefficients in Heun traces]{Positive mixed coefficients in weighted Heun traces}
+\date{Research manuscript RC4 (literature revision), 27 December 2026}
+\subjclass[2020]{Primary 47G10, 33E30. Secondary 11B68, 11J81}
+\keywords{Heun transform, trace ideal, Bernoulli functional, quantum Euler top}
+\begin{abstract}
+We compute the logarithmic coefficient of a family of polynomially weighted Hilbert--Schmidt pairings on the unit interval. We prove that every admissible coefficient in the mixed basis $(k-1)^{j-2h}k^h$ is strictly positive. For positive algebraic $k$, the corresponding trace is rational precisely for $k=1$ and odd $j$, and transcendental otherwise. A triangular change of formal coordinates leads to a recurrence for Bernoulli averages of matrix bands. This proves positivity directly. A separate proof identifies the same coefficient at continued dimension zero of a quantum Euler top. We construct the self-adjoint zero-flux realization from two primitives. A Lean formalization derives the coefficient formula and classification from the zero-flux graph, using a trace defined by continuous extension of finite matrix traces on real and complex Hilbert spaces.
+\end{abstract}
+\maketitle
+
+\section{The trace and its arithmetic}
+Let $k>0$ be real. On real $L^2([0,1],dx)$ consider
+\begin{equation}\label{eq:model}
+ P_k=x(1-x)(1+kx),\quad H_k f=-(P_k f')'+kxf,\quad
+ (K_k f)(x)=\int_0^1\frac{f(y)}{1+kxy}\dd y .
+\end{equation}
+Use the zero-flux realization of Section~\ref{sec:analysis}. For $j\in\Z_{\ge0}$ put
+\[
+ M_j(k)=k\Tr(H_k^j K_k^2).
+\]
+The parameter $k$ in front of the trace belongs to the normalization. The trace uses Lebesgue measure with total mass one.
+\begin{thm}\label{th:main}
+The product defining $M_j$ is everywhere defined and trace class. There is a unique decomposition as functions on $k>0$,
+\begin{equation}\label{eq:main}
+ M_j=A_j+B_j\log(1+k),\quad
+ A_j\in\Q[k,(1+k)^{-1}],\quad B_j\in\Q[k].
+\end{equation}
+In the expansion
+\begin{equation}\label{eq:mixed}
+ B_j(k)=\sum_{h=0}^{\lfloor j/2\rfloor} b_{j,h}(k-1)^{j-2h}k^h
+\end{equation}
+every $b_{j,h}$ is a strictly positive rational number.
+For every positive real algebraic $k$ we have
+\[
+ M_j(k)\in\Q\quad\Longleftrightarrow\quad k=1\ \text{and $j$ odd}.
+\]
+In every other case in this algebraic range $M_j(k)$ is transcendental over $\Q$.
+\end{thm}
+The mixed monomials have distinct lowest powers at $k=0$, with nonzero leading coefficients, so they are independent. To see uniqueness in \eqref{eq:main}, evaluate two candidate pairs at every positive rational $k$. Both rational parts and polynomial values are rational there. The logarithm is transcendental by Hermite--Lindemann \cite{baker}, since its exponential is algebraic and greater than one. Thus both polynomial coefficients agree at infinitely many points. They agree identically, forcing equality of the rational parts as functions. Clearing powers of $1+k$ identifies this function ring with the localization. Uniqueness concerns a functional identity, not a decomposition at an isolated parameter.
+
+\subsection{Setting and scope}
+The kernel belongs to the classical Lambe--Ward family
+\cite[\S31.10(i)]{dlmf}, \cite[\S2.3]{ej}.
+Take the Heun singularity $-1/k$ and parameters
+$\alpha=\beta=\gamma=\delta=\epsilon=1$. The weight is one,
+and $\,{}_2F_1(1,1;1;-kxy)=(1+kxy)^{-1}$ by rational continuation.
+The endpoint conditions are checked below. Valent \cite[\S2, Theorem~1]{val}
+relates Heun functions with different parameter sets by an Euler-type
+integral transform. His spectral problem \cite[\S4, (4.1)--(4.5), (4.13)]{val}
+uses the weight $(1-x)^{-1}$, regularity at zero and vanishing at one. Its
+Heun parameters $(\alpha,\beta;\gamma,\delta,\epsilon)=(1/2,1/2;1,0,1)$
+differ from the all-one parameters here. The multiset of absolute local
+exponent differences is $\{0,0,0,1\}$ rather than $\{0,0,0,0\}$, excluding
+identification by a M\"obius change of variable and a power gauge (at
+nondegenerate parameters). This does not exclude other integral relations.
+The comparison in Section~\ref{sec:analysis} identifies the square of our
+transform with a rescaled instance of Ruijsenaars' positive operator
+\cite{rui}. We make no priority claim for the kernel, commutation or
+spectral mechanism.
+
+The quantum-top trace polynomials, spin reflection and lemniscatic
+vanishing are due to Grosset and Veselov \cite[Theorems 3.1--3.3]{gv}.
+Their local densities \cite[Theorem 4.1]{gv} give a different method of
+computing the same spin traces. Their leading term already implies a
+positivity statement at the highest dimension degree, as explained below.
+Moreover the commutator in Section~\ref{sec:spin} is a specialization of a
+generalized hypervirial identity \cite[(7)--(8)]{sd}.
+
+The question addressed here is which polynomial occurs in the logarithmic
+part of the continuous trace, and why every mixed coefficient at the
+required specialization has strict sign. Sections~3--5 compute it
+directly by a restricted cyclicity rule for Bernoulli averages.
+Section~\ref{sec:spin} identifies it as a particular continued top trace.
+The arguments use no asymptotic conjecture, limit in physical dimension
+or analytic continuation of an infinite matrix trace. We have not
+established exhaustive priority.
+
+\section{From the domain to the diagonal}\label{sec:analysis}
+We first work over the real Hilbert space $X=L^2([0,1],dx;\R)$.
+Write $P=P_k$, $Vf(x)=kxf(x)$ and $\mathcal L u=-(Pu')'+Vu$.
+The following construction fixes the extension at both singular endpoints
+without a spectral assumption. All representatives are taken modulo equality
+almost everywhere. Limits of a flux always refer to its locally absolutely
+continuous representative.
+
+\subsection{The full graph}
+\begin{lem}\label{lem:domain}
+There is a densely defined closed self-adjoint operator $H_k$ whose graph
+consists exactly of the pairs $f,g\in X$ for which there are
+$u,F\in AC_{\rm loc}(0,1)$ satisfying
+\[
+ u=f,\qquad F=P u',\qquad F'=Vf-g\quad\text{a.e.},\qquad
+ F(0+)=F(1-)=0.
+\]
+Every such $u$ extends absolutely continuously to $[0,1]$.
+\end{lem}
+\begin{proof}
+For $w\in X$ let $Q_w(x)=\int_0^x w(t)\dd t$.
+Write $X_0=\{w\in X:Q_w(1)=0\}$. For $w\in X_0$ set
+\[
+ Jw(x)=\int_0^x Q_w(s)/P(s)\dd s .
+\]
+Indeed $|Q_w(x)|\le\|w\|_2\min(\sqrt{x},\sqrt{1-x})$, by integrating
+from either end. On the left half the quotient in absolute value is
+at most $2\|w\|_2/\sqrt{x}$ and on the right at most
+$2\|w\|_2/\sqrt{1-x}$. Endpoint values of this quotient play no role.
+Thus $Jw$ is absolutely continuous on $[0,1]$.
+
+With $w=Vf-g$, the graph conditions are equivalent to
+\begin{equation*}
+ w\in X_0,\qquad f=c\,\mathbf 1+Jw \quad\text{for some }c\in\R. \tag{G}
+\end{equation*}
+In fact $F-Q_w$ has derivative zero almost everywhere on each compact
+interior interval, hence is constant on the connected interior. The left
+limit fixes the constant and the right limit forces $w\in X_0$.
+Applying the same argument to $u-Jw$ gives (G). Conversely choose the
+representatives $c+Jw,Q_w$ and apply the fundamental theorem of calculus.
+In particular no extra condition on $u(0),u(1)$ is imposed.
+
+Let $\mathcal G$ denote (G). It is linear and single valued. Indeed if
+$Jw$ is constant almost everywhere it is constant everywhere by continuity.
+Then $Q_w=0$ almost everywhere in the interior, so everywhere by continuity,
+and $w=0$ almost everywhere. For $t,w\in X_0$ integration by parts gives
+\[
+ \langle t,Jw\rangle=-\int_0^1 Q_tQ_w/P\dd x=\langle Jt,w\rangle .
+\]
+The products are integrable by the preceding bounds and both endpoint
+terms vanish. We claim
+\[
+ (f,g)\in\mathcal G
+ \quad\Longleftrightarrow\quad
+ \langle b,f\rangle=\langle a,g\rangle\quad
+ \text{for every }(a,b)\in\mathcal G .
+\]
+In fact each test pair has $t=Va-b\in X_0$ and $a=d\,\mathbf1+Jt$.
+The test reads $\langle t,f\rangle=\langle a,w\rangle$, by symmetry of
+$V$. The forward implication follows from the integral identity.
+Conversely the test $(\mathbf1,V\mathbf1)$ forces $w\in X_0$.
+Now use $(Jt,VJt-t)$ for every $t\in X_0$. We find
+$f-Jw\perp X_0$, giving (G).
+
+If $g$ annihilates the first projection of $\mathcal G$, this criterion
+puts $(0,g)$ in $\mathcal G$, so $g=0$. The domain is therefore dense
+and the right side is exactly membership in the adjoint graph. This
+proves self-adjointness and hence closedness.
+\end{proof}
+
+\subsection{A comparison with the form realization}
+For clarity we also identify the usual closed-form realization. This
+comparison supplies ordering and estimates for the spectrum. None is
+needed to pass from the integral operator to the trace. The form is
+\[
+ \mathfrak h(f,g)=\int_0^1(P f'g'+kxfg)\dd x,\qquad
+ \mathcal V=\{f\in X\cap AC_{\rm loc}(0,1):\sqrt P f'\in X\}.
+\]
+It is dense by interior test functions and closed by taking limits of
+$f,\sqrt P f'$ in $X$ and identifying the weak derivative on each compact
+interior interval. With $\|f\|_{\mathcal V}^2=\|f\|_2^2+\mathfrak h(f,f)$,
+integration from $1/2$, the interior trace inequality and Cauchy--Schwarz give
+\[
+ |f(x)|\le C_k\|f\|_{\mathcal V}
+ \left(1+\sqrt{|\log(x(1-x))|}\right).
+\]
+Indeed one bounds $\int |f'|$ on the intervening interval by the weighted
+energy norm times the square root of the integral of $1/P$ there.
+Uniform control of the two $L^2$ tails and compactness on each interior
+interval give compact embedding. For a graph pair of Lemma~\ref{lem:domain},
+$F=Q_w$ gives $\int F^2/P<\infty$, so $u\in\mathcal V$.
+The bound just proved implies $Fv\to0$ at both ends for every
+$v\in\mathcal V$. Integrating by parts yields
+$\mathfrak h(u,v)=\langle g,v\rangle$. The self-adjoint operator of the
+closed form \cite[Ch.~VI, \S2]{kato} therefore extends $H_k$ and equals
+it by self-adjointness.
+
+Consequently the resolvent is compact. The potential gives strict
+positivity on each nonzero eigenfunction. For a fixed eigenvalue the
+weighted Wronskian is constant and vanishes at the left endpoint.
+Interior uniqueness for the first-order system in $(u,F)$ gives simplicity.
+Since $x(1-x)\le P\le(1+k)x(1-x)$, the comparison form with leading
+coefficient $x(1-x)$ and zero potential has the same domain. The shifted
+Legendre polynomials are its complete eigenbasis by their differential
+equation, vanishing flux and polynomial density. In fact
+$0<\lambda_0<\lambda_1<\cdots$ and $\lambda_n>n(n+1)$.
+To see the strict bound, choose a nonzero combination $f$ of the first
+$n+1$ normalized Heun eigenvectors orthogonal to all Legendre modes
+below $n$. For normalized Legendre modes $E_i$ of positive degree,
+$\sqrt{x(1-x)} E_i'/\sqrt{i(i+1)}$ are orthonormal by integration by
+parts. Testing against $\sqrt{x(1-x)}f'$ and using Bessel and Parseval
+gives
+\[
+ n(n+1)\|f\|^2\le\int_0^1 x(1-x)|f'|^2\dd x
+ <\mathfrak h(f,f)\le\lambda_n\|f\|^2,
+\]
+since $\int kx |f|^2>0$. This includes $n=0$.
+
+\subsection{The regular graph}
+Here is a regular domain sufficient for the trace. For $f,g\in L^2$ impose the relation $\mathcal R_k(f,g)$ if there is a representative $u$ defined near $[0,1]$, differentiable at each point of $[0,1]$, with $P u'$ differentiable there, $(P u')'$ continuous there and $g=\mathcal L u$ almost everywhere. This is single valued. Continuous representatives agreeing almost everywhere agree everywhere, and their derivatives on the open interval agree. In the interior, $u'=(Pu')/P$ is continuous. Both boundary fluxes vanish since $P=0$ there. Thus $\mathcal R_k$ is contained in the graph in Lemma~\ref{lem:domain}. The definition makes no assertion of equality of domains.
+
+Put $h(x,y)=(1+kxy)^{-1}$ and $a_j(x,y)=\mathcal L_x^j h(x,y)$. All derivatives of fixed order in $x$ are uniformly bounded on a slightly enlarged $x$-interval times $[0,1]$, since the denominator stays away from zero there. Let $T_j$ be the integral operator with kernel $a_j$. For $f\in L^2$, the $m$th differentiated integrand is bounded by $C_{j,m,k}|f(y)|\in L^1$. Dominated differentiation, also for the flux, gives a smooth representative of $T_j f$ satisfying $\mathcal R_k(T_j f,T_{j+1} f)$. It follows by induction that
+\begin{equation}\label{eq:graph}
+ T_0=K_k,\qquad T_j=H_k^j K_k,\qquad
+ \mathcal R_k^j(K_k^2 f,g)\ \Longleftrightarrow\ g=T_jK_k f
+\end{equation}
+where the power of the relation is composition, with equality at zero. In particular no unbounded operator is moved across a trace.
+
+\subsection{Natural powers and commutation}
+We define the power on its natural domain. Its graph is the identity
+relation at order zero. At order $j+1$ a pair $(f,g)$ belongs precisely
+when some $t$ satisfies $(f,t)\in\operatorname{graph}(H_k^j)$ and
+$(t,g)\in\operatorname{graph}(H_k)$. Composition preserves linearity
+and single-valuedness. The preceding regular steps give, for every $f\in X$,
+\[
+ (K_kf,T_jf)\in\operatorname{graph}(H_k^j),\qquad
+ (K_k^2f,T_jK_kf)\in\operatorname{graph}(H_k^j).
+\]
+In particular, the entire range of $K_k^2$ is in the required domain
+\emph{before} we regard the product as an everywhere defined map.
+Its boundedness follows from the bounded factors $T_j,K_k$. This is the
+only use of the unbounded realization required in the trace computation.
+
+Direct differentiation gives
+\[
+ \mathcal L_x h=\frac{k[(x+y)(1-kxy)+2(k-1)xy]}{(1+kxy)^3}
+ =\mathcal L_y h .
+\]
+Both $K_k$ and $T_1$ are therefore symmetric bounded operators.
+If $(f,g)\in\operatorname{graph}(H_k)$, then for every $x\in X$,
+\[
+ \langle x,K_kg\rangle=\langle K_kx,g\rangle
+ =\langle T_1x,f\rangle=\langle x,T_1 f\rangle .
+\]
+Hence $K_kg=T_1f=H_kK_kf$. Applying this identity to every step in
+a power graph shows $K_kD(H_k^j)\subset D(H_k^j)$ and
+$H_k^jK_kf=K_kH_k^jf$ for $f\in D(H_k^j)$. No action of $H_k^j$ on
+arbitrary data is inferred. In particular $K_k T_1=T_1 K_k$ on $X$.
+
+\subsection{A basis constructed from the bounded operators}
+We give a proof independent of the form comparison. The image of the
+unit ball under $K_k$ has continuous representatives uniformly bounded
+and equicontinuous by norm continuity of $x\mapsto h(x,\cdot)$ in $X$.
+Arzel\`a--Ascoli and the continuous inclusion into $X$ give compactness.
+If $K_k f=0$, the continuous representative is zero on $[0,1]$.
+For each $m\ge0$, differentiating on the interior and taking the limit
+at zero gives $(-k)^m m!\int_0^1 y^m f(y)\dd y=0$ by the same majorant
+argument as above. Polynomial density yields $f=0$.
+
+The compact spectral theorem for $K_k$ thus gives a complete orthogonal
+sum of finite-dimensional nonzero-eigenvalue spaces. Each is invariant
+under $T_1$. Diagonalize its symmetric restriction there to obtain an
+orthonormal basis $(e_n)$ with $K_ke_n=\kappa_n e_n$,
+$T_1e_n=\beta_n e_n$, $\kappa_n\ne0$. Since
+$(K_ke_n,T_1e_n)$ belongs to the graph, so does
+$(e_n,\lambda_n e_n)$ with $\lambda_n=\beta_n/\kappa_n$.
+The index set is countable by separability. This proof needs no
+ordering or simplicity. For $f_n=\langle e_n,f\rangle$ one has
+\[
+ \begin{aligned}
+ (f,g)\in\operatorname{graph}(H_k)&\iff g_n=\lambda_n f_n\quad\text{for all }n,\\
+ f\in D(H_k)&\iff \sum_n|\lambda_n f_n|^2<\infty,\qquad
+ H_kf=\sum_n\lambda_n f_n e_n\quad(f\in D(H_k)).
+ \end{aligned}
+\]
+For the reverse graph implication, test against any graph pair $(a,b)$.
+The forward implication, from symmetry, gives $b_n=\lambda_n a_n$,
+so Parseval gives $\langle b,f\rangle=\langle a,g\rangle$.
+Use the adjoint criterion of Lemma~\ref{lem:domain}. The domain test
+and vector series follow by the Hilbert basis isometry. Finally the
+power graph gives $H_k^j K_k^2 e_n=\lambda_n^j\kappa_n^2 e_n$.
+
+\subsection{The trace norm and the finite matrix trace}
+Here is the exact trace convention used in the formalization. Work over
+$\R$ or $\mathbb C$, with inner products linear in the second slot.
+For a bounded operator $T$ define
+\[
+ \|T\|_1=\sup_{u,v}\sum_{i=1}^n |\langle v_i,Tu_i\rangle|,
+\]
+where $u,v$ run over two orthonormal lists of the same arbitrary finite
+length, including length zero. Finiteness is required before treating
+this as a real number. The definition bounds the operator norm by
+one-element tests. In fact finite norm forces compactness. Otherwise choose
+$\delta>0$ below the distance from $T$ to the finite-rank operators.
+Given earlier unit vectors $u_j$, let $P_*$ project onto the finite span
+of $u_j,T^*Tu_j$. Since $\|T(I-P_*)\|>\delta$, choose a unit $u_i$
+in the orthogonal complement with $\|Tu_i\|>\delta$. The $u_i$ are
+orthonormal and so are $Tu_i/\|Tu_i\|$. These tests exceed $n\delta$
+for arbitrary $n$, a contradiction. For compact $T$ the norm is the usual sum of singular
+values. Indeed, testing on finite pieces of the left and right singular
+systems gives the lower bound. The reverse bound follows by expanding
+in singular vectors and using the rank-one estimate below. All operators
+for which we use this identification are compact, being operator-norm
+limits of finite-rank sums. For a diagonal operator the same argument
+uses just its own basis and gives the sum of the absolute eigenvalues.
+
+Put $(x\otimes y)f=x\langle y,f\rangle$. Cauchy--Schwarz and Bessel
+give
+\[
+ \sum_i|\langle v_i,(x\otimes y)u_i\rangle|
+ \le\Big(\sum_i|\langle v_i,x\rangle|^2\Big)^{1/2}
+    \Big(\sum_i|\langle u_i,y\rangle|^2\Big)^{1/2}\le\|x\|\|y\|.
+\]
+Equality of the supremum with the norm product follows from the operator
+norm. Suppose $T=\sum_i x_i\otimes y_i$ in operator norm and
+$b=\sum_i\|x_i\|\|y_i\|<\infty$. For $T_F$ the sum over a finite set $F$,
+\[
+ \|T\|_1\le b,\qquad
+ \|T-T_F\|_1\le b-\sum_{i\in F}\|x_i\|\|y_i\| .
+\]
+Indeed, fix the two lists, apply the estimate to finite tails, take
+the operator-norm limit for this fixed test and only then the supremum.
+This proves trace-norm convergence without presupposing completeness
+of a trace ideal.
+
+For $S=\sum_{i=1}^n x_i\otimes y_i=XY$, where $X$ has columns $x_i$
+and $Yf=(\langle y_i,f\rangle)_i$, use the finite matrix trace
+$\operatorname{tr}(YX)=\sum_i\langle y_i,x_i\rangle$.
+Define the trace graph by simultaneous approximation of an operator
+and a scalar by such pairs in trace norm and absolute value. For every
+Hilbert basis $e$, finite diagonal tests give absolute convergence of
+$D_e(T)=\sum_i\langle e_i,Te_i\rangle$ when $\|T\|_1<\infty$.
+In particular $|D_e(T)-D_e(S)|\le\|T-S\|_1$.
+Parseval gives $D_e(XY)=\operatorname{tr}(YX)$, also for redundant
+factorizations. Thus every pair in the trace graph has scalar $D_e(T)$,
+proving uniqueness, basis independence and trace continuity.
+For the displayed nuclear expansion its scalar is
+$\sum_i\langle y_i,x_i\rangle$ by the same tail bound. In particular the singular expansion supplies such a pair for every
+operator of finite norm. This construction is the usual continuous extension of the finite-rank trace. In particular
+a convergent diagonal in one chosen basis is never used as a criterion
+for trace class.
+
+\subsection{Application to the product}
+On the real space, Parseval followed by Tonelli gives
+$\sum_i\|T_j e_i\|^2=\iint |a_j|^2<\infty$ for every orthonormal basis.
+Hence
+\[
+ T_jK_k=\sum_i(T_j e_i)\otimes(K_k e_i),\qquad
+ \sum_i\|T_j e_i\|\,\|K_k e_i\|<\infty .
+\]
+The norm products are summable by Cauchy--Schwarz, giving operator-norm
+convergence. Acting on a vector identifies the limit from the basis
+expansion of $K_k f$ and symmetry of $K_k$. The preceding argument
+now gives convergence in trace norm. Over complex $L^2$ take the
+same real basis lifted to complex scalars. Completeness follows by
+separating real and imaginary parts. The complex differential graph
+is exactly the componentwise extension of the real graph by local
+absolute continuity and the two flux limits. The adjoint test on both
+parts gives self-adjointness, and the kernel acts componentwise.
+The lifted rank-one sums converge with the same norm bounds and scalar,
+so the complex trace equals the real trace in every complex basis.
+
+Returning to the real basis, the trace is $\sum_i\langle K_k e_i,T_j e_i\rangle$. For each $x$ the sum of the absolute products of the Fourier coefficients of the two rows is bounded by $\|a_j(x,\cdot)\|_2\|h(x,\cdot)\|_2$, uniformly bounded in $x$. Integrating Parseval now gives
+\begin{equation}\label{eq:HS}
+ M_j(k)= k\sum_n\lambda_n^j\kappa_n^2
+       = k\int_0^1\int_0^1 a_j(x,t)h(t,x)\dd t\dd x .
+\end{equation}
+The simultaneous eigenbasis is needed only for the first expression on the right.
+
+Put $v=1+kx,\ w=1+ky$. Then $k\,dx=dv$ and $k^2P_k(x)=v(v-1)(1+k-v)$. In these variables $H_k$ is represented by
+\[
+ L=-\partial_v[v(v-1)(k+1-v)\partial_v]+v-1 .
+\]
+With $h_0(t,v)=(1+(v-1)t)^{-1}$, the kernel of $K_k^2$ in the original measure is
+\[
+ F(v,w)=\int_0^1 h_0(t,v)h_0(t,w)\dd t
+       =\frac{\log v-\log w}{v-w}\quad(v\ne w)
+\]
+by partial fractions. Thus $M_j=\int_1^{1+k}(L_v^j F)(v,v)\dd v$. Here $w$ is fixed throughout differentiation. On compact subintervals of $v,w>0$ all denominators are bounded below by a positive constant. The $i$th derivative of $h_0$ is $(-1)^ii!t^i h_0^{i+1}$, so dominated differentiation is valid at every order. At $w=v$ substitute $s=t/(1+(v-1)t)$ in the resulting integral. This gives
+\[
+ (\partial_v^i F)(v,v)=(-1)^ii!\int_0^{1/v}s^i\dd s
+       =\frac{(-1)^ii!}{i+1}v^{-1-i}.
+\]
+Write $L^j=\sum_{r,i}d_{r,i}v^r\partial_v^i$ by repeated use of Leibniz's rule. Starting at $d_{0,0}=1$, the coefficients are in $\Z[k]$, of degree at most $j$ in $k$. The derivative order is at most $2j$ and the sum is finite. Integration of $v^{r-i-1}$ gives
+\begin{equation}\label{eq:AB}
+\begin{split}
+ B_j(k)&=\sum_{i=0}^{2j}d_{i,i}\frac{(-1)^ii!}{i+1},\\
+ A_j(k)&=\sum_{r\ne i}d_{r,i}\frac{(-1)^ii!}{i+1}\,
+ \frac{(1+k)^{r-i}-1}{r-i}.
+\end{split}
+\end{equation}
+In particular $B_0=1,\ B_1=(k-1)/3,\ B_2=(2k^2-3k+2)/15$.
+
+
+For example, $M_0=\log(1+k)$ and $3M_1=k+(k-1)\log(1+k)$. These checks fix the prefactor and the orientation of the logarithm.
+\subsection{How much of the operator pair is classical?}
+We give a precise comparison to guard against attributing the spectral
+mechanism to the weighted trace formula. It is independent of the proof in
+Sections~3--5. Reflect $x\mapsto1-x$ by $R$, set $m=k/(1+k)$,
+$p=x(1-x)(1-mx)$, let $\mathcal H f=-(pf')'-mxf$ with zero flux, and write
+$L_m$ for the transform with kernel $(1-mxy)^{-1}$.
+For $\sigma(x)=(1-x)/(1-mx)$ set
+$Uf(x)=\sqrt{1-m}\,f(\sigma(x))/(1-mx)$. This is a unitary involution
+by the Jacobian. Direct substitution, including the boundary fluxes, gives
+\[
+ R H_k R=(1+k)\mathcal H+k,\quad
+ R K_k R=\sqrt{1-m}\,L_mU,\quad
+ UL_m=L_mU,\quad R K_k^2 R=(1-m)L_m^2 .
+\]
+Indeed both orders in the middle product have kernel
+$\sqrt{1-m}/(1-m(x+y-xy))$. Dropping $U$ before squaring would
+change the sign information in the original transform.
+
+Use Jacobi functions with modulus $\sqrt m$ and complete quarter periods
+$K,K'$. Set $X(z)=\operatorname{sn}^2(z,\sqrt m)$ and
+$Jf(z)=\sqrt{X'(z)}f(X(z))$ on $(0,K)$. This is unitary since
+$X'=2\sqrt{p(X)}$. In Ruijsenaars' notation \cite[(1.1)--(1.17)]{rui},
+take $\pi/(2r)=K$, $\alpha/2=K'$ and
+$g=(1/2,1/2,1/2,1/2)$. Then $g'=g$, $s_g=1$.
+For some constant $c_m>0$ we have
+\[
+ I(g)=c_m JL_mJ^{-1},\qquad
+ JRH_kRJ^{-1}=\tfrac{1+k}{4}H(g)+\tfrac{k-1}{3}I .
+\]
+Here $I(g)$ is the integral operator of \cite{rui} and $I$ on the
+right is the identity. To check the first formula, write
+$\theta_a(z)$ for $\theta_a(rz,\exp(-\pi K'/K))$ in this paragraph.
+Ruijsenaars' $R(z)$ and $s(z)$ are positive constant multiples of
+$\theta_4(z)$ and $\theta_1(z)$ respectively on $(0,K)$.
+By \cite[(1.13)]{rui}, $w(g;z)$ is proportional to
+$\theta_1(z)\theta_2(z)\theta_3(z)\theta_4(z)$, hence to
+$X'(z)\theta_4(z)^4$. The addition identity gives
+\[
+ \theta_4(0)^2\theta_4(z+t)\theta_4(z-t)
+ =\theta_4(z)^2\theta_4(t)^2(1-mX(z)X(t)).
+\]
+These formulas follow from \cite[\S\S20.5, 20.7, 22.2, 23.6]{dlmf},
+in particular (20.7.2), (20.7.3), (20.7.5) and (20.7.9).
+They give the transformed kernel up to the asserted scalar.
+Its scale is fixed without a theta convention by
+$c_m^2=m\|I(g)\|_{\rm HS}^2/[-\log(1-m)]$, since integration gives
+$\|L_m\|_{\rm HS}^2=-\log(1-m)/m$.
+
+For example at order zero the normalization gives
+$m\|L_m\|_{\rm HS}^2=-\log(1-m)=\log(1+k)$.
+Also $JUJ^{-1}h(z)=h(K-z)$ since
+$p(\sigma)=\sigma'^2p$ and $\sigma$ exchanges the endpoints.
+
+For the second formula use $\wp$ with half-periods $K,iK'$.
+Writing $x=X(z)$, direct conjugation gives
+\[
+ 4J\mathcal H J^{-1}
+ =-\partial_z^2 +p''(x)-\frac{p'(x)^2}{4p(x)}-4mx
+ =-\partial_z^2-\wp(2z)-\tfrac43(1+m).
+\]
+For the last equality substitute $\wp(z)=1/x-(1+m)/3$ in
+$\wp(2z)=-2\wp(z)+(\wp''(z)/(2\wp'(z)))^2$.
+Summing the four half-period translates of $\wp$ gives $4\wp(2z)$
+by cancellation of poles and comparison of the constants at zero.
+This identifies $H(g)$. To check the extension, the core of
+\cite[(2.7)--(2.8), Lemma 2.3]{rui} consists here of
+$\sqrt{s(z)s(K-z)}$ times $C^2$ functions with zero endpoint derivatives.
+After division by $\sqrt{X'}$ the prefactor is smooth, nonzero and even
+at both ends, by the theta identities above. Thus $p f'$ in the $x$
+coordinate tends to zero, since it equals $X'/4$ times the $z$ derivative
+of the quotient. The differential expression is in $L^2$ by the core
+property and conjugation. Inclusion on this core and self-adjointness on
+both sides prove equality.
+
+In particular Ruijsenaars' $T(g)=I(g)I(g)^*$ already supplies the positive
+operator corresponding to $K_k^2$, up to scale and unitary equivalence.
+The joint spectral framework in \cite[Theorem 2.4]{rui} applies.
+The comparison alone gives no evaluation of the positive-order moments with the
+specified affine shift and prefactor, or of their logarithmic coefficients.
+
+\section{From normal order to polynomial bands}
+For arbitrary $a,b$ use the polynomial extension
+$C_j(a,b)=\sum_{h=0}^j ([k^h]B_j(k))a^h b^{j-h}$.
+In particular $b=0$ and nonprimitive pairs make sense in polynomial
+identities. Define $\B(n^r)=\mathsf B_r$ by $z/(e^z-1)=\sum_{r\ge0}\mathsf B_r z^r/r!$.
+In particular $\mathsf B_1=-1/2$. Applying $\B$ to $(1+z)^n$ and to $(e^z-1)e^{zn}$ gives, respectively,
+\begin{equation}\label{eq:diff}
+ \B(n^{\underline i})=\frac{(-1)^ii!}{i+1},\qquad
+ \B(D(n+1)-D(n))=D'(0)
+\end{equation}
+for falling factorials and polynomials $D$. On finite-band matrices with polynomial entries along each diagonal, indexed by $\Z$, put $\tau(A)=\B(A_{nn})$. These matrices act formally on Laurent monomials. No operator trace on this space is intended.
+
+\begin{lem}\label{lem:cyc}
+With row index first, put
+\begin{equation}\label{eq:T}
+ T=T(a,b):\ e_n\longmapsto
+ a(n+1)^2e_{n+1}+(b-a)n(n+1)e_n-bn^2e_{n-1}.
+\end{equation}
+Then $C_j(a,b)=\tau(T^j)$ and $\tau([T,A])=0$ for every matrix $A$ of the above kind.
+\end{lem}
+\begin{proof}
+For any tridiagonal $S$, $[S,A]_{nn}=D(n+1)-D(n)$ with
+\[
+ D(n)=S_{n-1,n}A_{n,n-1}-A_{n-1,n}S_{n,n-1}.
+\]
+For $S=T$ the polynomial $D$ is divisible by $n^2$, proving cyclicity by \eqref{eq:diff}. We also need a change of coordinates. In the $v$ basis, \eqref{eq:AB} and \eqref{eq:diff} give $B_j=\tau(L^j)$ since the diagonal of $v^r\partial_v^i$ is $\mathbf1_{r=i} n^{\underline i}$. Write $L_t$ for the expression with $v=u+t$ in the $u$ basis. Then $\partial_t L_t^j=[\partial_u,L_t^j]$. For this commutator $D(n)=n(L_t^j)_{n,n-1}$. The operator $L_t$ raises by at most one and its raising entry stays $(n+1)^2$, even though downward steps of length two may now occur. No path from $-1$ to $0$ contributes, so $D'(0)=0$. In particular $D'(0)=(L_t^j)_{0,-1}$.
+Thus $\tau(L_t^j)$ is constant in $t$. Scaling the variable leaves each diagonal unchanged. Taking $t=1$ and $u=kx$ gives the result by the direct formula
+\begin{equation}\label{eq:mon}
+ \mathcal L x^n=k(n+1)^2 x^{n+1}+(1-k)n(n+1)x^n-n^2x^{n-1}.
+\end{equation}
+Initially $k>0$. Both sides are polynomials in $k$, and homogeneous extension gives the two-parameter identity, including $b=0$.
+\end{proof}
+
+
+For clarity, both substitutions behind \eqref{eq:diff} are coefficientwise in formal series. The first gives $\B((1+z)^n)=\log(1+z)/z$, by substituting $\log(1+z)$ for the exponential parameter. The second gives $\B((e^z-1)e^{zn})=z$. In the translation argument, differentiation of the coefficients of the differential expression is the commutator with $\partial_u$, as seen on each monomial of the normal ordering. This avoids expanding an infinite Laurent tail at a translated origin.
+
+\begin{lem}[A restricted cyclic rule]\label{lem:slide}
+Allow bands with arbitrarily large upward shifts but a uniform finite bound on downward shifts, with polynomial entries on each band. Suppose every band lowering by $r>0$ has coefficient divisible by $(n-i)^2$ for $0\le i<r$ as a polynomial of its input $n$. Such matrices form an algebra, and $\tau(AB)=\tau(BA)$ in this algebra.
+\end{lem}
+\begin{proof}
+For a fixed output shift there are only finitely many pairs of shifts adding to it. In a two-step path of net drop $r$, started at $i$ with $0\le i<r$, at least one step crosses from a nonnegative integer to a negative one. The factor for that step contains $(n-i)^2$. This proves closure. For a polynomial $Q$ with these double zeros,
+\[
+ \B(Q(n+r))-\B(Q(n))=\sum_{i=0}^{r-1} Q'(i)=0 .
+\]
+A diagonal product of opposite shifts, first down by $r$ and then up by $r$, has precisely this property. Its reversed product is $Q(n+r)$. The shift-zero terms commute, proving the assertion.
+\end{proof}
+Without the crossing condition the assertion is false. For $Ue_n=e_{n+1}$ and $De_n=ne_{n-1}$ we have $[D,U]=1$ and $\tau(1)=1$. Normalized substitutions $f(x)\mapsto H(w)f(wy(w))$ with $H(0)=y(0)=1$ are triangular with only nonnegative shifts of the exponent. Indeed $[w^\ell]H(w)y(w)^n$ is polynomial in $n$ by the finite binomial expansion through $\ell$, also for negative integers. The inverse has the same shift restriction and polynomial bands by the unit diagonal recursion, or by the coefficientwise geometric series.
+
+\section{A regular formal coordinate}\label{sec:coordinate}
+Write $d=k-1$, $e=k$, $u=d^2/3+e$, $v=2d^3/27+de/3$, $\Pi(T)=T^3-uT-v$. The symbols $v,w$ are now independent of the integral coordinates in Section~\ref{sec:analysis}. Define
+\begin{equation}\label{eq:wp}
+ c_1=u/5,\quad c_2=v/7,\quad
+ c_\ell=\frac{6\sum_{i+h=\ell-1,\ i,h\ge1}c_i c_h}{(2\ell)(2\ell-1)-12}\quad(\ell\ge3)
+\end{equation}
+and put $v_0=d/3$, $v_\ell=4^{\ell-1}c_\ell$ for $\ell\ge1$, $V=\sum_{\ell\ge0}v_\ell w^\ell$. The following computation is in $\R[[w]]$.
+\begin{lem}\label{lem:gauge}
+After the sign change $x\mapsto-x$, $T(k,1)$ is conjugate by a normalized substitution to
+\[
+ \mathcal D=w\partial_w^2+\partial_w+V(w).
+\]
+Consequently $B_j(k)=\tau(\mathcal D^j)$ for all $j$.
+\end{lem}
+\begin{proof}
+We give the details of the coefficient identification, including a singular index in the recurrence. Let $T$ in this proof denote the coordinate solving
+\[
+ 2wT''+T'=3T^2-u,\quad T(0)=-d/3 .
+\]
+The coefficient of $T_{n+1}$ in the equation of order $n$ is $(n+1)(2n+1)$. Thus $T'(0)=-e\ne0$. Differentiation and the constant term show that $wT'^2=\Pi(T)$. Write $P=\Pi(T)$, $Q=3T^2-u$, $A=Q^2-8TP$ and $B=-8P^2+12TPQ-Q^3$. Put $F=A/T'^2$, so $FP=wA$ and $F(0)=1$. Regarding $P,A$ as polynomials of $T$ gives $A_T P-AQ=B$. Direct multiplication gives
+\[
+ B^2=A^3-16u AP^2-64vP^3 .
+\]
+Indeed these are the cleared identities for $Y=A/(4P)=-2T+Q^2/(4P)$ and $P Y_T^2=4\Pi(Y)$. Differentiating $FP=wA$ yields
+$P^2(wF'-F)=w^2BT'$. Squaring and using $wT'^2=P$ gives
+\[
+ (wF'-F)^2=F^3-16u w^2 F-64v w^3 .
+\]
+Cancellation of the nonzero series $P$ is legitimate in an integral domain. Applying $E-3$ to this identity with $E=w\partial_w$ and canceling $wF'-F$, a unit, gives
+\[
+ 2E^2 F-5EF+3F=3F^2-16uw^2 .
+\]
+Thus $F_1=0$, $F_2=16u/5$. At degree three the multiplier $2n^2-5n-3$ vanishes. Returning to the first-order equation gives $-4F_3=3F_3-64v$, hence $F_3=64v/7$. For $n\ge4$ we have
+\[
+ (2n^2-5n-3)F_n=3\sum_{i=2}^{n-2} F_iF_{n-i}.
+\]
+Writing $n=\ell+1$, this gives $F_{\ell+1}=4^{\ell+1}c_\ell$, equivalently $F=1+16w(V-d/3)$ by \eqref{eq:wp}.
+
+Set $p=-(T+d/3)/k$ and $D=p'$. Thus $p=wy$ with $y(0)=1$. The preceding equations become
+\begin{align}
+ wD^2&=p-dp^2-kp^3,\qquad D+2wD'=1-2dp-3kp^2,\label{eq:dg}\\
+ (4V-2d-2kp)D^2&=D'(D+wD').\label{eq:v}
+\end{align}
+For the last equality substitute $T=-kp-d/3$ and $Q=-k(D+2wD')$ in $FT'^2=Q^2-8TP$, then cancel $4w$. Choose the unique square root $H^2=D$ with $H(0)=1$, solving recursively with multiplier two. We have
+\[
+ \frac{wH''+H'}{H}=
+ \frac{3D'+2wD''}{4D}-\frac{D'(D+wD')}{4D^2}=-kp-V
+\]
+by differentiation of \eqref{eq:dg} and \eqref{eq:v}. For $Z_n=Hp^n$ the product rule now gives
+\[
+ \mathcal D Z_n=n^2Z_{n-1}+(1-k)n(n+1)Z_n-k(n+1)^2 Z_{n+1}.
+\]
+Here the first term is omitted at $n=0$. Equivalently, the coefficient of $f''(p)$ in $H^{-1}\mathcal D(Hf(p))$ is $wD^2$, that of $f'(p)$ is $D+2wD'$. This proves the conjugation. An identity of each band for all sufficiently large $n\in\Z_{\ge0}$ is a polynomial identity in $n$, so it also applies to negative indices. The sign change is diagonal and leaves the diagonal of each power unchanged. The substitution and its inverse have no downward shifts, and the downward entry of $\mathcal D$ is $n^2$. Lemma~\ref{lem:slide} proves the last assertion.
+\end{proof}
+
+\section{A recurrence directly from the Bernoulli functional}\label{sec:direct}
+For any formal $V$ put $a_{j,r}(n)=[w^{n-r}]\mathcal D^j w^n$ for $r\in\Z$. These are polynomials in $n$, and $a_{j,r}=0$ for $r>j$. For $r\ge0$ put $m_{r,j}=\B(a_{j,r})$.
+\begin{prop}\label{th:direct}
+With $m_{r,0}=\mathbf1_{r=0}$ we have
+\begin{equation}\label{eq:direct}
+ m_{r,j+1}=\frac{r^3}{2(2r+1)}m_{r-1,j}
+  +\sum_{\ell=0}^j \frac{2r+1+\ell}{2r+1}v_\ell m_{r+\ell,j},
+\end{equation}
+where the first term is omitted at zero.
+\end{prop}
+\begin{proof}
+Fix $j$ and abbreviate $a_{j,s}$ to $a_s$. Multiplication on the left and on the right gives respectively
+\begin{align*}
+ a_{j+1,r}(n)&=(n-r+1)^2a_{r-1}(n)+\sum_{\ell\ge0}v_\ell a_{r+\ell}(n),\\
+             &=n^2a_{r-1}(n-1)+\sum_{\ell\ge0}v_\ell a_{r+\ell}(n+\ell).
+\end{align*}
+All sums for a fixed shift are finite. Multiply both expressions by $F_r(n)=2n-3r$ and take $\B$. In the second line replace the first summand including its multiplier by its forward shift by one, since it contains $n^2$. For the term indexed by $\ell$ shift back by $\ell$, giving $v_\ell F_r(n-\ell)a_{r+\ell}(n)$. Indeed the latter polynomial has double zeros at $0,\ldots,\ell-1$ by the crossing property and $r\ge0$. Now
+\begin{align*}
+ F_r(n+1)(n+1)^2-F_r(n)(n-r+1)^2
+ &=2(2r+1)(n-r+1)^2-r^3,\\
+ F_r(n-\ell)-F_r(n)&=-2\ell.
+\end{align*}
+Subtracting and substituting the first line of the product formula for the free term gives \eqref{eq:direct}. At $r=0$ the term with index $-1$ is killed before taking any recurrence on nonnegative indices. In particular, for computing a diagonal at order $j$ one may work throughout with potential terms through $w^j$. An upward step longer than $j$ cannot be undone by $j$ steps dropping at most one each.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Equations \eqref{eq:HS} and \eqref{eq:AB} give the trace and its decomposition. Lemmas~\ref{lem:cyc} and \ref{lem:gauge} identify $B_j=m_{0,j}$. Regard $d,e$ as indeterminates of weights one and two. All coefficients $v_\ell$ have weight $\ell+1$ and nonnegative rational coefficients by \eqref{eq:wp}. In \eqref{eq:direct}, induction gives $m_{r,j}$ homogeneous of weight $j-r$ for $r\le j$, with nonnegative coefficients. A path from zero back to zero in $j$ steps can use $h$ excursions $0\to1\to0$ and $j-2h$ stays at zero. The $e/5$ term of $v_1$ contributes $2e/5$ on each rise, the return weight is $1/6$, and a stay contributes $d/3$. This single choice contributes
+$15^{-h}3^{-(j-2h)}d^{j-2h}e^h$, proving strict positivity throughout the admissible range. Specialize to $d=k-1$, $e=k$.
+
+For $k>0$, $k\ne1$, every term of \eqref{eq:mixed} has the same nonzero sign. At $k=1$ exactly the odd rows vanish, since the term with $2h=j$ survives in every even row, also at $j=0$. For positive algebraic $k$, $A_j(k),B_j(k)$ are algebraic. If $B_j(k)\ne0$ and $M_j(k)$ were algebraic, then $\log(1+k)$ would be nonzero algebraic with algebraic exponential, contradicting Hermite--Lindemann \cite{baker}. Otherwise $k=1$ and $A_j(1)\in\Q$ by \eqref{eq:AB}.
+\end{proof}
+\section{A second route through finite spin}\label{sec:spin}
+This section relates the Bernoulli average to the finite-dimensional traces of \cite{gv}. It supplies an alternative finite matrix for computing the logarithmic coefficient. For positive integers $N$, the formula below uses spin $s=(N-1)/2$, including half-integral spin. All finite matrices $G_N$ and their traces here and below require $N\in\Z_{>0}$. Only continued polynomials are evaluated at other dimensions. Put $D=b-a$, and on $0\le n<N$ define
+\[
+ J_z e_n=(n-s)e_n,\qquad J_+e_n=(N-1-n)e_{n+1},\qquad
+ J_-e_n=ne_{n-1},
+\]
+omitting zero terms. Use $J_x=(J_++J_-)/2$, $J_y=(J_+-J_-)/(2i)$, and $\{U,V\}=UV+VU$. Set
+\begin{equation}\label{eq:spin}
+ G_N=D(J_z^2+s(s+1)I)-\tfrac12\{J_z,aJ_++bJ_-\}.
+\end{equation}
+
+\begin{thm}\label{th:spin}
+For $a,b>0$, $\Tr G_N^j$ equals the spin-$s$ trace of the $j$th power of a quantum top with principal coefficients $D,D+b,D-a$. The normalized trace $W_j(N)=N^{-1}\Tr G_N^j$ is an even polynomial in $N$, with
+\[
+ W_j(0)=C_j(a,b)=\tfrac12\left.\frac{d}{ds}\Tr G_{2s+1}^j\right|_{s=-1/2}
+\]
+where the derivative uses polynomial continuation. 
+\end{thm}
+\begin{proof}
+A diagonal similarity by entries $(\sqrt{a/b})^n$, acting by inverse on the left, replaces $aJ_++bJ_-$ by $2\sqrt{ab}J_x$. The symmetric quadratic form on the $x,z$ plane has diagonal $0,D$ and off-diagonal $-\sqrt{ab}$, thus eigenvalues $b,-a$. Rotations in this plane are similarities by $\exp(i\theta J_y)$, by differentiating the conjugations using $[J_y,J_z]=iJ_x$, $[J_y,J_x]=-iJ_z$. These relations and $J_x^2+J_y^2+J_z^2=s(s+1)I$ follow on the displayed basis. Distributing the constant term proves the first claim.
+
+For clarity we prove the polynomial assertion directly. Extend the entries in \eqref{eq:spin} formally to all integer indices. Let $F_j(n,N)$ be the $n$th diagonal of the $j$th power. This polynomial has total degree at most $2j$ in $(n,N)$ with coefficients in $\Z[1/2,a,b]$. No path can leave the finite block when starting there, since lowering from zero and raising from $N-1$ have coefficient zero. At $N=0$ the formal entries are precisely \eqref{eq:T}, so $F_j(n,0)=q_j(n):=(T(a,b)^j)_{nn}$. For a closed walk the two directions across any edge are used equally often. For edge $(n,n+1)$ the product is
+\[
+ ab(n+1)(N-1-n)(n-s+1/2)^2.
+\]
+It and the diagonal step are unchanged under $(n,N)\mapsto(n-N,-N)$. Hence $F_j(n,N)=F_j(n-N,-N)$. Polynomial summation gives
+\[
+ W_j(N)=\frac1N\sum_{n=0}^{N-1}F_j(n,N),\qquad
+ \frac1N\sum_{n=0}^{N-1}n^r
+ =\sum_{\ell=0}^r\frac{\binom r\ell}{\ell+1}\mathsf B_{r-\ell}N^\ell ,
+\]
+the latter identity following from the finite geometric series for $e^{nz}$. Thus $W_j(0)=\B(q_j)$. The displayed summation also gives $\deg_N W_j\le 2j$. For a negative upper parameter, the sum at $-N$ is $-\sum_{n=-N}^{-1} F_j(n,-N)$ by telescoping a polynomial antidifference. The symmetry proves evenness. Differentiating $N W_j(N)$ gives the derivative formula.
+
+\end{proof}
+
+For completeness we rederive the full recurrence at finite spin. This provides a check of the continuation argument independent of the cyclic rule of Lemma~\ref{lem:slide}. The two arguments share the cubic identity and coefficient extraction in Section~\ref{sec:coordinate}.
+Put $d=a-b,\ e=ab$ and
+\[
+ u=d^2/3+e,\qquad v=2d^3/27+de/3,\qquad \Pi(X)=X^3-uX-v .
+\]
+
+Use \eqref{eq:wp} and the subsequent definition of $V$ with these values of $d,e$.
+\begin{thm}\label{th:radial}
+For $a,b>0$ and any complex $N$ let $m_{r,0}=\mathbf1_{r=0}$, $r\ge0$, and set
+\begin{equation}\label{eq:rad}
+ m_{r,j+1}=\frac{r(r^2-N^2/4)}{2(2r+1)}m_{r-1,j}
+ +(1-N^2)\sum_{\ell\ge0}\frac{2r+1+\ell}{2r+1}v_\ell m_{r+\ell,j},
+\end{equation}
+omitting the first term at zero. Then $m_{r,j}=0$ for $r>j$ and
+$W_j(N)=m_{0,j}$. In particular
+\[
+ W_j(N)=\sum_{h=0}^{\lfloor j/2\rfloor}d^{j-2h}e^h\,P_{j,h}(1-N^2).
+\]
+Each $P_{j,h}$ has nonnegative rational coefficients, degree $j$ and strictly positive leading coefficient.
+\end{thm}
+
+\begin{proof}
+The triangular support follows by induction, so every entry is a polynomial. We prove the trace identity at every even dimension $N=2M>0$ and then interpolate. In the monomial basis the three entries of $G_{2M}$, in raising, diagonal and lowering order, are
+\[
+ a(n+1-M)(n+1-2M),\quad
+ -d\{n(n+1)-2Mn+M(2M-1)\},\quad -bn(n-M).
+\]
+For example the raising entry follows from
+$-a(n-s+1/2)(2M-1-n)$, and the lowering entry from
+$-bn(n-s-1/2)$. Both connectors across $M-1,M$ vanish. The two blocks have identical power traces by reflection $n\mapsto2M-1-n$, which preserves each diagonal and each edge product. We may therefore compute $W_j(2M)$ on the first block with normalization $1/M$.
+
+On the quotient $\mathbb C[[x]]/(x^M)$ this block acts by
+\[
+ P\partial_x^2+(1-M)P'\partial_x+(1-2M)(1-M)P''/6+(1-4M^2)d/3,
+ \qquad P=ax^3-dx^2-bx.
+\]
+The lowering entry at $M$ ensures that the combined expression preserves the ideal. Put $X=ax-d/3$, so $a^2P=\Pi(X)$. Assume $a,b>0$ for this calculation. The root $X_0=-d/3$ is simple, with $\Pi'(X_0)=-ab$. There is a formal coordinate
+$X=X_0+\Pi'(X_0)w+\cdots$ satisfying $w X_w^2=\Pi(X)$.
+Indeed, setting $w=t^2$, solve $X_{tt}=2\Pi'(X)$ with initial values $X_0,0$. The solution is even and its first integral is $X_t^2=4\Pi(X)$.
+
+
+Here is a calculation wholly in the $w$ coordinate. Use the unique $X(w)$ of Section~\ref{sec:coordinate}, now with $X(0)=-d/3$ and $X'(0)=-ab$. Let $D=X'$, $\rho=D'/D$ and $\beta=1/2-M$. Substitution followed by multiplication by $(D/D(0))^\beta$ is an isomorphism on the two truncated rings as vector spaces, since the linear coordinate coefficient and the constant multiplier are nonzero. The fractional power is the ordinary formal binomial series at one. The differential expression in $X$ is
+\[
+ \Pi\partial_X^2+(1-M)\Pi'\partial_X+(1-2M)(1-M)X+(1-4M^2)d/3 .
+\]
+Before multiplication, its derivative terms in $w$ are $w\partial_w^2+(1-M+2\beta w\rho)\partial_w$. Conjugation replaces $\partial_w$ by $\partial_w-\beta\rho$. The change of the constant term is
+\[
+ -\beta\big(wD''/D+(1-M)\rho\big)+\beta(1-\beta)w\rho^2 .
+\]
+Since $3D'+2wD''=6XD$, the total potential is
+\[
+ (1-4M^2)\big(d/3-X/2+(\rho+w\rho^2)/4\big)=(1-4M^2)V .
+\]
+The last equality follows from $1+16w(V-d/3)=(1+2w\rho)^2-8wX$ proved in Section~\ref{sec:coordinate}. Hence on the quotient we have
+\[
+ L_M=D_M+(1-4M^2)V,\qquad D_M=w\partial_w^2+(1-M)\partial_w .
+\]
+All differentiations precede passage to the quotient. Only operators preserving the ideal are used on it.
+For arbitrary $V$, use the ordinary normalized finite trace of $w^r L_M^j$ on the quotient. Its initial value is $\mathbf1_{r=0}$. The endomorphism
+\[
+ A_r=w^{r+1}\partial_w+(r+1-M)w^r/2
+\]
+satisfies, by application to $w^n$,
+\begin{align*}
+ [L_M,A_r]&=(2r+1)\{w^r,L_M\}/2-r(r^2-M^2)w^{r-1}/2\\
+ &\hspace{10mm}-(1-4M^2)\sum_{\ell\ge0}(2r+1+\ell)v_\ell w^{r+\ell}.
+\end{align*}
+At $r=0$ the negative exponent term is omitted. Indeed $D_M w^n=n(n-M)w^{n-1}$, so the coefficient crossing
+the upper boundary vanishes, and $A_r$ preserves $(w^M)$.
+For multiplication by $w^\ell$ its commutator with $A_r$ is
+$-\ell w^{r+\ell}$. For the free part, set $D(n)=n(n-M)$ and $\alpha(n)=n+(r+1-M)/2$. The coefficient of $w^{n+r-1}$ on the left is $\alpha(n)D(n+r)-D(n)\alpha(n-1)$, which expands to $(2r+1)(D(n+r)+D(n))/2-r(r^2-M^2)/2$. These identities hold before passing to
+the quotient. Multiply by $L_M^j$ and take traces. The commutator contributes zero by finite cyclicity. Each term of the anticommutator gives the trace of $w^rL_M^{j+1}$. The traces of multiplication by $w^r$ at $j=0$ give the required initial conditions, so the recursion is exactly \eqref{eq:rad}. This proves the identity by polynomial continuation in $N$. The polynomial identities also extend in $a,b$ because they hold on the positive quadrant.
+
+Finally put $z=1-N^2$. Each downward step $r\to r-1$ has weight
+$r(4r^2-1+z)/(8(2r+1))$ for $r\ge1$, and a step $r\to r+\ell$ has weight $zv_\ell(2r+1+\ell)/(2r+1)$. All have nonnegative coefficients in $d,e,z$. A return in $j$ steps has weight degree $j$ in $(d,e)$ with weights $(1,2)$, and degree at most $j$ in $z$. For any $h$ use $h$ excursions $0\to1\to0$, taking the $e/5$ term in $v_1$ and the linear term in each downward weight, and $j-2h$ stays at zero. This proves strict positivity in degree $j$.
+\end{proof}
+
+
+\subsection*{Relation to hypervirial and leading-spin formulas}
+For the commutator above, put $w=t^2$, $\kappa=2r+2$ and $z=1-4M^2$.
+In \cite[(2), (7)--(8)]{sd} take both angular indices zero, dimension
+$2-2M$ and potential $-2zV(t^2)$. The radial expression becomes
+$-2L_M$. Since $[L_M,w^{r+1}]=\kappa A_r$, their double commutator
+is $4\kappa[L_M,A_r]$. The coefficient denoted by $\eta$ there reduces to
+$-2\kappa r(r^2-M^2)$. Dividing by $4\kappa$ gives exactly the displayed
+identity. Cancel the angular difference before setting $\kappa=2$, or
+verify $r=0$ directly. This comparison concerns a polynomial differential
+identity, with no physical interpretation of nonpositive dimension.
+Applying the identity to a cyclic functional requires the boundary or
+crossing conditions proved here.
+
+One part of the sign conclusion is also a direct consequence of
+\cite[Theorem 3.3]{gv}. Write $z=1-N^2$. In their leading-spin formula
+(3.4) the Laurent constant term averages over the azimuth, and the
+remaining normalized integral averages over the height on the unit
+sphere. Thus for a uniform real unit vector $\xi$ in three dimensions,
+\[
+ [z^j]W_j=4^{-j}\mathbb E Q^j,\qquad
+ Q=d\xi_1^2+(d-b)\xi_2^2+(d+a)\xi_3^2 .
+\]
+Indeed the change from $s$ to $2s+1$ contributes $4^{-j}$ after
+division by the dimension, and the passage to $z$ reverses the sign of
+each principal coefficient. Using the rising factorial and
+$\mathbb E\prod_i\xi_i^{2n_i}=\prod_i(1/2)_{n_i}/(3/2)_{\sum n_i}$
+(by integrating a standard Gaussian in polar coordinates), we obtain
+\[
+\begin{aligned}
+ \sum_{j\ge0}\frac{(3/2)_j}{j!}\mathbb E Q^j\,t^j
+ &=\frac{1}{\sqrt{(1-dt)((1-dt)(1-2dt)-et^2)}}\\
+ &=\sum_{h\ge0}\frac{\binom{2h}{h}(et^2)^h}
+ {4^h(1-dt)^{h+1}(1-2dt)^{h+1/2}}.
+\end{aligned}
+\]
+This yields strict positivity for every admissible mixed term in the
+highest power of $z$. The lower powers remain relevant at $z=1$.
+The nonnegative recurrence controls all of them.
+
+\section{Verification boundary and disclosures}
+The proof of Theorem~\ref{th:main} ends in Section~\ref{sec:direct}.
+Neither route divides a trace by the dimension of an empty space.
+
+\subsection*{Statement guide}
+In the Lean namespace \texttt{TraceAudit}, \texttt{M} multiplies
+\texttt{idealTrace} of the bounded product by $k$. Existence and
+uniqueness exclude use of the default value outside the trace graph.
+The predicate \texttt{IsS1} requires boundedness before a real supremum
+is used as a norm. The theorem \texttt{trace\_bridge} derives agreement
+with the absolutely summable diagonal in any basis from the nuclear
+series. The statements \texttt{real\_ideal} and \texttt{complex\_ideal}
+give trace-norm convergence for the actual products.
+
+The theorem \texttt{ideal\_main} takes only a natural order and a positive
+real parameter. It includes both self-adjoint graphs with their flux
+limits, the iterated domains on the required range, trace pairs on
+both spaces, equality of the normalized traces, the mixed expansion,
+strict signs and the arithmetic conclusion conditional on algebraicity.
+The complex power uses successive graph pairs in \texttt{cxChain}.
+The scalar calculation uses the real graph.
+The statements \texttt{complex\_all\_bases} and
+\texttt{ideal\_classification} isolate the complex diagonal and both
+arithmetic equivalences. The pair in \eqref{eq:main} is unique by
+\texttt{ideal\_unique}. The first factor is a subalgebra of functions
+on positive reals identified with the localization by
+\texttt{onePole\_localization}. The statement \texttt{ideal\_mixed\_unique}
+fixes the indices $2h\le j$. Together these cover Theorem~\ref{th:main}.
+
+The theorem \texttt{ordered\_trace} gives the exact norm and series in
+one ordered real basis for every order. The form test characterizes the
+real graph in \texttt{heun\_form\_iff}. Compactness of a shifted inverse,
+simplicity, spectral coverage and the strict Legendre bound are formalized.
+The complex diagonal domain test appears in \texttt{cx\_spectral\_main}.
+
+\subsection*{Extent of independent checks}
+The matrix in \eqref{eq:spin}, continuation and derivative are treated in
+\texttt{SpinMatrix.spin\_main} and \texttt{ideal\_spin\_derivative}.
+The truncated $w$ matrices, trace recurrence and interpolation are
+checked separately. The identification at zero uses the direct proof.
+Rotation to principal axes, evenness and degree bounds for the full
+matrix continuation, and the change relating the finite representations
+at general dimension remain paper arguments. A fully independent second
+formal proof of the sign assertion is still open.
+
+The general singular-value comparison, completeness and compact embedding
+of the form space, the elliptic equivalence and literature comparisons are
+also ordinary proofs. Numerical computations are diagnostics only.
+
+\subsection*{Research provenance}
+This is an unpublished manuscript without independent human sign-off.
+OpenAI ChatGPT (Codex) contributed substantially to the representations,
+proofs, criticism, formalization, computations, literature comparisons and
+writing. This includes the trace construction, complexification and
+finite-matrix checks in this revision. Machine checking cannot settle
+model fidelity or priority. Human authorship, verification responsibility,
+attribution and redistribution terms remain to be settled.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{baker} A. Baker, \emph{Transcendental Number Theory}, Cambridge University Press, Cambridge, 1975.
+\bibitem{gv} M.-P. Grosset and A. P. Veselov, Lam\'e equation, quantum Euler top and elliptic Bernoulli polynomials, \emph{Proc. Edinb. Math. Soc.} (2) \textbf{51} (2008), 635--650. \url{https://doi.org/10.1017/S0013091505001872}.
+\bibitem{kato} T. Kato, \emph{Perturbation Theory for Linear Operators}, second ed., Grundlehren Math. Wiss. 132, Springer, Berlin, 1976.
+\bibitem{dlmf} F. W. J. Olver et al. (eds.), \emph{NIST Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/}{dlmf.nist.gov}, \S\S15.8, 20.5, 20.7, 22.2, 23.2--23.3, 23.6, 23.8--23.10, 24.10, 31.10.
+\bibitem{rui} S. N. M. Ruijsenaars, Hilbert--Schmidt operators vs.\ integrable systems of elliptic Calogero--Moser type III. The Heun case, \emph{SIGMA} \textbf{5} (2009), 049. \url{https://doi.org/10.3842/SIGMA.2009.049}.
+\bibitem{ej} L. Jaccoud El-Jaick and B. D. B. Figueiredo, Transformations of Heun's equation and its integral relations, \url{https://arxiv.org/abs/1002.4559v3}.
+\bibitem{sd} G.-H. Sun and S.-H. Dong, Explicit relations of physical potentials through generalized hypervirial and Kramers' recurrence relations, \emph{Commun. Theor. Phys.} \textbf{63} (2015), 682--686. \url{https://doi.org/10.1088/0253-6102/63/6/682}.
+\bibitem{val} G. Valent, An integral transform involving Heun functions and a related eigenvalue problem, \emph{SIAM J. Math. Anal.} \textbf{17} (1986), 688--703. \url{https://doi.org/10.1137/0517049}.
+\end{thebibliography}
+\end{document}
