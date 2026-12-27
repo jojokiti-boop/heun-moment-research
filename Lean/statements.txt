@@ -1,0 +1,1779 @@
+TraceAudit.logCoeff_zero (j : ℕ) {k : ℝ} (hk : 0 < k) : TraceAudit.logCoeff j k = 0 ↔ k = 1 ∧ Odd j
+TraceAudit.alg_sum {α : Type} (s : Finset α) (f : α → ℝ) (hf : ∀ (i : α), IsAlgebraic ℚ (f i)) :
+  IsAlgebraic ℚ (∑ i ∈ s, f i)
+TraceAudit.logCoeff_alg (j : ℕ) {k : ℝ} (hk : IsAlgebraic ℚ k) : IsAlgebraic ℚ (TraceAudit.logCoeff j k)
+HeunJet.block_entries.{u_1} {K : Type u_1} [Field K] [CharZero K] (a b M n : K) :
+  a * n * (n - 1) + (1 - M) * 3 * a * n + (1 - 2 * M) * (1 - M) * a = a * (n + 1 - M) * (n + 1 - 2 * M) ∧
+    -(a - b) * n * (n - 1) - (1 - M) * 2 * (a - b) * n - (1 - 2 * M) * (1 - M) * (a - b) / 3 +
+          (1 - 4 * M ^ 2) * (a - b) / 3 =
+        -(a - b) * (n * (n + 1) - 2 * M * n + M * (2 * M - 1)) ∧
+      -b * n * (n - 1) - (1 - M) * b * n = -b * n * (n - M)
+HeunJet.spin_entries.{u_1} {K : Type u_1} [Field K] [CharZero K] (a b M n : K) :
+  have s := (2 * M - 1) / 2;
+  -a * (2 * M - 1 - n) * (n + 1 - s + (n - s)) / 2 = a * (n + 1 - M) * (n + 1 - 2 * M) ∧
+    (b - a) * ((n - s) ^ 2 + s * (s + 1)) = -(a - b) * (n * (n + 1) - 2 * M * n + M * (2 * M - 1)) ∧
+      -b * n * (n - 1 - s + (n - s)) / 2 = -b * n * (n - M)
+HeunJet.block_boundary.{u_1} {K : Type u_1} [Field K] (a b M : K) :
+  a * (M - 1 + 1 - M) * (M - 1 + 1 - 2 * M) = 0 ∧ -b * M * (M - M) = 0
+HeunJet.paired_reflection.{u_1} {K : Type u_1} [Field K] (M n : K) :
+  have H := fun x => x * (x + 1) - 2 * M * x + M * (2 * M - 1);
+  have E := fun x => (x + 1 - M) * (x + 1 - 2 * M) * (x + 1) * (x + 1 - M);
+  H (2 * M - 1 - n) = H n ∧ E (2 * M - 2 - n) = E n
+HeunJet.cubic_shift.{u_1} {K : Type u_1} [Field K] [CharZero K] (a b x : K) :
+  have d := a - b;
+  have u := d ^ 2 / 3 + a * b;
+  have v := 2 * d ^ 3 / 27 + d * a * b / 3;
+  have X := a * x - d / 3;
+  a ^ 2 * (a * x ^ 3 - d * x ^ 2 - b * x) = X ^ 3 - u * X - v ∧ 3 * (-d / 3) ^ 2 - u = -a * b
+HeunJet.gauge.{u_1} {K : Type u_1} [Field K] [CharZero K] (M X h2 : K) :
+  have β := 1 / 2 - M;
+  (1 - 2 * M) * (1 - M) * X - (β * (12 * X - h2) + β ^ 2 * h2) / 4 = (1 - 4 * M ^ 2) * (-2 * X + h2 / 4) / 4 ∧
+    (1 + 2 * β) / 2 = 1 - M ∧ β * (β - 1) / 4 = -(1 - 4 * M ^ 2) / 16
+HeunJet.free_commutator.{u_1} {K : Type u_1} [Field K] [CharZero K] (M n k : K) :
+  have D := fun x => x * (x - M);
+  have A := fun x => x + (k + 1 - M) / 2;
+  A n * D (n + k) - D n * A (n - 1) = (2 * k + 1) * (D n + D (n + k)) / 2 - k * (k ^ 2 - M ^ 2) / 2
+HeunJet.potential_commutator.{u_1} {K : Type u_1} [Field K] [CharZero K] (M n k l c : K) :
+  have A := fun x => x + (k + 1 - M) / 2;
+  A n * c - c * A (n + l) = (2 * k + 1) * (c + c) / 2 - (2 * k + 1 + l) * c
+HeunJet.duplication.{u_1} {K : Type u_1} [Field K] (X u v : K) :
+  have P := X ^ 3 - u * X - v;
+  have Q := 3 * X ^ 2 - u;
+  have A := Q ^ 2 - 8 * X * P;
+  have B := -8 * P ^ 2 + 12 * X * P * Q - Q ^ 3;
+  B ^ 2 = A ^ 3 - 16 * u * P ^ 2 * A - 64 * v * P ^ 3
+HeunJet.first_integral.{u_1} {K : Type u_1} [Field K] [CharZero K] (u v c1 c2 : K)
+  (h1 : 2 * -2 * (2 * c1) = 4 * (3 * c1 - u)) (h2 : 2 * -2 * (4 * c2) = 4 * (3 * c2 - v)) : c1 = u / 5 ∧ c2 = v / 7
+TraceAudit.logOneAdd_transcendental {k : ℝ} (hk : 0 < k) (hka : IsAlgebraic ℚ k) : Transcendental ℚ (Real.log (1 + k))
+TraceAudit.affineLog_transcendental {k A B : ℝ} (hk : 0 < k) (hka : IsAlgebraic ℚ k) (ha : IsAlgebraic ℚ A)
+  (hb : IsAlgebraic ℚ B) (hn : B ≠ 0) : Transcendental ℚ (A + B * Real.log (1 + k))
+TraceAudit.traceClassification {k A B M : ℝ} {j : ℕ} (hk : 0 < k) (hka : IsAlgebraic ℚ k) (ha : IsAlgebraic ℚ A)
+  (hb : IsAlgebraic ℚ B) (hM : M = A + B * Real.log (1 + k)) (hA1 : k = 1 → ∃ q, A = ↑q) (hB : B = 0 ↔ k = 1 ∧ Odd j) :
+  ((∃ q, M = ↑q) ↔ k = 1 ∧ Odd j) ∧ (Transcendental ℚ M ↔ ¬(k = 1 ∧ Odd j))
+HeunMean.mean_power (n : ℕ) : HeunMean.mean (Polynomial.X ^ n) = bernoulli n
+HeunMean.mean_diff_power (n : ℕ) : HeunMean.mean ((Polynomial.X + 1) ^ n - Polynomial.X ^ n) = ↑n * 0 ^ (n - 1)
+HeunMean.mean_diff (P : Polynomial ℚ) :
+  HeunMean.mean (P.comp (Polynomial.X + 1) - P) = Polynomial.eval 0 (Polynomial.derivative P)
+HeunMean.fall_diff (n : ℕ) :
+  (descPochhammer ℚ (n + 1)).comp (Polynomial.X + 1) - descPochhammer ℚ (n + 1) = (n + 1) • descPochhammer ℚ n
+HeunMean.fall_deriv (n : ℕ) :
+  Polynomial.eval 0 (Polynomial.derivative (descPochhammer ℚ (n + 1))) = (-1) ^ n * ↑n.factorial
+HeunMean.mean_fall (n : ℕ) : HeunMean.mean (descPochhammer ℚ n) = (-1) ^ n * ↑n.factorial / (↑n + 1)
+HeunMean.mean_diff_factor (P Q : Polynomial ℚ) (hP : Polynomial.eval 0 P = 0) (hQ : Polynomial.eval 0 Q = 0) :
+  HeunMean.mean ((P * Q).comp (Polynomial.X + 1) - P * Q) = 0
+HeunMean.mean_translation (A : Polynomial ℚ) (h : Polynomial.eval (-1) A = 0) :
+  HeunMean.mean
+      ((Polynomial.X * A.comp (Polynomial.X - 1)).comp (Polynomial.X + 1) - Polynomial.X * A.comp (Polynomial.X - 1)) =
+    0
+HeunMean.mean_T_commutator (a b : ℚ) (U V : Polynomial ℚ) :
+  HeunMean.mean
+      (-Polynomial.C b * (Polynomial.X + 1) ^ 2 * U.comp (Polynomial.X + 1) + Polynomial.C a * Polynomial.X ^ 2 * V -
+        (-Polynomial.C b * Polynomial.X ^ 2 * U +
+          Polynomial.C a * (Polynomial.X + 1) ^ 2 * V.comp (Polynomial.X + 1))) =
+    0
+TraceAudit.P_coeff (j h n : ℕ) : (TraceAudit.P j h).coeff n = TraceAudit.row j 0 h n
+TraceAudit.P_nonneg (j h n : ℕ) : 0 ≤ (TraceAudit.P j h).coeff n
+TraceAudit.P_degree (j h : ℕ) (ok : 2 * h ≤ j) : (TraceAudit.P j h).natDegree = j ∧ 0 < (TraceAudit.P j h).coeff j
+TraceAudit.P_one (j h : ℕ) : Polynomial.eval 1 (TraceAudit.P j h) = TraceAudit.mixed j h
+TraceAudit.P_positive (j h : ℕ) (ok : 2 * h ≤ j) : 0 < Polynomial.eval 1 (TraceAudit.P j h)
+HeunModThree.T_cubic (a b : ZMod 3) :
+  HeunModThree.T a b ^ 3 = (a - b) • HeunModThree.T a b ^ 2 + (a * b) • HeunModThree.T a b
+HeunModThree.T_rec (a b : ZMod 3) (n : ℕ) :
+  (HeunModThree.T a b ^ (n + 3)).trace =
+    (a - b) * (HeunModThree.T a b ^ (n + 2)).trace + a * b * (HeunModThree.T a b ^ (n + 1)).trace
+HeunModThree.trace_succ (a b : ZMod 3) (n : ℕ) : (HeunModThree.T a b ^ (n + 1)).trace = a ^ (n + 1) + (-b) ^ (n + 1)
+HeunModThree.trace_T (a b : ZMod 3) (j : ℕ) (hj : 0 < j) : (HeunModThree.T a b ^ j).trace = a ^ j + (-b) ^ j
+HeunModThree.trace_T_int (a b : ℤ) (j : ℕ) (hj : 0 < j) : (HeunModThree.T ↑a ↑b ^ j).trace = ↑(a ^ j + (-b) ^ j)
+TraceAudit.normalA_map.{u_1, u_2} (S : Finset (ℕ × ℕ)) (d : ℕ → ℕ → Polynomial ℚ) {K : Type u_1} {L : Type u_2}
+  [Field K] [Field L] [Algebra ℚ K] [Algebra ℚ L] [Algebra K L] [IsScalarTower ℚ K L] (k : K) :
+  TraceAudit.normalA S d ((algebraMap K L) k) = (algebraMap K L) (TraceAudit.normalA S d k)
+TraceAudit.normalA_algebraic (S : Finset (ℕ × ℕ)) (d : ℕ → ℕ → Polynomial ℚ) {k : ℝ} (hk : IsAlgebraic ℚ k) :
+  IsAlgebraic ℚ (TraceAudit.normalA S d k)
+TraceAudit.normalA_one (S : Finset (ℕ × ℕ)) (d : ℕ → ℕ → Polynomial ℚ) : ∃ q, TraceAudit.normalA S d 1 = ↑q
+TraceAudit.normalA_defined (S : Finset (ℕ × ℕ)) {k : ℝ} (hk : 0 < k) {p : ℕ × ℕ} (hp : p ∈ {p ∈ S | p.1 ≠ p.2}) :
+  0 < 1 + k ∧ 0 < ↑p.2 + 1 ∧ ↑p.1 - ↑p.2 ≠ 0
+TraceAudit.pot_nn (l h : ℕ) : 0 ≤ TraceAudit.pot l h
+TraceAudit.pot_support (l h : ℕ) (bad : l + 1 < 2 * h) : TraceAudit.pot l h = 0
+TraceAudit.back_nn (k : ℕ) : 0 ≤ TraceAudit.back k
+TraceAudit.slope_nn (k : ℕ) : 0 ≤ TraceAudit.slope k
+TraceAudit.scale_pos (k l : ℕ) : 0 < TraceAudit.scale k l
+TraceAudit.row_nn (j k h r : ℕ) : 0 ≤ TraceAudit.row j k h r
+TraceAudit.row_support (j k h r : ℕ) (bad : j < k + 2 * h ∨ j < r) : TraceAudit.row j k h r = 0
+TraceAudit.up_pos (j k h l t : ℕ) (hl : l ≤ j) (ht : t ≤ h) (hv : 0 < TraceAudit.pot l t)
+  (prev : 0 < TraceAudit.row j (k + l) (h - t) j) : 0 < TraceAudit.row (j + 1) k h (j + 1)
+TraceAudit.down_pos (j h : ℕ) (prev : 0 < TraceAudit.row j 0 h j) : 0 < TraceAudit.row (j + 1) 1 h (j + 1)
+TraceAudit.leading_pos (j h : ℕ) (ok : 2 * h ≤ j) : 0 < TraceAudit.row j 0 h j
+TraceAudit.mixed_pos (j h : ℕ) (ok : 2 * h ≤ j) : 0 < TraceAudit.mixed j h
+HeunPrecision.cancel_unit {p d x : ℤ} {r : ℕ} (hd : IsCoprime p d) (h : p ^ r ∣ d * x) : p ^ r ∣ x
+HeunPrecision.low_precision {p v : ℕ} (hp : 5 ≤ p) (hv : 1 ≤ v) (S : Finset ℕ) (hs : ∀ q ∈ S, 2 ≤ q) (c : ℕ → ℤ)
+  (top u D : ℤ) (hexp : D = ∑ q ∈ S, c q * (↑p ^ v * u) ^ (q + 1) + top * ↑p ^ (p * v - 1) * u ^ p) : ↑p ^ (3 * v) ∣ D
+HeunPrecision.cube {p : ℕ} (hp : 5 ≤ p) (S : Finset ℕ) (hs : ∀ q ∈ S, 2 ≤ q) (c : ℕ → ℤ) (top D : ℤ)
+  (hexp : D = ∑ q ∈ S, c q * ↑p ^ (q + 1) + top * ↑p ^ (p - 1)) : ↑p ^ 3 ∣ D
+HeunPrecision.log_bound {p q : ℕ} (hp : 5 ≤ p) (hq : 4 ≤ q) : Nat.log p (q + 1) < q - 2
+HeunPrecision.isolate_quadratic {p v : ℕ} (hp : 5 ≤ p) (hv : 1 ≤ v) (S : Finset ℕ) (hs : ∀ q ∈ S, 4 ≤ q) (c : ℕ → ℤ)
+  (Q u D : ℤ)
+  (hexp :
+    D = ↑p ^ (3 * v - 1) * Q * u ^ 3 + ∑ q ∈ S, c q * ↑p ^ ((q + 1) * v - (1 + Nat.log p (q + 1))) * u ^ (q + 1)) :
+  ↑p ^ (3 * v) ∣ D - ↑p ^ (3 * v - 1) * Q * u ^ 3
+HeunPrecision.obstruction {p : ℕ} (hp : 5 ≤ p) (S : Finset ℕ) (hs : ∀ q ∈ S, 4 ≤ q) (c : ℕ → ℤ) (Q D : ℤ)
+  (hexp : D = ↑p ^ 2 * Q + ∑ q ∈ S, c q * ↑p ^ (q + 1 - (1 + Nat.log p (q + 1)))) : ∃ R, D = ↑p ^ 2 * R ∧ ↑p ∣ R - Q
+HeunPrecision.sharp {p v : ℕ} (hp : 5 ≤ p) (hv : 1 ≤ v) {D V : ℤ} (h : ↑p ^ (3 * v) ∣ D - ↑p ^ (3 * v - 1) * V) :
+  ↑p ^ (3 * v - 1) ∣ D ∧ (↑p ^ (3 * v) ∣ D ↔ ↑p ∣ V)
+HeunPrecision.ct_simplify (C D L H j : ℤ) (h : 4 * (j - 1) * C = D * L - H) :
+  -2 * j * D * L - 4 * j * (j - 1) * C = j * (H - 3 * D * L)
+TraceAudit.logCoeff_even_pos (j : ℕ) (hj : Even j) {k : ℝ} (hk : 0 < k) : 0 < TraceAudit.logCoeff j k
+TraceAudit.logCoeff_odd_sign (j : ℕ) (hj : Odd j) {k : ℝ} (hk : 0 < k) :
+  (TraceAudit.logCoeff j k < 0 ↔ k < 1) ∧ (TraceAudit.logCoeff j k = 0 ↔ k = 1) ∧ (0 < TraceAudit.logCoeff j k ↔ 1 < k)
+TraceAudit.scalarClassification (j : ℕ) (S : Finset (ℕ × ℕ)) (d : ℕ → ℕ → Polynomial ℚ) {k : ℝ} (hk : 0 < k)
+  (hka : IsAlgebraic ℚ k) :
+  ((∃ q, TraceAudit.scalarTrace j S d k = ↑q) ↔ k = 1 ∧ Odd j) ∧
+    (Transcendental ℚ (TraceAudit.scalarTrace j S d k) ↔ ¬(k = 1 ∧ Odd j))
+TraceAudit.classificationViaBridge (j : ℕ) (S : Finset (ℕ × ℕ)) (d : ℕ → ℕ → Polynomial ℚ) {k M : ℝ} (hk : 0 < k)
+  (hka : IsAlgebraic ℚ k) (bridge : M = TraceAudit.normalA S d k + TraceAudit.logCoeff j k * Real.log (1 + k)) :
+  ((∃ q, M = ↑q) ↔ k = 1 ∧ Odd j) ∧ (Transcendental ℚ M ↔ ¬(k = 1 ∧ Odd j))
+HeunBand.crossing.{u_1} {K : Type u_1} [Field K] (k : K) (j : ℕ) (d : ℤ) (hd : 0 < d) :
+  Polynomial.map (Polynomial.evalRingHom (-1)) (HeunBand.walk k j d) = 0
+HeunBand.transport.{u_1} {K : Type u_1} [Field K] (k : K) (j : ℕ) (d : ℤ) :
+  Polynomial.derivative (HeunBand.walk k j d) =
+    Polynomial.C (Polynomial.X + ↑d + 1) * HeunBand.walk k j (d + 1) -
+      Polynomial.C Polynomial.X * Polynomial.map (Polynomial.X - 1).compRingHom (HeunBand.walk k j (d + 1))
+HeunBand.mean_power.{u_1} {K : Type u_1} [Field K] (n : ℕ) : HeunBand.mean (Polynomial.X ^ n) = ↑(bernoulli n)
+HeunBand.mean_map.{u_1} {K : Type u_1} [Field K] [CharZero K] (P : Polynomial ℚ) :
+  HeunBand.mean (Polynomial.map (algebraMap ℚ K) P) = ↑(HeunMean.mean P)
+HeunBand.mean_diff_power.{u_1} {K : Type u_1} [Field K] [CharZero K] (n : ℕ) :
+  HeunBand.mean ((Polynomial.X + 1) ^ n - Polynomial.X ^ n) = ↑n * 0 ^ (n - 1)
+HeunBand.mean_fall.{u_1} {K : Type u_1} [Field K] [CharZero K] (n : ℕ) :
+  HeunBand.mean (descPochhammer K n) = (-1) ^ n * ↑n.factorial / (↑n + 1)
+HeunBand.mean_diff.{u_1} {K : Type u_1} [Field K] [CharZero K] (P : Polynomial K) :
+  HeunBand.mean (P.comp (Polynomial.X + 1) - P) = Polynomial.eval 0 (Polynomial.derivative P)
+HeunBand.mean_diff_factor.{u_1} {K : Type u_1} [Field K] [CharZero K] (P Q : Polynomial K)
+  (hP : Polynomial.eval 0 P = 0) (hQ : Polynomial.eval 0 Q = 0) :
+  HeunBand.mean ((P * Q).comp (Polynomial.X + 1) - P * Q) = 0
+HeunBand.mean_translation.{u_1} {K : Type u_1} [Field K] [CharZero K] (A : Polynomial K)
+  (h : Polynomial.eval (-1) A = 0) :
+  HeunBand.mean
+      ((Polynomial.X * A.comp (Polynomial.X - 1)).comp (Polynomial.X + 1) - Polynomial.X * A.comp (Polynomial.X - 1)) =
+    0
+HeunBand.mean_coeff_succ.{u_1} {K : Type u_1} [Field K] [CharZero K] (k : K) (j i : ℕ) :
+  HeunBand.mean ((HeunBand.walk k j 0).coeff (i + 1)) = 0
+HeunBand.origin.{u_1} {K : Type u_1} [Field K] [CharZero K] (k t : K) (j : ℕ) :
+  HeunBand.mean (Polynomial.eval (Polynomial.C t) (HeunBand.walk k j 0)) =
+    HeunBand.mean (Polynomial.eval 0 (HeunBand.walk k j 0))
+HeunBand.scale.{u_1} {K : Type u_1} [Field K] {k : K} (hk : k ≠ 0) (j : ℕ) (d : ℤ) :
+  HeunBand.twalk k 1 j d = Polynomial.C (k ^ d) * Polynomial.eval 1 (HeunBand.walk k j d)
+HeunBand.bridge.{u_1} {K : Type u_1} [Field K] [CharZero K] {k : K} (hk : k ≠ 0) (j : ℕ) :
+  HeunBand.mean (Polynomial.eval 0 (HeunBand.walk k j 0)) = HeunBand.mean (HeunBand.twalk k 1 j 0)
+HeunBand.normal_bridge.{u_1} {K : Type u_1} [Field K] [CharZero K] {k : K} (hk : k ≠ 0) (j : ℕ) (S : Finset (ℕ × ℕ))
+  (e : ℕ → ℕ → K) (h : ∀ (d : ℤ), HeunBand.symbol S e d = Polynomial.eval 0 (HeunBand.walk k j d)) :
+  ∑ p ∈ S with p.1 = p.2, e p.1 p.2 * ((-1) ^ p.2 * ↑p.2.factorial / (↑p.2 + 1)) =
+    HeunBand.mean (HeunBand.twalk k 1 j 0)
+HeunBand.ordered_add.{u_1} {R : Type u_1} [CommRing R] (k : R) (j : ℕ) (F G : ℕ → ℕ → R) :
+  (HeunBand.ordered k j fun r i => F r i + G r i) = HeunBand.ordered k j F + HeunBand.ordered k j G
+HeunBand.ordered_mul.{u_1} {R : Type u_1} [CommRing R] (k : R) (j : ℕ) (c : R) (F : ℕ → ℕ → R) :
+  (HeunBand.ordered k j fun r i => c * F r i) = c * HeunBand.ordered k j F
+HeunBand.ordered_sum.{u_1, u_2} {R : Type u_1} [CommRing R] {ι : Type u_2} (k : R) (j : ℕ) (s : Finset ι)
+  (F : ι → ℕ → ℕ → R) : (HeunBand.ordered k j fun r i => ∑ p ∈ s, F p r i) = ∑ p ∈ s, HeunBand.ordered k j (F p)
+HeunBand.ordered_map.{u_1, u_2} {R : Type u_1} [CommRing R] {A : Type u_2} [CommRing A] (ϕ : A →+* R) (k : A) (j : ℕ)
+  (F : ℕ → ℕ → A) : (HeunBand.ordered (ϕ k) j fun r i => ϕ (F r i)) = ϕ (HeunBand.ordered k j F)
+HeunBand.ordered_congr.{u_1} {R : Type u_1} [CommRing R] (k : R) (j : ℕ) (F G : ℕ → ℕ → R)
+  (h : ∀ (r i : ℕ), r ≤ 3 * j → i ≤ 2 * j → F r i = G r i) : HeunBand.ordered k j F = HeunBand.ordered k j G
+HeunBand.finite_order.{u_1} {R : Type u_1} [CommRing R] (j : ℕ) (ϕ : Polynomial ℚ →+* R) (F : ℕ → ℕ → R) :
+  HeunBand.ordered (ϕ Polynomial.X) j F = ∑ p ∈ HeunBand.supportBox j, ϕ (HeunBand.normalCoeff j p.1 p.2) * F p.1 p.2
+HeunBand.expand_basis.{u_2} {K : Type u_2} [Field K] (k : K) (d : ℤ) (r i : ℕ) :
+  HeunBand.expand (Polynomial.C k) (HeunBand.basis d) r i =
+    (Polynomial.X + ↑d) ^ 2 * HeunBand.basis (d - 1) r i +
+        ((-Polynomial.C k - 2) * (Polynomial.X + ↑d) * (Polynomial.X + ↑d + 1) - 1) * HeunBand.basis d r i +
+      (Polynomial.C k + 1) * (Polynomial.X + ↑d + 1) ^ 2 * HeunBand.basis (d + 1) r i
+HeunBand.ordered_basis.{u_2} {K : Type u_2} [Field K] (k : K) (j : ℕ) (d : ℤ) :
+  HeunBand.ordered (Polynomial.C k) j (HeunBand.basis d) = Polynomial.eval 0 (HeunBand.walk k j d)
+HeunBand.normal_symbol.{u_2} {K : Type u_2} [Field K] [CharZero K] (k : K) (j : ℕ) (d : ℤ) :
+  HeunBand.symbol (HeunBand.supportBox j) (fun r i => (Polynomial.aeval k) (HeunBand.normalCoeff j r i)) d =
+    Polynomial.eval 0 (HeunBand.walk k j d)
+HeunBand.normal_bridge_explicit.{u_2} {K : Type u_2} [Field K] [CharZero K] {k : K} (hk : k ≠ 0) (j : ℕ) :
+  ∑ p ∈ HeunBand.supportBox j with p.1 = p.2,
+      (Polynomial.aeval k) (HeunBand.normalCoeff j p.1 p.2) * ((-1) ^ p.2 * ↑p.2.factorial / (↑p.2 + 1)) =
+    HeunBand.mean (HeunBand.twalk k 1 j 0)
+TraceAudit.ordered_normalAct (k : ℝ) (j : ℕ) (f : ℝ → ℝ) (v : ℝ) :
+  (HeunBand.ordered k j fun r i => v ^ r * deriv^[i] f v) =
+    TraceAudit.normalAct (HeunBand.supportBox j) (HeunBand.normalCoeff j) k f v
+TraceAudit.normalB_mean (j : ℕ) {k : ℝ} (hk : 0 < k) :
+  TraceAudit.normalB (HeunBand.supportBox j) (HeunBand.normalCoeff j) k = HeunBand.mean (HeunBand.twalk k 1 j 0)
+TraceAudit.heunIntegral_diagonal (j : ℕ) {k : ℝ} (hk : 0 < k) :
+  TraceAudit.heunIntegral j k = TraceAudit.diagonalIntegral (HeunBand.supportBox j) (HeunBand.normalCoeff j) k
+TraceAudit.heunIntegral_formula (j : ℕ) {k : ℝ} (hk : 0 < k) :
+  TraceAudit.heunIntegral j k =
+    TraceAudit.normalA (HeunBand.supportBox j) (HeunBand.normalCoeff j) k +
+      HeunBand.mean (HeunBand.twalk k 1 j 0) * Real.log (1 + k)
+TraceAudit.bernoulli_radial (j : ℕ) {k : ℝ} (hk : 0 < k) :
+  HeunBand.mean (HeunBand.twalk k 1 j 0) = TraceAudit.logCoeff j k
+TraceAudit.actual_logCoeff (j : ℕ) {k : ℝ} (hk : 0 < k) :
+  TraceAudit.normalB (HeunBand.supportBox j) (HeunBand.normalCoeff j) k =
+    ∑ h ∈ Finset.range (j / 2 + 1), ↑(TraceAudit.mixed j h) * (k - 1) ^ (j - 2 * h) * k ^ h
+TraceAudit.integral_scalar (j : ℕ) {k : ℝ} (hk : 0 < k) :
+  TraceAudit.heunIntegral j k = TraceAudit.scalarTrace j (HeunBand.supportBox j) (HeunBand.normalCoeff j) k
+TraceAudit.integral_classification (j : ℕ) {k : ℝ} (hk : 0 < k) (halg : IsAlgebraic ℚ k) :
+  TraceAudit.Classification j k (TraceAudit.heunIntegral j k)
+TraceAudit.den_pos {v t : ℝ} (hv : 0 < v) (ht : t ∈ Set.Icc 0 1) : 0 < TraceAudit.den v t
+TraceAudit.dk_deriv (i : ℕ) {v t : ℝ} (hv : 0 < v) (ht : t ∈ Set.Icc 0 1) :
+  HasDerivAt (fun x => TraceAudit.dk i x t) (TraceAudit.dk (i + 1) v t) v
+TraceAudit.iterated_dk (i : ℕ) {v t : ℝ} (hv : 0 < v) (ht : t ∈ Set.Icc 0 1) :
+  deriv^[i] (TraceAudit.h0 t) v = TraceAudit.dk i v t
+TraceAudit.kernProd_cts (i : ℕ) {v w : ℝ} (hv : 0 < v) (hw : 0 < w) :
+  ContinuousOn (TraceAudit.kernProd i w v) (Set.Icc 0 1)
+TraceAudit.kernProd_int (i : ℕ) {v w : ℝ} (hv : 0 < v) (hw : 0 < w) :
+  IntervalIntegrable (TraceAudit.kernProd i w v) MeasureTheory.volume 0 1
+TraceAudit.den_t_deriv (v t : ℝ) : HasDerivAt (TraceAudit.den v) (v - 1) t
+TraceAudit.kernProd_diag (i : ℕ) {v : ℝ} (hv : 0 < v) :
+  ∫ (t : ℝ) in 0..1, TraceAudit.kernProd i v v t = TraceAudit.dfactor i / v ^ (i + 1)
+TraceAudit.sqKernel_off {v w : ℝ} (hv : 0 < v) (hw : 0 < w) (hne : v ≠ w) :
+  TraceAudit.sqKernel w v = (Real.log v - Real.log w) / (v - w)
+TraceAudit.kernProd_exchange (i : ℕ) {v w : ℝ} (hv : 0 < v) (hw : 0 < w) :
+  HasDerivAt (fun x => ∫ (t : ℝ) in 0..1, TraceAudit.kernProd i w x t)
+    (∫ (t : ℝ) in 0..1, TraceAudit.kernProd (i + 1) w v t) v
+TraceAudit.sqKernel_deriv (i : ℕ) {v w : ℝ} (hv : 0 < v) (hw : 0 < w) :
+  deriv^[i] (TraceAudit.sqKernel w) v = ∫ (t : ℝ) in 0..1, TraceAudit.kernProd i w v t
+TraceAudit.sqKernel_diag (i : ℕ) {v : ℝ} (hv : 0 < v) :
+  deriv^[i] (TraceAudit.sqKernel v) v = TraceAudit.dfactor i / v ^ (i + 1)
+TraceAudit.normalAct_sq (S : Finset (ℕ × ℕ)) (d : ℕ → ℕ → Polynomial ℚ) (k : ℝ) {v w : ℝ} (hv : 0 < v) (hw : 0 < w) :
+  ∫ (t : ℝ) in 0..1, TraceAudit.normalAct S d k (TraceAudit.h0 t) v * TraceAudit.h0 t w =
+    TraceAudit.normalAct S d k (TraceAudit.sqKernel w) v
+TraceAudit.normalAct_diag (S : Finset (ℕ × ℕ)) (d : ℕ → ℕ → Polynomial ℚ) (k : ℝ) {v : ℝ} (hv : 0 < v) :
+  TraceAudit.normalAct S d k (TraceAudit.sqKernel v) v = ∑ p ∈ S, TraceAudit.laurentTerm d k p v
+TraceAudit.diagonal_subst (S : Finset (ℕ × ℕ)) (d : ℕ → ℕ → Polynomial ℚ) {k : ℝ} (hk : 0 < k) :
+  TraceAudit.diagonalIntegral S d k = ∫ (v : ℝ) in 1..1 + k, TraceAudit.normalAct S d k (TraceAudit.sqKernel v) v
+TraceAudit.laurent_int (d : ℕ → ℕ → Polynomial ℚ) {k : ℝ} (hk : 0 < k) (p : ℕ × ℕ) :
+  IntervalIntegrable (TraceAudit.laurentTerm d k p) MeasureTheory.volume 1 (1 + k)
+TraceAudit.integral_formula (S : Finset (ℕ × ℕ)) (d : ℕ → ℕ → Polynomial ℚ) {k : ℝ} (hk : 0 < k) :
+  TraceAudit.diagonalIntegral S d k = TraceAudit.normalA S d k + TraceAudit.normalB S d k * Real.log (1 + k)
+TraceAudit.SmoothPos.jet {f : ℝ → ℝ} (hf : TraceAudit.SmoothPos f) (i : ℕ) {v : ℝ} (hv : 0 < v) :
+  HasDerivAt (deriv^[i] f) (deriv^[i + 1] f v) v
+TraceAudit.smooth_h0 {t : ℝ} (ht : t ∈ Set.Icc 0 1) : TraceAudit.SmoothPos (TraceAudit.h0 t)
+TraceAudit.heun_affine {k : ℝ} (hk : 0 < k) {f g : ℝ → ℝ} (hfg : ∀ (x : ℝ), 0 < 1 + k * x → f x = g (1 + k * x))
+  (hd : ∀ (v : ℝ), 0 < v → DifferentiableAt ℝ g v) (hf : ∀ (v : ℝ), 0 < v → DifferentiableAt ℝ (TraceAudit.fluxV k g) v)
+  {x : ℝ} (hx : 0 < 1 + k * x) : TraceAudit.heunX k f x = TraceAudit.heunV k g (1 + k * x)
+TraceAudit.deriv_ordered (k : ℝ) (j : ℕ) {v : ℝ} (F : ℝ → ℕ → ℕ → ℝ) (G : ℕ → ℕ → ℝ)
+  (h : ∀ (r i : ℕ), HasDerivAt (fun x => F x r i) (G r i) v) :
+  HasDerivAt (fun x => HeunBand.ordered k j (F x)) (HeunBand.ordered k j G) v
+TraceAudit.deriv_atomV {f : ℝ → ℝ} (hf : TraceAudit.SmoothPos f) {v : ℝ} (hv : 0 < v) (r i : ℕ) :
+  HasDerivAt (fun x => TraceAudit.atomV f x r i) (TraceAudit.atomVD f v r i) v
+TraceAudit.fluxAtom_eq (k : ℝ) (f : ℝ → ℝ) (v : ℝ) (r i : ℕ) :
+  TraceAudit.fluxAtom k f v r i = v * (v - 1) * (k + 1 - v) * TraceAudit.atomVD f v r i
+TraceAudit.deriv_fluxAtom (k : ℝ) {f : ℝ → ℝ} (hf : TraceAudit.SmoothPos f) {v : ℝ} (hv : 0 < v) (r i : ℕ) :
+  HasDerivAt (fun x => TraceAudit.fluxAtom k f x r i)
+    ((v - 1) * TraceAudit.atomV f v r i - HeunBand.expand k (TraceAudit.atomV f v) r i) v
+TraceAudit.orderedFun_diff (k : ℝ) (j : ℕ) {f : ℝ → ℝ} (hf : TraceAudit.SmoothPos f) {v : ℝ} (hv : 0 < v) :
+  HasDerivAt (TraceAudit.orderedFun k j f) (HeunBand.ordered k j (TraceAudit.atomVD f v)) v
+TraceAudit.flux_ordered (k : ℝ) (j : ℕ) {f : ℝ → ℝ} (hf : TraceAudit.SmoothPos f) {v : ℝ} (hv : 0 < v) :
+  TraceAudit.fluxV k (TraceAudit.orderedFun k j f) v = HeunBand.ordered k j (TraceAudit.fluxAtom k f v)
+TraceAudit.flux_ordered_diff (k : ℝ) (j : ℕ) {f : ℝ → ℝ} (hf : TraceAudit.SmoothPos f) {v : ℝ} (hv : 0 < v) :
+  HasDerivAt (TraceAudit.fluxV k (TraceAudit.orderedFun k j f))
+    ((v - 1) * TraceAudit.orderedFun k j f v - TraceAudit.orderedFun k (j + 1) f v) v
+TraceAudit.heun_ordered (k : ℝ) (j : ℕ) (f : ℝ → ℝ) (hf : TraceAudit.SmoothPos f) (v : ℝ) (hv : 0 < v) :
+  (TraceAudit.heunV k)^[j] f v = HeunBand.ordered k j fun r i => v ^ r * deriv^[i] f v
+TraceAudit.heunX_ordered (j : ℕ) {k : ℝ} (hk : 0 < k) {t : ℝ} (ht : t ∈ Set.Icc 0 1) (x : ℝ) (hx : 0 < 1 + k * x) :
+  (TraceAudit.heunX k)^[j] (TraceAudit.kernelX k t) x = TraceAudit.orderedFun k j (TraceAudit.h0 t) (1 + k * x)
+TraceAudit.heunIntegral_ordered (j : ℕ) {k : ℝ} (hk : 0 < k) :
+  TraceAudit.heunIntegral j k =
+    k *
+      ∫ (x : ℝ) (t : ℝ) in 0..1,
+        (HeunBand.ordered k j fun r i => (1 + k * x) ^ r * deriv^[i] (TraceAudit.h0 t) (1 + k * x)) *
+          TraceAudit.h0 t (1 + k * x)
+Direct.shift_zero (t : ℤ) : Direct.sh t 0 = 0
+Direct.assoc (p q : ℕ) (a b c : Direct.Row) :
+  Direct.times (p + q) (Direct.times p a b) c = Direct.times p a (Direct.times q b c)
+Direct.times_left (a b : Direct.Row) : Direct.times 0 (Direct.rowPow a 0) b = b
+Direct.times_right (p : ℕ) (b a : Direct.Row) : Direct.times p b (Direct.rowPow a 0) = b
+TraceAudit.GaugeODE.root_exists (P : PowerSeries ℝ) (hp : PowerSeries.constantCoeff P = 1) :
+  ∃ H, PowerSeries.constantCoeff H = 1 ∧ H ^ 2 = P
+TraceAudit.GaugeODE.constants (k : ℝ) :
+  have K := PowerSeries.C k;
+  have a := PowerSeries.C ((k - 1) / 3);
+  3 * a = K - 1 ∧
+    PowerSeries.C (TraceAudit.uParam (k - 1) k) = 3 * a ^ 2 + K ∧
+      PowerSeries.C (TraceAudit.vParam (k - 1) k) = 2 * a ^ 3 + a * K
+TraceAudit.GaugeODE.param_exists (k : ℝ) (hk : 0 < k) :
+  ∃ y,
+    PowerSeries.constantCoeff y = 1 ∧
+      TraceAudit.coordinate (k - 1) k = -PowerSeries.C k * (PowerSeries.X * y) - PowerSeries.C ((k - 1) / 3)
+TraceAudit.GaugeODE.param_equations (k : ℝ) (hk : 0 < k) (p : PowerSeries ℝ)
+  (hp : TraceAudit.coordinate (k - 1) k = -PowerSeries.C k * p - PowerSeries.C ((k - 1) / 3)) :
+  have D := PowerSeries.derivative p;
+  have K := PowerSeries.C k;
+  have V := TraceAudit.vSeries (k - 1) k;
+  PowerSeries.X * D ^ 2 = p - (K - 1) * p ^ 2 - K * p ^ 3 ∧
+    D + 2 * PowerSeries.X * PowerSeries.derivative D = 1 - 2 * (K - 1) * p - 3 * K * p ^ 2 ∧
+      (4 * V - 2 * (K - 1) - 2 * K * p) * D ^ 2 =
+        PowerSeries.derivative D * (D + PowerSeries.X * PowerSeries.derivative D)
+TraceAudit.GaugeODE.derivative_two : PowerSeries.derivative 2 = 0
+TraceAudit.GaugeODE.derivative_three : PowerSeries.derivative 3 = 0
+TraceAudit.GaugeODE.zeroth (k : ℝ) (H p : PowerSeries ℝ) (hz : PowerSeries.constantCoeff H = 1)
+  (hs : H ^ 2 = PowerSeries.derivative p)
+  (hb :
+    PowerSeries.derivative p + 2 * PowerSeries.X * PowerSeries.derivative (PowerSeries.derivative p) =
+      1 - 2 * (PowerSeries.C k - 1) * p - 3 * PowerSeries.C k * p ^ 2)
+  (hr :
+    (4 * TraceAudit.vSeries (k - 1) k - 2 * (PowerSeries.C k - 1) - 2 * PowerSeries.C k * p) *
+        PowerSeries.derivative p ^ 2 =
+      PowerSeries.derivative (PowerSeries.derivative p) *
+        (PowerSeries.derivative p + PowerSeries.X * PowerSeries.derivative (PowerSeries.derivative p))) :
+  TraceAudit.gaugeOp k H = -PowerSeries.C k * H * p
+TraceAudit.GaugeODE.pow_first (p : PowerSeries ℝ) (n : ℕ) :
+  p * PowerSeries.derivative (p ^ n) = ↑n * p ^ n * PowerSeries.derivative p
+TraceAudit.GaugeODE.pow_second (p : PowerSeries ℝ) (n : ℕ) :
+  p ^ 2 * PowerSeries.derivative (PowerSeries.derivative (p ^ n)) =
+    ↑n * (↑n - 1) * p ^ n * PowerSeries.derivative p ^ 2 +
+      ↑n * p * p ^ n * PowerSeries.derivative (PowerSeries.derivative p)
+TraceAudit.GaugeODE.gauge_shift (H p : PowerSeries ℝ) (hs : H ^ 2 = PowerSeries.derivative p) :
+  2 * PowerSeries.derivative H * PowerSeries.derivative p = H * PowerSeries.derivative (PowerSeries.derivative p)
+TraceAudit.GaugeODE.gauge_apply (k : ℝ) (H p : PowerSeries ℝ) (hn : p ≠ 0) (hs : H ^ 2 = PowerSeries.derivative p)
+  (ha : PowerSeries.X * PowerSeries.derivative p ^ 2 = p - (PowerSeries.C k - 1) * p ^ 2 - PowerSeries.C k * p ^ 3)
+  (hb :
+    PowerSeries.derivative p + 2 * PowerSeries.X * PowerSeries.derivative (PowerSeries.derivative p) =
+      1 - 2 * (PowerSeries.C k - 1) * p - 3 * PowerSeries.C k * p ^ 2)
+  (hz : TraceAudit.gaugeOp k H = -PowerSeries.C k * H * p) (n : ℕ) :
+  TraceAudit.gaugeOp k (H * p ^ n) =
+    PowerSeries.C (-k * (↑n + 1) ^ 2) * (H * p ^ (n + 1)) + PowerSeries.C ((1 - k) * ↑n * (↑n + 1)) * (H * p ^ n) +
+      PowerSeries.C (↑n ^ 2) * (H * p ^ (n - 1))
+TraceAudit.gauge_exists (k : ℝ) (hk : 0 < k) :
+  ∃ H y,
+    PowerSeries.constantCoeff H = 1 ∧
+      PowerSeries.constantCoeff y = 1 ∧
+        ∀ (n : ℕ),
+          TraceAudit.gaugeOp k (H * (PowerSeries.X * y) ^ n) =
+            PowerSeries.C (-k * (↑n + 1) ^ 2) * (H * (PowerSeries.X * y) ^ (n + 1)) +
+                PowerSeries.C ((1 - k) * ↑n * (↑n + 1)) * (H * (PowerSeries.X * y) ^ n) +
+              PowerSeries.C (↑n ^ 2) * (H * (PowerSeries.X * y) ^ (n - 1))
+Direct.times_pot (p : ℕ) (a : Direct.Row) (v : ℕ → ℝ) (n : ℕ) :
+  Direct.times p a (Direct.pot v) n =
+    (Polynomial.X + ↑(↑n - ↑p)) ^ 2 * a n + ∑ l ∈ Finset.range n, Polynomial.C (v l) * a (n - 1 - l)
+Direct.radial_match (v : ℕ → ℝ) (m j r : ℕ) (hr : r ≤ m) :
+  Direct.rowPow (Direct.pot v) j r = Direct.power v m j (↑j - ↑r)
+Direct.assoc_zero (j : ℕ) (a b c : Direct.Row) :
+  Direct.times j (Direct.times j a b) c = Direct.times j a (Direct.times 0 b c)
+Direct.intertwine (a b U : Direct.Row) (h : Direct.times 0 U a = Direct.times 1 b U) (j : ℕ) :
+  Direct.times 0 U (Direct.rowPow a j) = Direct.times j (Direct.rowPow b j) U
+Direct.rotate (U Q : Direct.Row) (j : ℕ) (hq : ∀ (r i : ℕ), i + r < j → (Polynomial.X - ↑i) ^ 2 ∣ Q r) :
+  HeunBand.mean (Direct.times 0 U Q j) = HeunBand.mean (Direct.times j Q U j)
+Direct.conjugate_mean (v : ℕ → ℝ) (b U W : Direct.Row) (h : Direct.times 0 U (Direct.pot v) = Direct.times 1 b U)
+  (hu : Direct.times 0 U W = Direct.rowPow b 0) (hw : Direct.times 0 W U = Direct.rowPow b 0) (j : ℕ) :
+  HeunBand.mean (Direct.rowPow b j j) = HeunBand.mean (Direct.power v j j 0)
+Direct.to_top (k : ℝ) (U : Direct.Row) (r : ℕ) :
+  Direct.times 1 (Direct.top k) U r =
+    (Polynomial.X ^ 2 * Direct.sh (-1) (U r) +
+        if r = 0 then 0 else Polynomial.C (1 - k) * Polynomial.X * (Polynomial.X + 1) * U (r - 1)) +
+      if r < 2 then 0 else Polynomial.C (-k) * (Polynomial.X + 1) ^ 2 * Direct.sh 1 (U (r - 2))
+TraceAudit.gauge_monomial_coeff (H y : PowerSeries ℝ) (m a : ℕ) :
+  (PowerSeries.coeff m) (H * (PowerSeries.X * y) ^ a) = if a ≤ m then (PowerSeries.coeff (m - a)) (H * y ^ a) else 0
+TraceAudit.gauge_potential_coeff (k : ℝ) (H y : PowerSeries ℝ) (n r : ℕ) :
+  (PowerSeries.coeff (n + r)) (TraceAudit.vSeries (k - 1) k * (H * (PowerSeries.X * y) ^ (n + 1))) =
+    ∑ l ∈ Finset.range r, TraceAudit.potential (k - 1) k l * (PowerSeries.coeff (r - 1 - l)) (H * y ^ (n + 1))
+TraceAudit.gauge_lhs_coeff (k : ℝ) (H y : PowerSeries ℝ) (n r : ℕ) :
+  (PowerSeries.coeff (n + r)) (TraceAudit.gaugeOp k (H * (PowerSeries.X * y) ^ (n + 1))) =
+    (↑n + 1 + ↑r) ^ 2 * (PowerSeries.coeff r) (H * y ^ (n + 1)) +
+      ∑ l ∈ Finset.range r, TraceAudit.potential (k - 1) k l * (PowerSeries.coeff (r - 1 - l)) (H * y ^ (n + 1))
+TraceAudit.gauge_rhs_coeff (k : ℝ) (H y : PowerSeries ℝ) (n r : ℕ) :
+  (PowerSeries.coeff (n + r))
+      (PowerSeries.C (-k * (↑(n + 1) + 1) ^ 2) * (H * (PowerSeries.X * y) ^ (n + 1 + 1)) +
+          PowerSeries.C ((1 - k) * ↑(n + 1) * (↑(n + 1) + 1)) * (H * (PowerSeries.X * y) ^ (n + 1)) +
+        PowerSeries.C (↑(n + 1) ^ 2) * (H * (PowerSeries.X * y) ^ (n + 1 - 1))) =
+    ((↑n + 1) ^ 2 * (PowerSeries.coeff r) (H * y ^ n) +
+        if r = 0 then 0 else (1 - k) * (↑n + 1) * (↑n + 1 + 1) * (PowerSeries.coeff (r - 1)) (H * y ^ (n + 1))) +
+      if r < 2 then 0 else -k * (↑n + 1 + 1) ^ 2 * (PowerSeries.coeff (r - 2)) (H * y ^ (n + 1 + 1))
+TraceAudit.eq_of_eval_succ (p q : Polynomial ℝ)
+  (h : ∀ (n : ℕ), Polynomial.eval (↑(n + 1)) p = Polynomial.eval (↑(n + 1)) q) : p = q
+TraceAudit.gauge_step (k : ℝ) (U : ℕ → Polynomial ℝ) (H y : PowerSeries ℝ)
+  (hU : ∀ (l n : ℕ), Polynomial.eval (↑n) (U l) = (PowerSeries.coeff l) (H * y ^ n))
+  (hG :
+    ∀ (n : ℕ),
+      TraceAudit.gaugeOp k (H * (PowerSeries.X * y) ^ n) =
+        PowerSeries.C (-k * (↑n + 1) ^ 2) * (H * (PowerSeries.X * y) ^ (n + 1)) +
+            PowerSeries.C ((1 - k) * ↑n * (↑n + 1)) * (H * (PowerSeries.X * y) ^ n) +
+          PowerSeries.C (↑n ^ 2) * (H * (PowerSeries.X * y) ^ (n - 1)))
+  (r : ℕ) :
+  (Polynomial.X + ↑r) ^ 2 * U r +
+      ∑ l ∈ Finset.range r, Polynomial.C (TraceAudit.potential (k - 1) k l) * U (r - 1 - l) =
+    (Polynomial.X ^ 2 * Direct.sh (-1) (U r) +
+        if r = 0 then 0 else Polynomial.C (1 - k) * Polynomial.X * (Polynomial.X + 1) * U (r - 1)) +
+      if r < 2 then 0 else Polynomial.C (-k) * (Polynomial.X + 1) ^ 2 * Direct.sh 1 (U (r - 2))
+Direct.below_bottom (k : ℝ) (j : ℕ) (d : ℤ) (hd : d < -↑j) : HeunBand.twalk k 1 j d = 0
+Direct.times_top (k : ℝ) (p : ℕ) (a : Direct.Row) (r : ℕ) :
+  Direct.times p a (Direct.top k) (r + 2) =
+    a r * Direct.sh (↑r - ↑p) (Polynomial.C (-k) * (Polynomial.X + 1) ^ 2) +
+        a (r + 1) * Direct.sh (↑r + 1 - ↑p) (Polynomial.C (1 - k) * Polynomial.X * (Polynomial.X + 1)) +
+      a (r + 2) * Direct.sh (↑r + 2 - ↑p) (Polynomial.X ^ 2)
+Direct.top_band (k : ℝ) (j r : ℕ) : Direct.rowPow (Direct.top k) j r = (-1) ^ (r + j) * HeunBand.twalk k 1 j (↑r - ↑j)
+Direct.top_eq (k : ℝ) (j : ℕ) : Direct.rowPow (Direct.top k) j j = HeunBand.twalk k 1 j 0
+Direct.triangle.{u_1} {M : Type u_1} [AddCommMonoid M] (g : ℕ → ℕ → M) (r : ℕ) :
+  ∑ i ∈ Finset.range (r + 1), ∑ j ∈ Finset.range (i + 1), g i j =
+    ∑ j ∈ Finset.range (r + 1), ∑ l ∈ Finset.range (r - j + 1), g (j + l) j
+Direct.prod_assoc (U V W : ℕ → Polynomial ℝ) : Direct.prod (Direct.prod U V) W = Direct.prod U (Direct.prod V W)
+Direct.leftInv_prod (U : ℕ → Polynomial ℝ) (hu : U 0 = 1) (r : ℕ) :
+  Direct.prod (Direct.leftInv U) U r = if r = 0 then 1 else 0
+Direct.prod_rightInv (U : ℕ → Polynomial ℝ) (hu : U 0 = 1) (r : ℕ) :
+  Direct.prod U (Direct.rightInv U) r = if r = 0 then 1 else 0
+Direct.prod_inverse (U : ℕ → Polynomial ℝ) (hu : U 0 = 1) :
+  ∃ W, (∀ (r : ℕ), Direct.prod U W r = if r = 0 then 1 else 0) ∧ ∀ (r : ℕ), Direct.prod W U r = if r = 0 then 1 else 0
+Direct.gaugeTerm_zero (H y : PowerSeries ℝ) (hy : PowerSeries.constantCoeff y = 1) {l i : ℕ} (hi : l < i) :
+  Direct.gaugeTerm H y l i = 0
+Direct.gauge_binomial (H y : PowerSeries ℝ) (hy : PowerSeries.constantCoeff y = 1) (l n : ℕ) :
+  (PowerSeries.coeff l) (H * y ^ n) = ∑ i ∈ Finset.range (l + 1), ↑(n.choose i) * Direct.gaugeTerm H y l i
+Direct.gauge_exists (H y : PowerSeries ℝ) (hh : PowerSeries.constantCoeff H = 1)
+  (hy : PowerSeries.constantCoeff y = 1) :
+  ∃ U, U 0 = 1 ∧ ∀ (l n : ℕ), Polynomial.eval (↑n) (U l) = (PowerSeries.coeff l) (H * y ^ n)
+TraceAudit.continuous_kernelD (j : ℕ) {k : ℝ} (hk : 0 < k) : Continuous (TraceAudit.kernelD j k)
+TraceAudit.inner_toH (a b : C(↑TraceAudit.I, ℝ)) :
+  inner ℝ (TraceAudit.toH a) (TraceAudit.toH b) = ∫ (t : ↑TraceAudit.I), a t * b t
+TraceAudit.kernelOp_inner (j r : ℕ) {k : ℝ} (hk : 0 < k) (f g : TraceAudit.Space) :
+  inner ℝ ((TraceAudit.kernelOp j hk) f) ((TraceAudit.kernelOp r hk) g) =
+    ∫ (x : ↑TraceAudit.I), inner ℝ ((TraceAudit.sections j hk) x) f * inner ℝ ((TraceAudit.sections r hk) x) g
+TraceAudit.interval_as_unit (f : ℝ → ℝ) : ∫ (x : ℝ) in 0..1, f x = ∫ (x : ↑TraceAudit.I), f ↑x
+TraceAudit.sections_integral (j : ℕ) {k : ℝ} (hk : 0 < k) :
+  k * ∫ (x : ↑TraceAudit.I), inner ℝ ((TraceAudit.sections j hk) x) ((TraceAudit.sections 0 hk) x) =
+    TraceAudit.heunIntegral j k
+Direct.sh_add (t : ℤ) (p q : Polynomial ℝ) : Direct.sh t (p + q) = Direct.sh t p + Direct.sh t q
+Direct.sh_sub (t : ℤ) (p q : Polynomial ℝ) : Direct.sh t (p - q) = Direct.sh t p - Direct.sh t q
+Direct.sh_mul (t : ℤ) (p q : Polynomial ℝ) : Direct.sh t (p * q) = Direct.sh t p * Direct.sh t q
+Direct.sh_pow (t : ℤ) (p : Polynomial ℝ) (n : ℕ) : Direct.sh t (p ^ n) = Direct.sh t p ^ n
+Direct.sh_X (t : ℤ) : Direct.sh t Polynomial.X = Polynomial.X + ↑t
+Direct.sh_C (t : ℤ) (a : ℝ) : Direct.sh t (Polynomial.C a) = Polynomial.C a
+Direct.sh_one (t : ℤ) : Direct.sh t 1 = 1
+Direct.sh_nat (t : ℤ) (n : ℕ) : Direct.sh t ↑n = ↑n
+Direct.sh_int (t n : ℤ) : Direct.sh t ↑n = ↑n
+Direct.sh_zero (p : Polynomial ℝ) : Direct.sh 0 p = p
+Direct.sh_sh (t u : ℤ) (p : Polynomial ℝ) : Direct.sh t (Direct.sh u p) = Direct.sh (t + u) p
+Direct.sh_sum {ι : Type} (t : ℤ) (s : Finset ι) (p : ι → Polynomial ℝ) :
+  Direct.sh t (∑ l ∈ s, p l) = ∑ l ∈ s, Direct.sh t (p l)
+Direct.left_right (v : ℕ → ℝ) (m : ℕ) (a : Direct.Table) (h : ℤ) :
+  Direct.left v m (Direct.right v m a) h = Direct.right v m (Direct.left v m a) h
+Direct.power_right (v : ℕ → ℝ) (m j : ℕ) : Direct.power v m (j + 1) = Direct.right v m (Direct.power v m j)
+Direct.support (v : ℕ → ℝ) (m j : ℕ) (h : ℤ) (hh : ↑j < h) : Direct.power v m j h = 0
+Direct.square_factor (v : ℕ → ℝ) (m j : ℕ) (h : ℤ) (i : ℕ) (hi : ↑i < h) :
+  (Polynomial.X - ↑i) ^ 2 ∣ Direct.power v m j h
+Direct.one_shift (p : Polynomial ℝ) (hp : Polynomial.X ^ 2 ∣ p) : HeunBand.mean (Direct.sh 1 p) = HeunBand.mean p
+Direct.slide (t : ℕ) (q : Polynomial ℝ) (hq : ∀ i < t, (Polynomial.X - ↑i) ^ 2 ∣ q) :
+  HeunBand.mean (Direct.sh (↑t) q) = HeunBand.mean q
+Direct.mean_C (x : ℝ) (p : Polynomial ℝ) : HeunBand.mean (Polynomial.C x * p) = x * HeunBand.mean p
+Direct.lower (h : ℕ) (p : Polynomial ℝ) :
+  HeunBand.mean (Direct.F h * (Polynomial.X ^ 2 * Direct.sh (-1) p)) =
+    HeunBand.mean (Direct.G h * ((Polynomial.X - ↑h + 1) ^ 2 * p)) - ↑h ^ 3 * HeunBand.mean p
+Direct.upper (h l : ℕ) (x : ℝ) (p : Polynomial ℝ) (hp : ∀ i < l, (Polynomial.X - ↑i) ^ 2 ∣ p) :
+  HeunBand.mean (Direct.F h * (Polynomial.C x * Direct.sh (↑l) p)) =
+    HeunBand.mean (Direct.G h * (Polynomial.C x * p)) - 2 * (2 * ↑h + 1 + ↑l) * x * HeunBand.mean p
+Direct.transport (v : ℕ → ℝ) (m j h : ℕ) :
+  2 * (2 * ↑h + 1) * HeunBand.mean (Direct.power v m (j + 1) ↑h) =
+    ↑h ^ 3 * HeunBand.mean (Direct.power v m j (↑h - 1)) +
+      ∑ l ∈ Finset.range (m + 1), 2 * (2 * ↑h + 1 + ↑l) * v l * HeunBand.mean (Direct.power v m j (↑h + ↑l))
+Direct.radial_mean (m : ℕ) (d e : ℝ) (j h : ℕ) (hj : j ≤ m) :
+  HeunBand.mean (Direct.power (TraceAudit.potential d e) m j ↑h) = TraceAudit.radial d e 0 j h
+Direct.direct_log (k : ℝ) (j : ℕ) :
+  HeunBand.mean (Direct.power (TraceAudit.potential (k - 1) k) j j 0) = TraceAudit.logCoeff j k
+TraceAudit.pos_affine {k : ℝ} (hk : 0 < k) {x : ℝ} (hx : x ∈ Set.Icc 0 1) : 0 < 1 + k * x
+TraceAudit.kernel_graph_step (j : ℕ) {k : ℝ} (hk : 0 < k) (f : TraceAudit.Space) :
+  TraceAudit.RegularGraph k ((TraceAudit.kernelOp j hk) f) ((TraceAudit.kernelOp (j + 1) hk) f)
+TraceAudit.kernel_graph (j : ℕ) {k : ℝ} (hk : 0 < k) (f : TraceAudit.Space) :
+  TraceAudit.IterGraph k j ((TraceAudit.kernelOp 0 hk) f) ((TraceAudit.kernelOp j hk) f)
+TraceAudit.composed_iff (j : ℕ) {k : ℝ} (hk : 0 < k) (f g : TraceAudit.Space) :
+  TraceAudit.IterGraph k j ((TraceAudit.kernelOp 0 hk) ((TraceAudit.kernelOp 0 hk) f)) g ↔
+    g = (TraceAudit.composed j hk) f
+TraceAudit.hs.{u_1} {ι : Type u_1} [Countable ι] (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) {k : ℝ} (hk : 0 < k) :
+  Summable fun n => ‖(TraceAudit.kernelOp j hk) (e n)‖ ^ 2
+TraceAudit.nuclear.{u_1} {ι : Type u_1} [Countable ι] (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) {k : ℝ}
+  (hk : 0 < k) :
+  (Summable fun n => ‖(TraceAudit.kernelOp j hk) (e n)‖ * ‖(TraceAudit.kernelOp 0 hk) (e n)‖) ∧
+    HasSum
+      (fun n => ((InnerProductSpace.rankOne ℝ) ((TraceAudit.kernelOp j hk) (e n))) ((TraceAudit.kernelOp 0 hk) (e n)))
+      (TraceAudit.composed j hk)
+TraceAudit.diagonal_sum.{u_1} {ι : Type u_1} [Countable ι] (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) {k : ℝ}
+  (hk : 0 < k) :
+  HasSum (fun n => inner ℝ ((TraceAudit.composed j hk) (e n)) (e n))
+    (∫ (x : ↑TraceAudit.I), inner ℝ ((TraceAudit.sections j hk) x) ((TraceAudit.sections 0 hk) x))
+TraceAudit.trace_integral.{u_1} {ι : Type u_1} [Countable ι] (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) {k : ℝ}
+  (hk : 0 < k) : TraceAudit.moment e j hk = TraceAudit.heunIntegral j k
+TraceAudit.index_countable.{u_2} {κ : Type u_2} (e : HilbertBasis κ ℝ TraceAudit.Space) : Countable κ
+TraceAudit.basis_exists : ∃ w, Countable ↑w ∧ Nonempty (HilbertBasis ↑w ℝ TraceAudit.Space)
+TraceAudit.radial_support (d e N : ℝ) (j k : ℕ) (bad : j < k) : TraceAudit.radial d e N j k = 0
+TraceAudit.hEval_add (d e : ℝ) (n : ℕ) (f g : ℕ → ℝ) :
+  (TraceAudit.hEval d e n fun i => f i + g i) = TraceAudit.hEval d e n f + TraceAudit.hEval d e n g
+TraceAudit.hEval_scale (d e : ℝ) (n : ℕ) (a : ℝ) (f : ℕ → ℝ) :
+  (TraceAudit.hEval d e n fun i => a * f i) = a * TraceAudit.hEval d e n f
+TraceAudit.hEval_sum {α : Type} (d e : ℝ) (n : ℕ) (s : Finset α) (f : α → ℕ → ℝ) :
+  (TraceAudit.hEval d e n fun h => ∑ i ∈ s, f i h) = ∑ i ∈ s, TraceAudit.hEval d e n (f i)
+TraceAudit.hEval_mul (d e : ℝ) (m n : ℕ) (f g : ℕ → ℝ) (hf : ∀ (i : ℕ), m < 2 * i → f i = 0)
+  (hg : ∀ (i : ℕ), n < 2 * i → g i = 0) :
+  (TraceAudit.hEval d e (m + n) fun h => ∑ i ∈ Finset.range (h + 1), f i * g (h - i)) =
+    TraceAudit.hEval d e m f * TraceAudit.hEval d e n g
+TraceAudit.potential_step (d e : ℝ) (n : ℕ) :
+  TraceAudit.potential d e (n + 3) =
+    96 / (4 * ↑n ^ 2 + 22 * ↑n + 18) * ∑ i, TraceAudit.potential d e (↑i + 1) * TraceAudit.potential d e (n + 1 - ↑i)
+TraceAudit.potential_eval (d e : ℝ) (l : ℕ) :
+  TraceAudit.potential d e l = TraceAudit.hEval d e (l + 1) fun h => ↑(TraceAudit.pot l h)
+TraceAudit.evalBound_add (z : ℝ) (j : ℕ) (f g : ℕ → ℝ) :
+  (TraceAudit.evalBound z j fun i => f i + g i) = TraceAudit.evalBound z j f + TraceAudit.evalBound z j g
+TraceAudit.evalBound_scale (z : ℝ) (j : ℕ) (a : ℝ) (f : ℕ → ℝ) :
+  (TraceAudit.evalBound z j fun i => a * f i) = a * TraceAudit.evalBound z j f
+TraceAudit.evalBound_sum {α : Type} (z : ℝ) (j : ℕ) (s : Finset α) (f : α → ℕ → ℝ) :
+  (TraceAudit.evalBound z j fun h => ∑ i ∈ s, f i h) = ∑ i ∈ s, TraceAudit.evalBound z j (f i)
+TraceAudit.evalBound_step (z : ℝ) (j : ℕ) (A B : ℕ → ℝ) (top : A (j + 1) = 0) :
+  (TraceAudit.evalBound z (j + 1) fun r => A r + if r = 0 then 0 else B (r - 1)) =
+    TraceAudit.evalBound z j A + z * TraceAudit.evalBound z j B
+TraceAudit.rEval_zero (z : ℝ) (j k h : ℕ) (bad : j < k + 2 * h) : TraceAudit.rEval z j k h = 0
+TraceAudit.rEval_step (z : ℝ) (j k h : ℕ) :
+  TraceAudit.rEval z (j + 1) k h =
+    (↑(TraceAudit.back k) + z * ↑(TraceAudit.slope k)) * TraceAudit.rEval z j (k - 1) h +
+      z *
+        ∑ l ∈ Finset.range (j + 1),
+          ↑(TraceAudit.scale k l) *
+            ∑ t ∈ Finset.range (h + 1), ↑(TraceAudit.pot l t) * TraceAudit.rEval z j (k + l) (h - t)
+TraceAudit.hEval_up (d e z : ℝ) (j k l : ℕ) :
+  (TraceAudit.hEval d e (j + 1 - k) fun h =>
+      ∑ t ∈ Finset.range (h + 1), ↑(TraceAudit.pot l t) * TraceAudit.rEval z j (k + l) (h - t)) =
+    TraceAudit.potential d e l * TraceAudit.hEval d e (j - (k + l)) (TraceAudit.rEval z j (k + l))
+TraceAudit.back_slope (N : ℝ) (k : ℕ) :
+  ↑(TraceAudit.back k) + (1 - N ^ 2) * ↑(TraceAudit.slope k) = ↑k * (↑k ^ 2 - N ^ 2 / 4) / (2 * (2 * ↑k + 1))
+TraceAudit.radial_formula (d e N : ℝ) (j k : ℕ) :
+  TraceAudit.radial d e N j k = TraceAudit.hEval d e (j - k) (TraceAudit.rEval (1 - N ^ 2) j k)
+TraceAudit.radial_expansion (d e N : ℝ) (j : ℕ) :
+  TraceAudit.radial d e N j 0 =
+    ∑ h ∈ Finset.range (j / 2 + 1), (Polynomial.aeval (1 - N ^ 2)) (TraceAudit.P j h) * d ^ (j - 2 * h) * e ^ h
+TraceAudit.radial_zero_logCoeff (j : ℕ) (x : ℝ) : TraceAudit.radial (x - 1) x 0 j 0 = TraceAudit.logCoeff j x
+TraceAudit.ps_product (A B : PowerSeries ℝ) (n : ℕ) :
+  (PowerSeries.coeff n) (A * B) = ∑ i ∈ Finset.range (n + 1), (PowerSeries.coeff i) A * (PowerSeries.coeff (n - i)) B
+TraceAudit.coordinate_origin (d e : ℝ) : PowerSeries.constantCoeff (TraceAudit.coordinate d e) = -d / 3
+TraceAudit.coordinate_initial (d e : ℝ) :
+  PowerSeries.constantCoeff (PowerSeries.derivative (TraceAudit.coordinate d e)) = -e
+TraceAudit.euler_coeff (A : PowerSeries ℝ) (n : ℕ) :
+  (PowerSeries.coeff n) (PowerSeries.X * PowerSeries.derivative A) = (PowerSeries.coeff n) A * ↑n
+TraceAudit.coordinate_ode (d e : ℝ) :
+  have T := TraceAudit.coordinate d e;
+  2 * (PowerSeries.X * PowerSeries.derivative (PowerSeries.derivative T)) + PowerSeries.derivative T =
+    3 * (T * T) - PowerSeries.C (TraceAudit.uParam d e)
+TraceAudit.coordinate_first (d e : ℝ) :
+  have T := TraceAudit.coordinate d e;
+  PowerSeries.X * PowerSeries.derivative T ^ 2 =
+    T ^ 3 - PowerSeries.C (TraceAudit.uParam d e) * T - PowerSeries.C (TraceAudit.vParam d e)
+TraceAudit.Regularized.cubic_deriv (u v : ℝ) (T : PowerSeries ℝ) :
+  PowerSeries.derivative (TraceAudit.Regularized.cubic u v T) = (3 * T ^ 2 - PowerSeries.C u) * PowerSeries.derivative T
+TraceAudit.Regularized.num_deriv (u v : ℝ) (T : PowerSeries ℝ) :
+  TraceAudit.Regularized.cubic u v T * PowerSeries.derivative (TraceAudit.Regularized.num u v T) -
+      TraceAudit.Regularized.num u v T * PowerSeries.derivative (TraceAudit.Regularized.cubic u v T) =
+    TraceAudit.Regularized.jac u v T * PowerSeries.derivative T
+TraceAudit.Regularized.duplication (u v : ℝ) (T : PowerSeries ℝ) :
+  TraceAudit.Regularized.jac u v T ^ 2 =
+    TraceAudit.Regularized.num u v T ^ 3 -
+        16 * PowerSeries.C u * TraceAudit.Regularized.cubic u v T ^ 2 * TraceAudit.Regularized.num u v T -
+      64 * PowerSeries.C v * TraceAudit.Regularized.cubic u v T ^ 3
+TraceAudit.Regularized.quotient_deriv (P A F : PowerSeries ℝ) (h : F * P = PowerSeries.X * A) :
+  P ^ 2 * (PowerSeries.X * PowerSeries.derivative F - F) =
+    PowerSeries.X ^ 2 * (P * PowerSeries.derivative A - A * PowerSeries.derivative P)
+TraceAudit.Regularized.dup_first (u v : ℝ) (T F : PowerSeries ℝ) (hd : PowerSeries.derivative T ≠ 0)
+  (ht : PowerSeries.X * PowerSeries.derivative T ^ 2 = TraceAudit.Regularized.cubic u v T)
+  (hf : F * PowerSeries.derivative T ^ 2 = TraceAudit.Regularized.num u v T) :
+  (PowerSeries.X * PowerSeries.derivative F - F) ^ 2 =
+    F ^ 3 - 16 * PowerSeries.C u * PowerSeries.X ^ 2 * F - 64 * PowerSeries.C v * PowerSeries.X ^ 3
+TraceAudit.Regularized.dup_zero (u v : ℝ) (T F : PowerSeries ℝ)
+  (hd : PowerSeries.constantCoeff (PowerSeries.derivative T) ≠ 0)
+  (ht : PowerSeries.X * PowerSeries.derivative T ^ 2 = TraceAudit.Regularized.cubic u v T)
+  (hf : F * PowerSeries.derivative T ^ 2 = TraceAudit.Regularized.num u v T) : PowerSeries.constantCoeff F = 1
+TraceAudit.Regularized.second (u v : ℝ) (F : PowerSeries ℝ) (h0 : PowerSeries.constantCoeff F = 1)
+  (h :
+    (PowerSeries.X * PowerSeries.derivative F - F) ^ 2 =
+      F ^ 3 - 16 * PowerSeries.C u * PowerSeries.X ^ 2 * F - 64 * PowerSeries.C v * PowerSeries.X ^ 3) :
+  2 * TraceAudit.Regularized.eul (TraceAudit.Regularized.eul F) - 5 * TraceAudit.Regularized.eul F + 3 * F =
+    3 * (F * F) - PowerSeries.C (16 * u) * PowerSeries.X ^ 2
+TraceAudit.Regularized.ode_coeff (u : ℝ) (F : PowerSeries ℝ)
+  (h :
+    2 * TraceAudit.Regularized.eul (TraceAudit.Regularized.eul F) - 5 * TraceAudit.Regularized.eul F + 3 * F =
+      3 * (F * F) - PowerSeries.C (16 * u) * PowerSeries.X ^ 2)
+  (n : ℕ) :
+  (2 * ↑n ^ 2 - 5 * ↑n + 3) * (PowerSeries.coeff n) F =
+    3 * ∑ i ∈ Finset.range (n + 1), (PowerSeries.coeff i) F * (PowerSeries.coeff (n - i)) F -
+      if n = 2 then 16 * u else 0
+TraceAudit.Regularized.initials (u v : ℝ) (F : PowerSeries ℝ) (h0 : PowerSeries.constantCoeff F = 1)
+  (h :
+    (PowerSeries.X * PowerSeries.derivative F - F) ^ 2 =
+      F ^ 3 - 16 * PowerSeries.C u * PowerSeries.X ^ 2 * F - 64 * PowerSeries.C v * PowerSeries.X ^ 3) :
+  (PowerSeries.coeff 1) F = 0 ∧ (PowerSeries.coeff 2) F = 16 * u / 5 ∧ (PowerSeries.coeff 3) F = 64 * v / 7
+TraceAudit.Regularized.interior_sum (F : PowerSeries ℝ) (n : ℕ) (h0 : PowerSeries.constantCoeff F = 1)
+  (h₁ : (PowerSeries.coeff 1) F = 0) :
+  ∑ i ∈ Finset.range (n + 4 + 1), (PowerSeries.coeff i) F * (PowerSeries.coeff (n + 4 - i)) F =
+    ∑ i, (PowerSeries.coeff (↑i + 2)) F * (PowerSeries.coeff (n + 2 - ↑i)) F + 2 * (PowerSeries.coeff (n + 4)) F
+TraceAudit.Regularized.regular_step (u : ℝ) (F : PowerSeries ℝ) (h0 : PowerSeries.constantCoeff F = 1)
+  (h₁ : (PowerSeries.coeff 1) F = 0)
+  (h :
+    2 * TraceAudit.Regularized.eul (TraceAudit.Regularized.eul F) - 5 * TraceAudit.Regularized.eul F + 3 * F =
+      3 * (F * F) - PowerSeries.C (16 * u) * PowerSeries.X ^ 2)
+  (n : ℕ) :
+  (4 * ↑n ^ 2 + 22 * ↑n + 18) * (PowerSeries.coeff (n + 4)) F =
+    6 * ∑ i, (PowerSeries.coeff (↑i + 2)) F * (PowerSeries.coeff (n + 2 - ↑i)) F
+TraceAudit.Regularized.identify (d e : ℝ) (F : PowerSeries ℝ) (h0 : PowerSeries.constantCoeff F = 1)
+  (h :
+    (PowerSeries.X * PowerSeries.derivative F - F) ^ 2 =
+      F ^ 3 - 16 * PowerSeries.C (TraceAudit.uParam d e) * PowerSeries.X ^ 2 * F -
+        64 * PowerSeries.C (TraceAudit.vParam d e) * PowerSeries.X ^ 3) :
+  F = 1 + 16 * PowerSeries.X * (TraceAudit.vSeries d e - PowerSeries.C (d / 3))
+TraceAudit.regularization_of_first (d e : ℝ) (T : PowerSeries ℝ)
+  (hd : PowerSeries.constantCoeff (PowerSeries.derivative T) ≠ 0)
+  (ht :
+    PowerSeries.X * PowerSeries.derivative T ^ 2 =
+      T ^ 3 - PowerSeries.C (TraceAudit.uParam d e) * T - PowerSeries.C (TraceAudit.vParam d e)) :
+  (1 + 16 * PowerSeries.X * (TraceAudit.vSeries d e - PowerSeries.C (d / 3))) * PowerSeries.derivative T ^ 2 =
+    (3 * T ^ 2 - PowerSeries.C (TraceAudit.uParam d e)) ^ 2 - 8 * T * (PowerSeries.X * PowerSeries.derivative T ^ 2)
+TraceAudit.regularization (d e : ℝ) (he : e ≠ 0) :
+  have T := TraceAudit.coordinate d e;
+  (1 + 16 * PowerSeries.X * (TraceAudit.vSeries d e - PowerSeries.C (d / 3))) * PowerSeries.derivative T ^ 2 =
+    (3 * T ^ 2 - PowerSeries.C (d ^ 2 / 3 + e)) ^ 2 - 8 * T * (PowerSeries.X * PowerSeries.derivative T ^ 2)
+TraceAudit.regular_rep_eq {f : TraceAudit.Space} {u v : ℝ → ℝ} (hu : ∀ x ∈ Set.Icc 0 1, DifferentiableAt ℝ u x)
+  (hv : ∀ x ∈ Set.Icc 0 1, DifferentiableAt ℝ v x) (hfu : ∀ᵐ (x : ↑TraceAudit.I), ↑↑f x = u ↑x)
+  (hfv : ∀ᵐ (x : ↑TraceAudit.I), ↑↑f x = v ↑x) : Set.EqOn u v (Set.Icc 0 1)
+TraceAudit.regular_expression_eq {k : ℝ} {u v : ℝ → ℝ} (he : Set.EqOn u v (Set.Icc 0 1))
+  (hu : ContinuousOn (deriv fun z => z * (1 - z) * (1 + k * z) * deriv u z) (Set.Icc 0 1))
+  (hv : ContinuousOn (deriv fun z => z * (1 - z) * (1 + k * z) * deriv v z) (Set.Icc 0 1)) :
+  Set.EqOn (TraceAudit.heunX k u) (TraceAudit.heunX k v) (Set.Icc 0 1)
+TraceAudit.regular_unique {k : ℝ} {f g h : TraceAudit.Space} (hg : TraceAudit.RegularGraph k f g)
+  (hh : TraceAudit.RegularGraph k f h) : g = h
+TraceAudit.iter_unique {k : ℝ} {j : ℕ} {f g h : TraceAudit.Space} (hg : TraceAudit.IterGraph k j f g)
+  (hh : TraceAudit.IterGraph k j f h) : g = h
+TraceAudit.section_L1 (f : TraceAudit.Space) : MeasureTheory.Integrable (fun t => ↑↑f t) MeasureTheory.volume
+TraceAudit.section_int (f : TraceAudit.Space) (i : ℕ) {v : ℝ} (hv : 0 < v) :
+  MeasureTheory.Integrable (fun t => TraceAudit.dk i v ↑t * ↑↑f t) MeasureTheory.volume
+TraceAudit.sectionJet_diff (f : TraceAudit.Space) (i : ℕ) {v : ℝ} (hv : 0 < v) :
+  HasDerivAt (TraceAudit.sectionJet f i) (TraceAudit.sectionJet f (i + 1) v) v
+TraceAudit.sectionJet_iter (f : TraceAudit.Space) (i : ℕ) {v : ℝ} (hv : 0 < v) :
+  deriv^[i] (TraceAudit.sectionJet f 0) v = TraceAudit.sectionJet f i v
+TraceAudit.sectionJet_smooth (f : TraceAudit.Space) : TraceAudit.SmoothPos (TraceAudit.sectionJet f 0)
+TraceAudit.sectionJet_contDiffOn (f : TraceAudit.Space) (i : ℕ) :
+  ContDiffOn ℝ (↑⊤) (TraceAudit.sectionJet f i) (Set.Ioi 0)
+TraceAudit.repD_contDiffOn (j : ℕ) (k : ℝ) (f : TraceAudit.Space) :
+  ContDiffOn ℝ (↑⊤) (TraceAudit.repD j k f) {x | 0 < 1 + k * x}
+TraceAudit.repD_diff (j : ℕ) (k : ℝ) (f : TraceAudit.Space) {x : ℝ} (hx : 0 < 1 + k * x) :
+  DifferentiableAt ℝ (TraceAudit.repD j k f) x
+TraceAudit.repFlux_contDiffOn (j : ℕ) (k : ℝ) (f : TraceAudit.Space) :
+  ContDiffOn ℝ (↑⊤) (TraceAudit.repFlux j k f) {x | 0 < 1 + k * x}
+TraceAudit.repD_flux_diff (j : ℕ) (k : ℝ) (f : TraceAudit.Space) {x : ℝ} (hx : 0 < 1 + k * x) :
+  DifferentiableAt ℝ (TraceAudit.repFlux j k f) x
+TraceAudit.repD_boundary (j : ℕ) {k : ℝ} (hk : 0 < k) (f : TraceAudit.Space) :
+  Filter.Tendsto (TraceAudit.repFlux j k f) (nhds 0) (nhds 0) ∧
+    Filter.Tendsto (TraceAudit.repFlux j k f) (nhds 1) (nhds 0)
+TraceAudit.repD_step (j : ℕ) {k : ℝ} (hk : 0 < k) (f : TraceAudit.Space) {x : ℝ} (hx : 0 < 1 + k * x) :
+  TraceAudit.heunX k (TraceAudit.repD j k f) x = TraceAudit.repD (j + 1) k f x
+TraceAudit.repD_integral (j : ℕ) {k : ℝ} (hk : 0 < k) (f : TraceAudit.Space) {x : ℝ} (hx : 0 < 1 + k * x) :
+  TraceAudit.repD j k f x = ∫ (t : ↑TraceAudit.I), (TraceAudit.heunX k)^[j] (TraceAudit.kernelX k ↑t) x * ↑↑f t
+TraceAudit.section_repD (j : ℕ) {k : ℝ} (hk : 0 < k) (f : TraceAudit.Space) (x : ↑TraceAudit.I) :
+  inner ℝ ((TraceAudit.sections j hk) x) f = TraceAudit.repD j k f ↑x
+TraceAudit.kernelOp_repD (j : ℕ) {k : ℝ} (hk : 0 < k) (f : TraceAudit.Space) :
+  ∀ᵐ (x : ↑TraceAudit.I), ↑↑((TraceAudit.kernelOp j hk) f) x = TraceAudit.repD j k f ↑x
+TraceAudit.kernelOp_ae (j : ℕ) {k : ℝ} (hk : 0 < k) (f : TraceAudit.Space) :
+  (fun x => ↑↑((TraceAudit.kernelOp j hk) f) x) =ᵐ[MeasureTheory.volume] fun x =>
+    ∫ (t : ↑TraceAudit.I), TraceAudit.kernelD j k (x, t) * ↑↑f t
+TraceAudit.kernelOp_pairing (j : ℕ) {k : ℝ} (hk : 0 < k) (f g : TraceAudit.Space) :
+  inner ℝ ((TraceAudit.kernelOp j hk) f) g =
+    ∫ (x : ↑TraceAudit.I) (t : ↑TraceAudit.I), TraceAudit.kernelD j k (x, t) * (↑↑g x * ↑↑f t)
+TraceAudit.kernel_symmetric (j : ℕ) {k : ℝ} (hk : 0 < k)
+  (hs : ∀ (x t : ↑TraceAudit.I), TraceAudit.kernelD j k (x, t) = TraceAudit.kernelD j k (t, x)) :
+  ContinuousLinearMap.adjoint (TraceAudit.kernelOp j hk) = TraceAudit.kernelOp j hk
+TraceAudit.kernel_selfadjoint {k : ℝ} (hk : 0 < k) :
+  ContinuousLinearMap.adjoint (TraceAudit.kernelOp 0 hk) = TraceAudit.kernelOp 0 hk
+TraceAudit.trace_nuclear.{u_1, u_2, u_3} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedAddCommGroup F]
+  [InnerProductSpace ℝ E] [InnerProductSpace ℝ F] [CompleteSpace E] [CompleteSpace F] {ι : Type u_3}
+  (e : HilbertBasis ι ℝ E) (A B : E →L[ℝ] F) (hA : Summable fun n => ‖A (e n)‖ ^ 2)
+  (hB : Summable fun n => ‖B (e n)‖ ^ 2) :
+  (Summable fun n => ‖A (e n)‖ * ‖B (e n)‖) ∧
+    HasSum (fun n => ((InnerProductSpace.rankOne ℝ) (A (e n))) (B (e n))) (A ∘SL ContinuousLinearMap.adjoint B)
+TraceAudit.summable_hs_entries.{u_1, u_2, u_3, u_4} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ E] [InnerProductSpace ℝ F] {ι : Type u_3} {κ : Type u_4}
+  (e : HilbertBasis ι ℝ E) (d : HilbertBasis κ ℝ F) (A : E →L[ℝ] F) (hA : Summable fun n => ‖A (e n)‖ ^ 2) :
+  Summable fun p => ‖inner ℝ (d p.2) (A (e p.1))‖ ^ 2
+TraceAudit.trace_cyclic.{u_1, u_2, u_3, u_4} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedAddCommGroup F]
+  [InnerProductSpace ℝ E] [InnerProductSpace ℝ F] [CompleteSpace E] [CompleteSpace F] {ι : Type u_3} {κ : Type u_4}
+  (e : HilbertBasis ι ℝ E) (d : HilbertBasis κ ℝ F) (A B : E →L[ℝ] F) (hA : Summable fun n => ‖A (e n)‖ ^ 2)
+  (hB : Summable fun n => ‖B (e n)‖ ^ 2) {t : ℝ}
+  (h : HasSum (fun n => inner ℝ ((ContinuousLinearMap.adjoint B ∘SL A) (e n)) (e n)) t) :
+  HasSum (fun n => inner ℝ ((A ∘SL ContinuousLinearMap.adjoint B) (d n)) (d n)) t
+TraceAudit.trace_pair.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {α : Type u_2}
+  {ι : Type u_3} [MeasurableSpace α] [TopologicalSpace α] [OpensMeasurableSpace α] [CompactSpace α] [Countable ι]
+  (μ : MeasureTheory.Measure α) [MeasureTheory.IsFiniteMeasure μ] (e : HilbertBasis ι ℝ E) (a b : α → E)
+  (ha : Continuous a) (hb : Continuous b) :
+  HasSum (fun n => ∫ (x : α), inner ℝ (a x) (e n) * inner ℝ (b x) (e n) ∂μ) (∫ (x : α), inner ℝ (a x) (b x) ∂μ)
+TraceAudit.trace_unit.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_2}
+  [Countable ι] (e : HilbertBasis ι ℝ E) (a b : ↑unitInterval → E) (ha : Continuous a) (hb : Continuous b) :
+  HasSum (fun n => ∫ (x : ↑unitInterval), inner ℝ (a x) (e n) * inner ℝ (b x) (e n))
+    (∫ (x : ↑unitInterval), inner ℝ (a x) (b x))
+TraceAudit.trace_hs.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {F : Type u_2}
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] {ι : Type u_3} [Countable ι] (e : HilbertBasis ι ℝ E) (A : E →L[ℝ] F)
+  (a : ↑unitInterval → E) (ha : Continuous a)
+  (hA : ∀ (f g : E), inner ℝ (A f) (A g) = ∫ (x : ↑unitInterval), inner ℝ (a x) f * inner ℝ (a x) g) :
+  HasSum (fun n => ‖A (e n)‖ ^ 2) (∫ (x : ↑unitInterval), ‖a x‖ ^ 2)
+TraceAudit.trace_adjoint.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {F : Type u_2}
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace E] [CompleteSpace F] {ι : Type u_3} [Countable ι]
+  (e : HilbertBasis ι ℝ E) (A B : E →L[ℝ] F) (a b : ↑unitInterval → E) (ha : Continuous a) (hb : Continuous b)
+  (hAB : ∀ (f g : E), inner ℝ (A f) (B g) = ∫ (x : ↑unitInterval), inner ℝ (a x) f * inner ℝ (b x) g) :
+  HasSum (fun n => inner ℝ ((ContinuousLinearMap.adjoint B ∘SL A) (e n)) (e n))
+    (∫ (x : ↑unitInterval), inner ℝ (a x) (b x))
+TraceAudit.absolute_trace.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) {k : ℝ} (hk : 0 < k) :
+  Summable fun n => ‖inner ℝ ((TraceAudit.composed j hk) (e n)) (e n)‖
+TraceAudit.trace_exact.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) {k : ℝ} (hk : 0 < k) :
+  TraceAudit.moment e j hk = TraceAudit.scalarTrace j (HeunBand.supportBox j) (HeunBand.normalCoeff j) k
+TraceAudit.trace_mixed.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) {k : ℝ} (hk : 0 < k) :
+  (∀ (h : ℕ), 2 * h ≤ j → 0 < TraceAudit.mixed j h) ∧
+    TraceAudit.normalB (HeunBand.supportBox j) (HeunBand.normalCoeff j) k =
+        ∑ h ∈ Finset.range (j / 2 + 1), ↑(TraceAudit.mixed j h) * (k - 1) ^ (j - 2 * h) * k ^ h ∧
+      TraceAudit.moment e j hk =
+        TraceAudit.normalA (HeunBand.supportBox j) (HeunBand.normalCoeff j) k +
+          TraceAudit.normalB (HeunBand.supportBox j) (HeunBand.normalCoeff j) k * Real.log (1 + k)
+TraceAudit.trace_classification.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) {k : ℝ}
+  (hk : 0 < k) (halg : IsAlgebraic ℚ k) :
+  ((∃ q, TraceAudit.moment e j hk = ↑q) ↔ k = 1 ∧ Odd j) ∧
+    (Transcendental ℚ (TraceAudit.moment e j hk) ↔ ¬(k = 1 ∧ Odd j))
+TraceAudit.graph_main.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) {k : ℝ} (hk : 0 < k) :
+  ∃! G,
+    (∀ (f : TraceAudit.Space),
+        TraceAudit.IterGraph k j ((TraceAudit.kernelOp 0 hk) ((TraceAudit.kernelOp 0 hk) f)) (G f)) ∧
+      (Summable fun i => ‖inner ℝ (G (e i)) (e i)‖) ∧
+        (∀ (h : ℕ), 2 * h ≤ j → 0 < TraceAudit.mixed j h) ∧
+          k * ∑' (i : ι), inner ℝ (G (e i)) (e i) =
+              TraceAudit.normalA (HeunBand.supportBox j) (HeunBand.normalCoeff j) k +
+                (∑ h ∈ Finset.range (j / 2 + 1), ↑(TraceAudit.mixed j h) * (k - 1) ^ (j - 2 * h) * k ^ h) *
+                  Real.log (1 + k) ∧
+            (IsAlgebraic ℚ k → TraceAudit.Classification j k (k * ∑' (i : ι), inner ℝ (G (e i)) (e i)))
+TraceAudit.square_range {k : ℝ} (j : ℕ) (hk : 0 < k) :
+  (TraceAudit.squareK hk).range ≤ (TraceAudit.opPow (TraceAudit.heun hk) j).domain
+TraceAudit.weighted_graph {k : ℝ} (j : ℕ) (hk : 0 < k) (f : TraceAudit.Space) :
+  ((TraceAudit.squareK hk) f, (TraceAudit.weightedMap j hk) f) ∈ (TraceAudit.opPow (TraceAudit.heun hk) j).graph
+TraceAudit.weighted_eq {k : ℝ} (j : ℕ) (hk : 0 < k) : TraceAudit.weightedMap j hk = ↑(TraceAudit.composed j hk)
+TraceAudit.actual_eq {k : ℝ} (j : ℕ) (hk : 0 < k) : TraceAudit.actualProduct j hk = TraceAudit.composed j hk
+TraceAudit.actualTrace_eq.{u_1} {k : ℝ} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) (hk : 0 < k) :
+  TraceAudit.actualTrace e j hk = TraceAudit.moment e j hk
+TraceAudit.actual_nuclear.{u_1} {k : ℝ} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) (hk : 0 < k) :
+  (Summable fun n => ‖(TraceAudit.kernelOp j hk) (e n)‖ * ‖(TraceAudit.kernelOp 0 hk) (e n)‖) ∧
+    HasSum
+      (fun n => ((InnerProductSpace.rankOne ℝ) ((TraceAudit.kernelOp j hk) (e n))) ((TraceAudit.kernelOp 0 hk) (e n)))
+      (TraceAudit.actualProduct j hk)
+TraceAudit.actual_absolute.{u_1} {k : ℝ} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) (hk : 0 < k) :
+  Summable fun n => ‖inner ℝ ((TraceAudit.actualProduct j hk) (e n)) (e n)‖
+TraceAudit.actual_basis_independent.{u_1, u_2} {k : ℝ} {ι : Type u_1} {ι' : Type u_2}
+  (e : HilbertBasis ι ℝ TraceAudit.Space) (d : HilbertBasis ι' ℝ TraceAudit.Space) (j : ℕ) (hk : 0 < k) :
+  TraceAudit.actualTrace e j hk = TraceAudit.actualTrace d j hk
+TraceAudit.actual_trace_mixed.{u_1} {k : ℝ} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ)
+  (hk : 0 < k) :
+  (∀ (h : ℕ), 2 * h ≤ j → 0 < TraceAudit.mixed j h) ∧
+    TraceAudit.normalB (HeunBand.supportBox j) (HeunBand.normalCoeff j) k =
+        ∑ h ∈ Finset.range (j / 2 + 1), ↑(TraceAudit.mixed j h) * (k - 1) ^ (j - 2 * h) * k ^ h ∧
+      TraceAudit.actualTrace e j hk =
+        TraceAudit.normalA (HeunBand.supportBox j) (HeunBand.normalCoeff j) k +
+          TraceAudit.normalB (HeunBand.supportBox j) (HeunBand.normalCoeff j) k * Real.log (1 + k)
+TraceAudit.actual_classification.{u_1} {k : ℝ} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ)
+  (hk : 0 < k) (halg : IsAlgebraic ℚ k) :
+  ((∃ q, TraceAudit.actualTrace e j hk = ↑q) ↔ k = 1 ∧ Odd j) ∧
+    (Transcendental ℚ (TraceAudit.actualTrace e j hk) ↔ ¬(k = 1 ∧ Odd j))
+TraceAudit.actual_main.{u_1} {k : ℝ} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) (hk : 0 < k) :
+  IsSelfAdjoint (TraceAudit.heun hk) ∧
+    (∀ (f g : TraceAudit.Space), (f, g) ∈ (TraceAudit.heun hk).graph ↔ TraceAudit.MaximalZero k f g) ∧
+      (∀ (f : TraceAudit.Space),
+          ((TraceAudit.kernelOp 0 hk) f, (TraceAudit.kernelOp j hk) f) ∈
+            (TraceAudit.opPow (TraceAudit.heun hk) j).graph) ∧
+        (∀ (f : TraceAudit.Space),
+            ((TraceAudit.kernelOp 0 hk) ((TraceAudit.kernelOp 0 hk) f), (TraceAudit.actualProduct j hk) f) ∈
+              (TraceAudit.opPow (TraceAudit.heun hk) j).graph) ∧
+          (Summable fun n => ‖inner ℝ ((TraceAudit.actualProduct j hk) (e n)) (e n)‖) ∧
+            (∀ (h : ℕ), 2 * h ≤ j → 0 < TraceAudit.mixed j h) ∧
+              TraceAudit.actualTrace e j hk =
+                  TraceAudit.normalA (HeunBand.supportBox j) (HeunBand.normalCoeff j) k +
+                    (∑ h ∈ Finset.range (j / 2 + 1), ↑(TraceAudit.mixed j h) * (k - 1) ^ (j - 2 * h) * k ^ h) *
+                      Real.log (1 + k) ∧
+                (IsAlgebraic ℚ k → TraceAudit.Classification j k (TraceAudit.actualTrace e j hk))
+TraceAudit.wt_pos {k x : ℝ} (hk : 0 < k) (hx : x ∈ Set.Ioo 0 1) : 0 < TraceAudit.wt k x
+TraceAudit.rep_subtype (f : TraceAudit.Space) (x : ↑TraceAudit.I) : TraceAudit.rep f ↑x = ↑↑f x
+TraceAudit.rep_mem (f : TraceAudit.Space) :
+  MeasureTheory.MemLp (TraceAudit.rep f) 2 (MeasureTheory.volume.restrict (Set.Icc 0 1))
+TraceAudit.rep_int (f : TraceAudit.Space) :
+  MeasureTheory.IntegrableOn (TraceAudit.rep f) (Set.Icc 0 1) MeasureTheory.volume
+TraceAudit.prim_cont (f : TraceAudit.Space) : ContinuousOn (TraceAudit.prim f) (Set.Icc 0 1)
+TraceAudit.pot_mem (k : ℝ) (f : TraceAudit.Space) : MeasureTheory.MemLp (fun x => k * ↑x * ↑↑f x) 2 MeasureTheory.volume
+TraceAudit.potentialOp_ae (k : ℝ) (f : TraceAudit.Space) :
+  ∀ᵐ (x : ↑TraceAudit.I), ↑↑((TraceAudit.potentialOp k) f) x = k * ↑x * ↑↑f x
+TraceAudit.primitive_icc_bound (f : ℝ → ℝ) (hf : MeasureTheory.MemLp f 2 (MeasureTheory.volume.restrict (Set.Icc 0 1)))
+  {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) :
+  |∫ (t : ℝ) in a..b, f t| ≤ √(b - a) * ‖MeasureTheory.MemLp.toLp f hf‖
+TraceAudit.primitive_div_bound {u t C : ℝ} (ht : 0 < t) (h : |u| ≤ √t * C) : |u| / t ≤ C * t ^ (-(1 / 2))
+TraceAudit.two_end_bound {x k u C : ℝ} (hk : 0 < k) (hx : x ∈ Set.Ioo 0 1) (hl : |u| ≤ √x * C)
+  (hr : |u| ≤ √(1 - x) * C) : |u / (x * (1 - x) * (1 + k * x))| ≤ C * (x ^ (-(1 / 2)) + (1 - x) ^ (-(1 / 2)))
+TraceAudit.invsqrt_dom (C : ℝ) :
+  MeasureTheory.IntegrableOn (fun x => C * (x ^ (-(1 / 2)) + (1 - x) ^ (-(1 / 2)))) (Set.Ioo 0 1) MeasureTheory.volume
+TraceAudit.flux_integrable {k : ℝ} (hk : 0 < k) (f : TraceAudit.Space) (h : TraceAudit.prim f 1 = 0) :
+  MeasureTheory.IntegrableOn (TraceAudit.slopeF k f) (Set.Icc 0 1) MeasureTheory.volume
+TraceAudit.kernelX_deriv {k t x : ℝ} (h : 1 + k * x * t ≠ 0) :
+  HasDerivAt (TraceAudit.kernelX k t) (-(k * t) / (1 + k * x * t) ^ 2) x
+TraceAudit.kernelD_one {k : ℝ} (hk : 0 < k) (x t : ↑TraceAudit.I) :
+  TraceAudit.kernelD 1 k (x, t) = k * ((↑x + ↑t) * (1 - k * ↑x * ↑t) + 2 * (k - 1) * ↑x * ↑t) / (1 + k * ↑x * ↑t) ^ 3
+TraceAudit.kernel_first_selfadjoint {k : ℝ} (hk : 0 < k) :
+  ContinuousLinearMap.adjoint (TraceAudit.kernelOp 1 hk) = TraceAudit.kernelOp 1 hk
+TraceAudit.diag_graph.{u_1} {k : ℝ} (hk : 0 < k) {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (z : ι → ℝ)
+  (he : ∀ (n : ι), (e n, z n • e n) ∈ (TraceAudit.heun hk).graph) (f g : TraceAudit.Space) :
+  (f, g) ∈ (TraceAudit.heun hk).graph ↔ ∀ (n : ι), inner ℝ (e n) g = z n * inner ℝ (e n) f
+TraceAudit.diag_sum.{u_1} {k : ℝ} (hk : 0 < k) {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (z : ι → ℝ)
+  (he : ∀ (n : ι), (e n, z n • e n) ∈ (TraceAudit.heun hk).graph) {f g : TraceAudit.Space}
+  (h : (f, g) ∈ (TraceAudit.heun hk).graph) : HasSum (fun n => (z n * inner ℝ (e n) f) • e n) g
+TraceAudit.diag_domain.{u_1} {k : ℝ} (hk : 0 < k) {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (z : ι → ℝ)
+  (he : ∀ (n : ι), (e n, z n • e n) ∈ (TraceAudit.heun hk).graph) (f : TraceAudit.Space) :
+  f ∈ (TraceAudit.heun hk).domain ↔ Summable fun n => ‖z n * inner ℝ (e n) f‖ ^ 2
+TraceAudit.interior_of_ac {u : ℝ → ℝ} (hu : AbsolutelyContinuousOnInterval u 0 1) : TraceAudit.InteriorAC u
+TraceAudit.interior_primitive_unique {u v : ℝ → ℝ} (hu : TraceAudit.InteriorAC u) (hv : TraceAudit.InteriorAC v)
+  (hd : ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioo 0 1), deriv u x = deriv v x) :
+  ∃ c, ∀ x ∈ Set.Ioo 0 1, u x = c + v x
+TraceAudit.deriv_primitive_ae {q : ℝ → ℝ} (hq : MeasureTheory.IntegrableOn q (Set.Icc 0 1) MeasureTheory.volume) :
+  ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioo 0 1), deriv (fun y => ∫ (t : ℝ) in 0..y, q t) x = q x
+TraceAudit.prim_ac (q : TraceAudit.Space) : AbsolutelyContinuousOnInterval (TraceAudit.prim q) 0 1
+TraceAudit.prim_limits (q : TraceAudit.Space) :
+  Filter.Tendsto (TraceAudit.prim q) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧
+    Filter.Tendsto (TraceAudit.prim q) (nhdsWithin 1 (Set.Iio 1)) (nhds (TraceAudit.prim q 1))
+TraceAudit.flux_from_limits {F : ℝ → ℝ} (q : TraceAudit.Space) (hF : TraceAudit.InteriorAC F)
+  (hd : ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioo 0 1), deriv F x = TraceAudit.rep q x)
+  (h0 : Filter.Tendsto F (nhdsWithin 0 (Set.Ioi 0)) (nhds 0))
+  (h1 : Filter.Tendsto F (nhdsWithin 1 (Set.Iio 1)) (nhds 0)) :
+  Set.EqOn F (TraceAudit.prim q) (Set.Ioo 0 1) ∧ TraceAudit.prim q 1 = 0
+TraceAudit.domain_iff {k : ℝ} (hk : 0 < k) (f g : TraceAudit.Space) :
+  TraceAudit.FluxGraph k f g ↔ TraceAudit.MaximalZero k f g
+TraceAudit.heun_graph {k : ℝ} (hk : 0 < k) : (TraceAudit.heun hk).graph = TraceAudit.fluxSpace hk
+TraceAudit.heun_iff {k : ℝ} (hk : 0 < k) (f g : TraceAudit.Space) :
+  (f, g) ∈ (TraceAudit.heun hk).graph ↔ TraceAudit.FluxGraph k f g
+TraceAudit.regular_heun {k : ℝ} (hk : 0 < k) {f g : TraceAudit.Space} (h : TraceAudit.RegularGraph k f g) :
+  (f, g) ∈ (TraceAudit.heun hk).graph
+TraceAudit.heun_dense {k : ℝ} (hk : 0 < k) : Dense ↑(TraceAudit.heun hk).domain
+TraceAudit.heun_selfadjoint {k : ℝ} (hk : 0 < k) : IsSelfAdjoint (TraceAudit.heun hk)
+TraceAudit.heun_closed {k : ℝ} (hk : 0 < k) : (TraceAudit.heun hk).IsClosed
+TraceAudit.unity_ae : ∀ᵐ (x : ↑TraceAudit.I), ↑↑TraceAudit.unity x = 1
+TraceAudit.prim_eq (f : TraceAudit.Space) : TraceAudit.prim f 1 = inner ℝ TraceAudit.unity f
+TraceAudit.unity_norm : inner ℝ TraceAudit.unity TraceAudit.unity = 1
+TraceAudit.potential_symm (k : ℝ) (a f : TraceAudit.Space) :
+  inner ℝ ((TraceAudit.potentialOp k) a) f = inner ℝ a ((TraceAudit.potentialOp k) f)
+TraceAudit.lifted_ae {k : ℝ} (hk : 0 < k) (f : TraceAudit.Space) (hf : TraceAudit.prim f 1 = 0) :
+  ∀ᵐ (x : ↑TraceAudit.I), ↑↑(TraceAudit.lifted hk f hf) x = TraceAudit.anti k f ↑x
+TraceAudit.lifted_symm {k : ℝ} (hk : 0 < k) (f g : TraceAudit.Space) (hf : TraceAudit.prim f 1 = 0)
+  (hg : TraceAudit.prim g 1 = 0) : inner ℝ f (TraceAudit.lifted hk g hg) = inner ℝ (TraceAudit.lifted hk f hf) g
+TraceAudit.lift_decompose {k : ℝ} (hk : 0 < k) {a b : TraceAudit.Space} (h : TraceAudit.FluxGraph k a b) :
+  ∃ c, a = c • TraceAudit.unity + TraceAudit.lifted hk ((TraceAudit.potentialOp k) a - b) ⋯
+TraceAudit.constant_graph {k : ℝ} (hk : 0 < k) :
+  TraceAudit.FluxGraph k TraceAudit.unity ((TraceAudit.potentialOp k) TraceAudit.unity)
+TraceAudit.lift_graph {k : ℝ} (hk : 0 < k) (w : TraceAudit.Space) (hw : TraceAudit.prim w 1 = 0) :
+  TraceAudit.FluxGraph k (TraceAudit.lifted hk w hw) ((TraceAudit.potentialOp k) (TraceAudit.lifted hk w hw) - w)
+TraceAudit.flux_unique {k : ℝ} (hk : 0 < k) {f g h : TraceAudit.Space} (hg : TraceAudit.FluxGraph k f g)
+  (hh : TraceAudit.FluxGraph k f h) : g = h
+TraceAudit.test_iff (k : ℝ) (a b f g : TraceAudit.Space) :
+  inner ℝ b f = inner ℝ a g ↔
+    inner ℝ ((TraceAudit.potentialOp k) a - b) f = inner ℝ a ((TraceAudit.potentialOp k) f - g)
+TraceAudit.flux_symmetric {k : ℝ} (hk : 0 < k) {a b f g : TraceAudit.Space} (ha : TraceAudit.FluxGraph k a b)
+  (hf : TraceAudit.FluxGraph k f g) : inner ℝ b f = inner ℝ a g
+TraceAudit.annihilator (u : TraceAudit.Space)
+  (hu : ∀ (t : TraceAudit.Space), TraceAudit.prim t 1 = 0 → inner ℝ t u = 0) :
+  u = inner ℝ TraceAudit.unity u • TraceAudit.unity
+TraceAudit.adjoint_criterion {k : ℝ} (hk : 0 < k) (f g : TraceAudit.Space) :
+  TraceAudit.FluxGraph k f g ↔ ∀ (a b : TraceAudit.Space), TraceAudit.FluxGraph k a b → inner ℝ b f = inner ℝ a g
+TraceAudit.flux_pairing {u v : ℝ → ℝ} (hu : MeasureTheory.IntegrableOn u (Set.Icc 0 1) MeasureTheory.volume)
+  (hv : MeasureTheory.IntegrableOn v (Set.Icc 0 1) MeasureTheory.volume) (h0 : ∫ (t : ℝ) in 0..1, u t = 0) :
+  ∫ (x : ℝ) in 0..1, u x * ∫ (t : ℝ) in 0..x, v t = -∫ (x : ℝ) in 0..1, (∫ (t : ℝ) in 0..x, u t) * v x
+TraceAudit.anti_ac {k : ℝ} {f : TraceAudit.Space}
+  (fi : MeasureTheory.IntegrableOn (TraceAudit.slopeF k f) (Set.Icc 0 1) MeasureTheory.volume) :
+  AbsolutelyContinuousOnInterval (TraceAudit.anti k f) 0 1
+TraceAudit.anti_cont {k : ℝ} {f : TraceAudit.Space}
+  (fi : MeasureTheory.IntegrableOn (TraceAudit.slopeF k f) (Set.Icc 0 1) MeasureTheory.volume) :
+  ContinuousOn (TraceAudit.anti k f) (Set.Icc 0 1)
+TraceAudit.green {k : ℝ} (_hk : 0 < k) (f g : TraceAudit.Space) (hf : TraceAudit.prim f 1 = 0)
+  (hg : TraceAudit.prim g 1 = 0)
+  (fi : MeasureTheory.IntegrableOn (TraceAudit.slopeF k f) (Set.Icc 0 1) MeasureTheory.volume)
+  (gi : MeasureTheory.IntegrableOn (TraceAudit.slopeF k g) (Set.Icc 0 1) MeasureTheory.volume) :
+  ∫ (x : ℝ) in 0..1, TraceAudit.rep f x * TraceAudit.anti k g x =
+    ∫ (x : ℝ) in 0..1, TraceAudit.anti k f x * TraceAudit.rep g x
+TraceAudit.primitive_unique {u v : ℝ → ℝ} (hu : MeasureTheory.IntegrableOn u (Set.Icc 0 1) MeasureTheory.volume)
+  (hv : MeasureTheory.IntegrableOn v (Set.Icc 0 1) MeasureTheory.volume)
+  (h : Set.EqOn (fun x => ∫ (t : ℝ) in 0..x, u t) (fun x => ∫ (t : ℝ) in 0..x, v t) (Set.Icc 0 1)) :
+  u =ᵐ[MeasureTheory.volume.restrict (Set.Icc 0 1)] v
+TraceAudit.anti_inj_mod_const {k : ℝ} (hk : 0 < k) {f g : TraceAudit.Space}
+  (fi : MeasureTheory.IntegrableOn (TraceAudit.slopeF k f) (Set.Icc 0 1) MeasureTheory.volume)
+  (gi : MeasureTheory.IntegrableOn (TraceAudit.slopeF k g) (Set.Icc 0 1) MeasureTheory.volume) (c : ℝ)
+  (h : ∀ᵐ (x : ↑TraceAudit.I), TraceAudit.anti k f ↑x = c + TraceAudit.anti k g ↑x) : f = g
+TraceAudit.regular_prim {k : ℝ} {f g : TraceAudit.Space} {u : ℝ → ℝ}
+  (hu : ∀ x ∈ Set.Icc 0 1, DifferentiableAt ℝ (fun z => TraceAudit.wt k z * deriv u z) x)
+  (hc : ContinuousOn (deriv fun z => TraceAudit.wt k z * deriv u z) (Set.Icc 0 1))
+  (hf : ∀ᵐ (x : ↑TraceAudit.I), ↑↑f x = u ↑x) (hg : ∀ᵐ (x : ↑TraceAudit.I), ↑↑g x = TraceAudit.heunX k u ↑x) {x : ℝ}
+  (hx : x ∈ Set.Icc 0 1) : TraceAudit.prim ((TraceAudit.potentialOp k) f - g) x = TraceAudit.wt k x * deriv u x
+TraceAudit.regular_inclusion {k : ℝ} (hk : 0 < k) {f g : TraceAudit.Space} (h : TraceAudit.RegularGraph k f g) :
+  TraceAudit.FluxGraph k f g
+TraceAudit.kernel_compact {k : ℝ} (hk : 0 < k) : IsCompactOperator ⇑(TraceAudit.kernelOp 0 hk)
+TraceAudit.vanish_jets {k : ℝ} (hk : 0 < k) {f : TraceAudit.Space} (hf : (TraceAudit.kernelOp 0 hk) f = 0) (n : ℕ) :
+  Set.EqOn (TraceAudit.sectionJet f n) (fun x => 0) (Set.Icc 1 (1 + k))
+TraceAudit.vanish_moments {k : ℝ} (hk : 0 < k) {f : TraceAudit.Space} (hf : (TraceAudit.kernelOp 0 hk) f = 0) (n : ℕ) :
+  ∫ (x : ↑TraceAudit.I), ↑x ^ n * ↑↑f x = 0
+TraceAudit.poly_dense : DenseRange fun p => p.toContinuousMapOn TraceAudit.I
+TraceAudit.poly_ortho {f : TraceAudit.Space} (hh : ∀ (n : ℕ), ∫ (x : ↑TraceAudit.I), ↑x ^ n * ↑↑f x = 0)
+  (p : Polynomial ℝ) : inner ℝ (TraceAudit.toH (p.toContinuousMapOn TraceAudit.I)) f = 0
+TraceAudit.moments_injective {f : TraceAudit.Space} (hh : ∀ (n : ℕ), ∫ (x : ↑TraceAudit.I), ↑x ^ n * ↑↑f x = 0) : f = 0
+TraceAudit.kernel_injective {k : ℝ} (hk : 0 < k) : Function.Injective ⇑(TraceAudit.kernelOp 0 hk)
+TraceAudit.classical_graph {k : ℝ} (hk : 0 < k) (f g : TraceAudit.Space) :
+  (f, g) ∈ (TraceAudit.heun hk).graph ↔ TraceAudit.MaximalZero k f g
+TraceAudit.chain_unique (A : TraceAudit.Space →ₗ.[ℝ] TraceAudit.Space) (j : ℕ) {x y z : TraceAudit.Space}
+  (hy : TraceAudit.chain A j x y) (hz : TraceAudit.chain A j x z) : y = z
+TraceAudit.power_graph (A : TraceAudit.Space →ₗ.[ℝ] TraceAudit.Space) (j : ℕ) :
+  (TraceAudit.opPow A j).graph = TraceAudit.powerSub A j
+TraceAudit.power_iff (A : TraceAudit.Space →ₗ.[ℝ] TraceAudit.Space) (j : ℕ) (f g : TraceAudit.Space) :
+  (f, g) ∈ (TraceAudit.opPow A j).graph ↔ TraceAudit.chain A j f g
+TraceAudit.power_kernel {k : ℝ} (hk : 0 < k) (j : ℕ) (f : TraceAudit.Space) :
+  ((TraceAudit.kernelOp 0 hk) f, (TraceAudit.kernelOp j hk) f) ∈ (TraceAudit.opPow (TraceAudit.heun hk) j).graph
+TraceAudit.kernel_in_power_domain {k : ℝ} (hk : 0 < k) (j : ℕ) (f : TraceAudit.Space) :
+  (TraceAudit.kernelOp 0 hk) f ∈ (TraceAudit.opPow (TraceAudit.heun hk) j).domain
+TraceAudit.domain_action {k : ℝ} (hk : 0 < k) {f g : TraceAudit.Space} (h : (f, g) ∈ (TraceAudit.heun hk).graph) :
+  (TraceAudit.kernelOp 0 hk) g = (TraceAudit.kernelOp 1 hk) f
+TraceAudit.commutes_full {k : ℝ} (hk : 0 < k) {f g : TraceAudit.Space} (h : (f, g) ∈ (TraceAudit.heun hk).graph) :
+  ((TraceAudit.kernelOp 0 hk) f, (TraceAudit.kernelOp 0 hk) g) ∈ (TraceAudit.heun hk).graph
+TraceAudit.commutes_powers {k : ℝ} (hk : 0 < k) (j : ℕ) {f g : TraceAudit.Space}
+  (h : (f, g) ∈ (TraceAudit.opPow (TraceAudit.heun hk) j).graph) :
+  ((TraceAudit.kernelOp 0 hk) f, (TraceAudit.kernelOp 0 hk) g) ∈ (TraceAudit.opPow (TraceAudit.heun hk) j).graph
+TraceAudit.bounded_commute {k : ℝ} (hk : 0 < k) (x : TraceAudit.Space) :
+  (TraceAudit.kernelOp 0 hk) ((TraceAudit.kernelOp 1 hk) x) = (TraceAudit.kernelOp 1 hk) ((TraceAudit.kernelOp 0 hk) x)
+TraceAudit.heun_basis {k : ℝ} (hk : 0 < k) :
+  ∃ w e a z,
+    ∀ (n : ↑w), a n ≠ 0 ∧ (TraceAudit.kernelOp 0 hk) (e n) = a n • e n ∧ (e n, z n • e n) ∈ (TraceAudit.heun hk).graph
+TraceAudit.power_on_eigen {k : ℝ} (hk : 0 < k) (j : ℕ) {x : TraceAudit.Space} {z : ℝ}
+  (hh : (x, z • x) ∈ (TraceAudit.heun hk).graph) : (x, z ^ j • x) ∈ (TraceAudit.opPow (TraceAudit.heun hk) j).graph
+TraceAudit.product_on_eigen {k : ℝ} (hk : 0 < k) (j : ℕ) {x : TraceAudit.Space} {a z : ℝ}
+  (ha : (TraceAudit.kernelOp 0 hk) x = a • x) (hh : (x, z • x) ∈ (TraceAudit.heun hk).graph) :
+  (TraceAudit.actualProduct j hk) x = (z ^ j * a ^ 2) • x
+TraceAudit.eigen_trace.{u_1} {k : ℝ} (hk : 0 < k) {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (a z : ι → ℝ)
+  (he :
+    ∀ (n : ι), a n ≠ 0 ∧ (TraceAudit.kernelOp 0 hk) (e n) = a n • e n ∧ (e n, z n • e n) ∈ (TraceAudit.heun hk).graph)
+  (j : ℕ) : (Summable fun n => ‖z n ^ j * a n ^ 2‖) ∧ TraceAudit.actualTrace e j hk = k * ∑' (n : ι), z n ^ j * a n ^ 2
+TraceAudit.compact_all_fibres.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+  (A : E →L[ℝ] E) (hc : IsCompactOperator ⇑A) (hi : Function.Injective ⇑A) (s : ℝ) :
+  FiniteDimensional ℝ ↥(Module.End.eigenspace (↑A) s)
+TraceAudit.fibre_diagonal.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+  (A B : E →L[ℝ] E) (hc : IsCompactOperator ⇑A) (hi : Function.Injective ⇑A) (hB : IsSelfAdjoint B)
+  (hab : ∀ (x : E), A (B x) = B (A x)) (s : ℝ) :
+  let V := Module.End.eigenspace (↑A) s;
+  ∃ e t, ∀ (j : Fin (Module.finrank ℝ ↥V)), B ↑(e j) = t j • ↑(e j)
+TraceAudit.joint_basis.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+  (A B : E →L[ℝ] E) (hc : IsCompactOperator ⇑A) (hi : Function.Injective ⇑A) (hA : IsSelfAdjoint A)
+  (hB : IsSelfAdjoint B) (hab : ∀ (x : E), A (B x) = B (A x)) :
+  ∃ w e a b, ∀ (n : ↑w), a n ≠ 0 ∧ A (e n) = a n • e n ∧ B (e n) = b n • e n
+TraceAudit.spectral_main {k : ℝ} (hk : 0 < k) :
+  ∃ w e a z,
+    Countable ↑w ∧
+      (∀ (n : ↑w),
+          a n ≠ 0 ∧ (TraceAudit.kernelOp 0 hk) (e n) = a n • e n ∧ (e n, z n • e n) ∈ (TraceAudit.heun hk).graph) ∧
+        (∀ (f : TraceAudit.Space), f ∈ (TraceAudit.heun hk).domain ↔ Summable fun n => ‖z n * inner ℝ (e n) f‖ ^ 2) ∧
+          (∀ (f g : TraceAudit.Space),
+              (f, g) ∈ (TraceAudit.heun hk).graph ↔ ∀ (n : ↑w), inner ℝ (e n) g = z n * inner ℝ (e n) f) ∧
+            (∀ (f g : TraceAudit.Space),
+                (f, g) ∈ (TraceAudit.heun hk).graph → HasSum (fun n => (z n * inner ℝ (e n) f) • e n) g) ∧
+              ∀ (j : ℕ),
+                (Summable fun n => ‖z n ^ j * a n ^ 2‖) ∧
+                  TraceAudit.actualTrace e j hk = k * ∑' (n : ↑w), z n ^ j * a n ^ 2 ∧
+                    (∀ (h : ℕ), 2 * h ≤ j → 0 < TraceAudit.mixed j h) ∧
+                      TraceAudit.actualTrace e j hk =
+                          TraceAudit.normalA (HeunBand.supportBox j) (HeunBand.normalCoeff j) k +
+                            (∑ h ∈ Finset.range (j / 2 + 1), ↑(TraceAudit.mixed j h) * (k - 1) ^ (j - 2 * h) * k ^ h) *
+                              Real.log (1 + k) ∧
+                        (IsAlgebraic ℚ k → TraceAudit.Classification j k (TraceAudit.actualTrace e j hk))
+TraceAudit.cxLift_ae (x : TraceAudit.Space) : ∀ᵐ (t : ↑TraceAudit.I), ↑↑(TraceAudit.cxLift x) t = ↑(↑↑x t)
+TraceAudit.cxRe_ae (z : TraceAudit.CxSpace) : ∀ᵐ (t : ↑TraceAudit.I), ↑↑(TraceAudit.cxRe z) t = (↑↑z t).re
+TraceAudit.cxIm_ae (z : TraceAudit.CxSpace) : ∀ᵐ (t : ↑TraceAudit.I), ↑↑(TraceAudit.cxIm z) t = (↑↑z t).im
+TraceAudit.cxJoin_ae (x y : TraceAudit.Space) :
+  ∀ᵐ (t : ↑TraceAudit.I), ↑↑(TraceAudit.cxJoin x y) t = ↑(↑↑x t) + ↑(↑↑y t) * Complex.I
+TraceAudit.cxRe_join (x y : TraceAudit.Space) : TraceAudit.cxRe (TraceAudit.cxJoin x y) = x
+TraceAudit.cxIm_join (x y : TraceAudit.Space) : TraceAudit.cxIm (TraceAudit.cxJoin x y) = y
+TraceAudit.cxJoin_parts (z : TraceAudit.CxSpace) : TraceAudit.cxJoin (TraceAudit.cxRe z) (TraceAudit.cxIm z) = z
+TraceAudit.cx_ext {z w : TraceAudit.CxSpace} (hr : TraceAudit.cxRe z = TraceAudit.cxRe w)
+  (hi : TraceAudit.cxIm z = TraceAudit.cxIm w) : z = w
+TraceAudit.cxJoin_zero (x : TraceAudit.Space) : TraceAudit.cxJoin x 0 = TraceAudit.cxLift x
+TraceAudit.cxRe_lift (x : TraceAudit.Space) : TraceAudit.cxRe (TraceAudit.cxLift x) = x
+TraceAudit.cxIm_lift (x : TraceAudit.Space) : TraceAudit.cxIm (TraceAudit.cxLift x) = 0
+TraceAudit.cxRe_smul (a : ℂ) (z : TraceAudit.CxSpace) :
+  TraceAudit.cxRe (a • z) = a.re • TraceAudit.cxRe z - a.im • TraceAudit.cxIm z
+TraceAudit.cxIm_smul (a : ℂ) (z : TraceAudit.CxSpace) :
+  TraceAudit.cxIm (a • z) = a.re • TraceAudit.cxIm z + a.im • TraceAudit.cxRe z
+TraceAudit.cxLift_norm (x : TraceAudit.Space) : ‖TraceAudit.cxLift x‖ = ‖x‖
+TraceAudit.cxLift_inner (x y : TraceAudit.Space) : inner ℂ (TraceAudit.cxLift x) (TraceAudit.cxLift y) = ↑(inner ℝ x y)
+TraceAudit.cxLift_inner_parts (x : TraceAudit.Space) (z : TraceAudit.CxSpace) :
+  inner ℂ (TraceAudit.cxLift x) z = ↑(inner ℝ x (TraceAudit.cxRe z)) + Complex.I * ↑(inner ℝ x (TraceAudit.cxIm z))
+TraceAudit.cxLift_inner_eq {x : TraceAudit.Space} {z : TraceAudit.CxSpace} {a b : ℝ} :
+  inner ℂ (TraceAudit.cxLift x) z = ↑a + Complex.I * ↑b ↔
+    inner ℝ x (TraceAudit.cxRe z) = a ∧ inner ℝ x (TraceAudit.cxIm z) = b
+TraceAudit.cx_orthonormal.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) :
+  Orthonormal ℂ fun n => TraceAudit.cxLift (e n)
+TraceAudit.cx_complete.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) :
+  (Submodule.span ℂ (Set.range fun n => TraceAudit.cxLift (e n)))ᗮ = ⊥
+TraceAudit.cxBasis_apply.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (n : ι) :
+  (TraceAudit.cxBasis e) n = TraceAudit.cxLift (e n)
+TraceAudit.cxMap_re (A : TraceAudit.Space →L[ℝ] TraceAudit.Space) (z : TraceAudit.CxSpace) :
+  TraceAudit.cxRe ((TraceAudit.cxMap A) z) = A (TraceAudit.cxRe z)
+TraceAudit.cxMap_im (A : TraceAudit.Space →L[ℝ] TraceAudit.Space) (z : TraceAudit.CxSpace) :
+  TraceAudit.cxIm ((TraceAudit.cxMap A) z) = A (TraceAudit.cxIm z)
+TraceAudit.cxMap_lift (A : TraceAudit.Space →L[ℝ] TraceAudit.Space) (x : TraceAudit.Space) :
+  (TraceAudit.cxMap A) (TraceAudit.cxLift x) = TraceAudit.cxLift (A x)
+TraceAudit.cxMap_ext {A B : TraceAudit.CxSpace →L[ℂ] TraceAudit.CxSpace}
+  (h : ∀ (x : TraceAudit.Space), A (TraceAudit.cxLift x) = B (TraceAudit.cxLift x)) : A = B
+TraceAudit.cxMap_comp (A B : TraceAudit.Space →L[ℝ] TraceAudit.Space) :
+  TraceAudit.cxMap (A ∘SL B) = TraceAudit.cxMap A ∘SL TraceAudit.cxMap B
+TraceAudit.cxLift_rankOne (u v x : TraceAudit.Space) :
+  (((InnerProductSpace.rankOne ℂ) (TraceAudit.cxLift u)) (TraceAudit.cxLift v)) (TraceAudit.cxLift x) =
+    TraceAudit.cxLift ((((InnerProductSpace.rankOne ℝ) u) v) x)
+TraceAudit.cxMap_nuclear.{u_1} {ι : Type u_1} (A : TraceAudit.Space →L[ℝ] TraceAudit.Space) (u v : ι → TraceAudit.Space)
+  (hs : Summable fun n => ‖u n‖ * ‖v n‖) (h : HasSum (fun n => ((InnerProductSpace.rankOne ℝ) (u n)) (v n)) A) :
+  (Summable fun n => ‖TraceAudit.cxLift (u n)‖ * ‖TraceAudit.cxLift (v n)‖) ∧
+    HasSum (fun n => ((InnerProductSpace.rankOne ℂ) (TraceAudit.cxLift (u n))) (TraceAudit.cxLift (v n)))
+      (TraceAudit.cxMap A)
+TraceAudit.cx_actual_nuclear.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) {k : ℝ} (j : ℕ) (hk : 0 < k) :
+  (Summable fun n =>
+      ‖TraceAudit.cxLift ((TraceAudit.kernelOp j hk) (e n))‖ * ‖TraceAudit.cxLift ((TraceAudit.kernelOp 0 hk) (e n))‖) ∧
+    HasSum
+      (fun n =>
+        ((InnerProductSpace.rankOne ℂ) (TraceAudit.cxLift ((TraceAudit.kernelOp j hk) (e n))))
+          (TraceAudit.cxLift ((TraceAudit.kernelOp 0 hk) (e n))))
+      (TraceAudit.cxMap (TraceAudit.actualProduct j hk))
+TraceAudit.cx_actual_diagonal.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) {k : ℝ} (j : ℕ) (hk : 0 < k)
+  (n : ι) :
+  inner ℂ ((TraceAudit.cxBasis e) n) ((TraceAudit.cxMap (TraceAudit.actualProduct j hk)) ((TraceAudit.cxBasis e) n)) =
+    ↑(inner ℝ ((TraceAudit.actualProduct j hk) (e n)) (e n))
+TraceAudit.cx_actual_trace.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) {k : ℝ} (j : ℕ) (hk : 0 < k) :
+  (Summable fun n =>
+      ‖inner ℂ ((TraceAudit.cxBasis e) n)
+          ((TraceAudit.cxMap (TraceAudit.actualProduct j hk)) ((TraceAudit.cxBasis e) n))‖) ∧
+    ↑k *
+        ∑' (n : ι),
+          inner ℂ ((TraceAudit.cxBasis e) n)
+            ((TraceAudit.cxMap (TraceAudit.actualProduct j hk)) ((TraceAudit.cxBasis e) n)) =
+      ↑(TraceAudit.actualTrace e j hk)
+TraceAudit.cxPMap_graph (A : TraceAudit.Space →ₗ.[ℝ] TraceAudit.Space) :
+  (TraceAudit.cxPMap A).graph = TraceAudit.cxGraph A
+TraceAudit.cxPMap_iff (A : TraceAudit.Space →ₗ.[ℝ] TraceAudit.Space) (x y : TraceAudit.CxSpace) :
+  (x, y) ∈ (TraceAudit.cxPMap A).graph ↔
+    (TraceAudit.cxRe x, TraceAudit.cxRe y) ∈ A.graph ∧ (TraceAudit.cxIm x, TraceAudit.cxIm y) ∈ A.graph
+TraceAudit.cxPMap_lift (A : TraceAudit.Space →ₗ.[ℝ] TraceAudit.Space) {x y : TraceAudit.Space} (h : (x, y) ∈ A.graph) :
+  (TraceAudit.cxLift x, TraceAudit.cxLift y) ∈ (TraceAudit.cxPMap A).graph
+TraceAudit.cx_classical_graph {k : ℝ} (hk : 0 < k) (x y : TraceAudit.CxSpace) :
+  (x, y) ∈ (TraceAudit.cxPMap (TraceAudit.heun hk)).graph ↔
+    TraceAudit.MaximalZero k (TraceAudit.cxRe x) (TraceAudit.cxRe y) ∧
+      TraceAudit.MaximalZero k (TraceAudit.cxIm x) (TraceAudit.cxIm y)
+TraceAudit.cx_inner_parts (x y : TraceAudit.CxSpace) :
+  inner ℂ x y =
+    ↑(inner ℝ (TraceAudit.cxRe x) (TraceAudit.cxRe y)) +
+        Complex.I * ↑(inner ℝ (TraceAudit.cxRe x) (TraceAudit.cxIm y)) +
+      (starRingEnd ℂ) Complex.I *
+        (↑(inner ℝ (TraceAudit.cxIm x) (TraceAudit.cxRe y)) +
+          Complex.I * ↑(inner ℝ (TraceAudit.cxIm x) (TraceAudit.cxIm y)))
+TraceAudit.cx_adjoint_criterion {k : ℝ} (hk : 0 < k) (x y : TraceAudit.CxSpace) :
+  (x, y) ∈ (TraceAudit.cxPMap (TraceAudit.heun hk)).graph ↔
+    ∀ (a b : TraceAudit.CxSpace), (a, b) ∈ (TraceAudit.cxPMap (TraceAudit.heun hk)).graph → inner ℂ b x = inner ℂ a y
+TraceAudit.cx_heun_dense {k : ℝ} (hk : 0 < k) : Dense ↑(TraceAudit.cxPMap (TraceAudit.heun hk)).domain
+TraceAudit.cx_heun_selfadjoint {k : ℝ} (hk : 0 < k) : IsSelfAdjoint (TraceAudit.cxPMap (TraceAudit.heun hk))
+TraceAudit.cx_power_iff (A : TraceAudit.Space →ₗ.[ℝ] TraceAudit.Space) (j : ℕ) (x y : TraceAudit.CxSpace) :
+  (x, y) ∈ (TraceAudit.cxPMap (TraceAudit.opPow A j)).graph ↔ TraceAudit.cxChain (TraceAudit.cxPMap A) j x y
+TraceAudit.cx_power_kernel {k : ℝ} (hk : 0 < k) (j : ℕ) (z : TraceAudit.CxSpace) :
+  TraceAudit.cxChain (TraceAudit.cxPMap (TraceAudit.heun hk)) j ((TraceAudit.cxMap (TraceAudit.kernelOp 0 hk)) z)
+    ((TraceAudit.cxMap (TraceAudit.kernelOp j hk)) z)
+TraceAudit.cx_weighted_graph {k : ℝ} (j : ℕ) (hk : 0 < k) (z : TraceAudit.CxSpace) :
+  TraceAudit.cxChain (TraceAudit.cxPMap (TraceAudit.heun hk)) j
+    ((TraceAudit.cxMap (TraceAudit.kernelOp 0 hk)) ((TraceAudit.cxMap (TraceAudit.kernelOp 0 hk)) z))
+    ((TraceAudit.cxMap (TraceAudit.actualProduct j hk)) z)
+TraceAudit.cx_kernel_integral {k : ℝ} (j : ℕ) (hk : 0 < k) (z : TraceAudit.CxSpace) :
+  ∀ᵐ (x : ↑TraceAudit.I),
+    ↑↑((TraceAudit.cxMap (TraceAudit.kernelOp j hk)) z) x =
+      ∫ (t : ↑TraceAudit.I), ↑(TraceAudit.kernelD j k (x, t)) * ↑↑z t
+TraceAudit.cxRep_subtype (z : TraceAudit.CxSpace) (t : ↑TraceAudit.I) : TraceAudit.cxRep z ↑t = ↑↑z t
+TraceAudit.InteriorAC.ae_diff {u : ℝ → ℝ} (hu : TraceAudit.InteriorAC u) :
+  ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioo 0 1), DifferentiableAt ℝ u t
+TraceAudit.cxPair_re (u v : ℝ → ℝ) (t : ℝ) : (TraceAudit.cxPair u v t).re = u t
+TraceAudit.cxPair_im (u v : ℝ → ℝ) (t : ℝ) : (TraceAudit.cxPair u v t).im = v t
+TraceAudit.cxPair_ac {u v : ℝ → ℝ} (hu : TraceAudit.InteriorAC u) (hv : TraceAudit.InteriorAC v) :
+  TraceAudit.CxInteriorAC (TraceAudit.cxPair u v)
+TraceAudit.CxInteriorAC.re {u : ℝ → ℂ} (hu : TraceAudit.CxInteriorAC u) : TraceAudit.InteriorAC fun t => (u t).re
+TraceAudit.CxInteriorAC.im {u : ℝ → ℂ} (hu : TraceAudit.CxInteriorAC u) : TraceAudit.InteriorAC fun t => (u t).im
+TraceAudit.CxInteriorAC.deriv_parts {u : ℝ → ℂ} (hu : TraceAudit.CxInteriorAC u) :
+  ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioo 0 1),
+    (deriv u t).re = deriv (fun s => (u s).re) t ∧ (deriv u t).im = deriv (fun s => (u s).im) t
+TraceAudit.cxPair_limit {u v : ℝ → ℝ} {l : Filter ℝ} (hu : Filter.Tendsto u l (nhds 0))
+  (hv : Filter.Tendsto v l (nhds 0)) : Filter.Tendsto (TraceAudit.cxPair u v) l (nhds 0)
+TraceAudit.cx_limit_parts {F : ℝ → ℂ} {l : Filter ℝ} (h : Filter.Tendsto F l (nhds 0)) :
+  Filter.Tendsto (fun t => (F t).re) l (nhds 0) ∧ Filter.Tendsto (fun t => (F t).im) l (nhds 0)
+TraceAudit.cx_source_ae (k : ℝ) (z w : TraceAudit.CxSpace) :
+  ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioo 0 1),
+    (↑(k * t) * TraceAudit.cxRep z t - TraceAudit.cxRep w t).re =
+        TraceAudit.rep ((TraceAudit.potentialOp k) (TraceAudit.cxRe z) - TraceAudit.cxRe w) t ∧
+      (↑(k * t) * TraceAudit.cxRep z t - TraceAudit.cxRep w t).im =
+        TraceAudit.rep ((TraceAudit.potentialOp k) (TraceAudit.cxIm z) - TraceAudit.cxIm w) t
+TraceAudit.cx_direct_graph {k : ℝ} (hk : 0 < k) (z w : TraceAudit.CxSpace) :
+  (z, w) ∈ (TraceAudit.cxPMap (TraceAudit.heun hk)).graph ↔ TraceAudit.CxMaximalZero k z w
+TraceAudit.cx_diag_graph.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) {k : ℝ} (hk : 0 < k) (z : ι → ℝ)
+  (he : ∀ (n : ι), (e n, z n • e n) ∈ (TraceAudit.heun hk).graph) (f g : TraceAudit.CxSpace) :
+  (f, g) ∈ (TraceAudit.cxPMap (TraceAudit.heun hk)).graph ↔
+    ∀ (n : ι), inner ℂ ((TraceAudit.cxBasis e) n) g = ↑(z n) * inner ℂ ((TraceAudit.cxBasis e) n) f
+TraceAudit.cx_diag_domain.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) {k : ℝ} (hk : 0 < k) (z : ι → ℝ)
+  (he : ∀ (n : ι), (e n, z n • e n) ∈ (TraceAudit.heun hk).graph) (f : TraceAudit.CxSpace) :
+  f ∈ (TraceAudit.cxPMap (TraceAudit.heun hk)).domain ↔
+    Summable fun n => ‖↑(z n) * inner ℂ ((TraceAudit.cxBasis e) n) f‖ ^ 2
+TraceAudit.cx_diag_sum.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) {k : ℝ} (hk : 0 < k) (z : ι → ℝ)
+  (he : ∀ (n : ι), (e n, z n • e n) ∈ (TraceAudit.heun hk).graph) {f g : TraceAudit.CxSpace}
+  (h : (f, g) ∈ (TraceAudit.cxPMap (TraceAudit.heun hk)).graph) :
+  HasSum (fun n => (↑(z n) * inner ℂ ((TraceAudit.cxBasis e) n) f) • (TraceAudit.cxBasis e) n) g
+TraceAudit.cx_spectral_main {k : ℝ} (hk : 0 < k) :
+  ∃ w d a z,
+    Countable ↑w ∧
+      (∀ (n : ↑w),
+          a n ≠ 0 ∧
+            (TraceAudit.cxMap (TraceAudit.kernelOp 0 hk)) (d n) = ↑(a n) • d n ∧
+              (d n, ↑(z n) • d n) ∈ (TraceAudit.cxPMap (TraceAudit.heun hk)).graph) ∧
+        (∀ (f : TraceAudit.CxSpace),
+            f ∈ (TraceAudit.cxPMap (TraceAudit.heun hk)).domain ↔ Summable fun n => ‖↑(z n) * inner ℂ (d n) f‖ ^ 2) ∧
+          (∀ (f g : TraceAudit.CxSpace),
+              (f, g) ∈ (TraceAudit.cxPMap (TraceAudit.heun hk)).graph ↔
+                ∀ (n : ↑w), inner ℂ (d n) g = ↑(z n) * inner ℂ (d n) f) ∧
+            (∀ (f g : TraceAudit.CxSpace),
+                (f, g) ∈ (TraceAudit.cxPMap (TraceAudit.heun hk)).graph →
+                  HasSum (fun n => (↑(z n) * inner ℂ (d n) f) • d n) g) ∧
+              ∀ (j : ℕ),
+                (Summable fun n => ‖z n ^ j * a n ^ 2‖) ∧
+                  (∀ (n : ↑w), (TraceAudit.cxMap (TraceAudit.actualProduct j hk)) (d n) = ↑(z n ^ j * a n ^ 2) • d n) ∧
+                    ↑k * ∑' (n : ↑w), inner ℂ (d n) ((TraceAudit.cxMap (TraceAudit.actualProduct j hk)) (d n)) =
+                      ↑(k * ∑' (n : ↑w), z n ^ j * a n ^ 2)
+TraceAudit.cx_actual_trace_all.{u_1, u_2} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) {k : ℝ} {κ : Type u_2}
+  (d : HilbertBasis κ ℂ TraceAudit.CxSpace) (j : ℕ) (hk : 0 < k) :
+  TraceAudit.IsTrace (TraceAudit.cxMap (TraceAudit.actualProduct j hk))
+      ↑(TraceAudit.idealTrace (TraceAudit.actualProduct j hk)) ∧
+    TraceAudit.idealTrace (TraceAudit.cxMap (TraceAudit.actualProduct j hk)) =
+        ↑(TraceAudit.idealTrace (TraceAudit.actualProduct j hk)) ∧
+      (Summable fun i => ‖inner ℂ (d i) ((TraceAudit.cxMap (TraceAudit.actualProduct j hk)) (d i))‖) ∧
+        ↑k * ∑' (i : κ), inner ℂ (d i) ((TraceAudit.cxMap (TraceAudit.actualProduct j hk)) (d i)) =
+            ↑(TraceAudit.actualTrace e j hk) ∧
+          Filter.Tendsto
+            (fun s =>
+              TraceAudit.normS1
+                (TraceAudit.cxMap (TraceAudit.actualProduct j hk) -
+                  ∑ i ∈ s,
+                    ((InnerProductSpace.rankOne ℂ) (TraceAudit.cxLift ((TraceAudit.kernelOp j hk) (e i))))
+                      (TraceAudit.cxLift ((TraceAudit.kernelOp 0 hk) (e i)))))
+            Filter.atTop (nhds 0)
+TraceAudit.MatrixPair.isTrace.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} {t : 𝕜} (h : TraceAudit.MatrixPair T t) : TraceAudit.IsTrace T t
+TraceAudit.matrix_trace_extension.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} {t : 𝕜} [CompleteSpace E] (h : TraceAudit.MatrixPair T t) :
+  TraceAudit.idealTrace T = t
+TraceAudit.rank_one_trace.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [CompleteSpace E] (x y : E) :
+  TraceAudit.idealTrace (((InnerProductSpace.rankOne 𝕜) x) y) = inner 𝕜 y x
+TraceAudit.trace_continuous.{u_1, u_2, u_4} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} {t : 𝕜} [CompleteSpace E] {γ : Type u_4} {l : Filter γ} {F : γ → E →L[𝕜] E}
+  (h : TraceAudit.IsTrace T t) (hf : ∀ (s : γ), TraceAudit.IsTrace (F s) (TraceAudit.idealTrace (F s)))
+  (hc : Filter.Tendsto (fun s => TraceAudit.normS1 (F s - T)) l (nhds 0)) :
+  Filter.Tendsto (fun s => TraceAudit.idealTrace (F s)) l (nhds t)
+TraceAudit.normS1_diagonal.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {ι : Type u_3} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} [CompleteSpace E] (e : HilbertBasis ι 𝕜 E) (d : ι → 𝕜)
+  (he : ∀ (i : ι), T (e i) = d i • e i) (hd : Summable fun i => ‖d i‖) : TraceAudit.normS1 T = ∑' (i : ι), ‖d i‖
+TraceAudit.exact_norm {k : ℝ} (hk : 0 < k) :
+  ∃ w e a z,
+    (∀ (n : ↑w),
+        a n ≠ 0 ∧ (TraceAudit.kernelOp 0 hk) (e n) = a n • e n ∧ (e n, z n • e n) ∈ (TraceAudit.heun hk).graph) ∧
+      ∀ (j : ℕ),
+        (Summable fun n => ‖z n ^ j * a n ^ 2‖) ∧
+          TraceAudit.normS1 (TraceAudit.actualProduct j hk) = ∑' (n : ↑w), ‖z n ^ j * a n ^ 2‖
+TraceAudit.heun_pairing {k : ℝ} (hk : 0 < k) {f g : TraceAudit.Space} (h : (f, g) ∈ (TraceAudit.heun hk).graph)
+  (t : TraceAudit.Space) (ht : TraceAudit.prim t 1 = 0) :
+  inner ℝ t f = -∫ (x : ℝ) in 0..1, TraceAudit.prim t x * TraceAudit.slopeF k ((TraceAudit.potentialOp k) f - g) x
+TraceAudit.fluxEnergy_integrable {k : ℝ} (hk : 0 < k) (t : TraceAudit.Space) {q : TraceAudit.Space}
+  (hq : TraceAudit.prim q 1 = 0) :
+  IntervalIntegrable (fun x => TraceAudit.prim t x * TraceAudit.slopeF k q x) MeasureTheory.volume 0 1
+TraceAudit.fluxEnergy_nonneg {k : ℝ} (hk : 0 < k) (q : TraceAudit.Space) : 0 ≤ TraceAudit.fluxEnergy k q q
+TraceAudit.heun_form {k : ℝ} (hk : 0 < k) {f g a b : TraceAudit.Space} (h : (f, g) ∈ (TraceAudit.heun hk).graph)
+  (ha : (a, b) ∈ (TraceAudit.heun hk).graph) :
+  inner ℝ b f =
+    inner ℝ ((TraceAudit.potentialOp k) a) f +
+      TraceAudit.fluxEnergy k ((TraceAudit.potentialOp k) a - b) ((TraceAudit.potentialOp k) f - g)
+TraceAudit.potential_pos {k : ℝ} (hk : 0 < k) {f : TraceAudit.Space} (hf : f ≠ 0) :
+  0 < inner ℝ ((TraceAudit.potentialOp k) f) f
+TraceAudit.heun_pos {k : ℝ} (hk : 0 < k) {f g : TraceAudit.Space} (h : (f, g) ∈ (TraceAudit.heun hk).graph)
+  (hf : f ≠ 0) : 0 < inner ℝ g f
+TraceAudit.heun_eigen_pos {k z : ℝ} (hk : 0 < k) {f : TraceAudit.Space} (hf : (f, z • f) ∈ (TraceAudit.heun hk).graph)
+  (hf0 : f ≠ 0) : 0 < z
+TraceAudit.boundary_product {A Q v : ℝ → ℝ} {C a : ℝ} (ha : a = 0 ∨ a = 1) (hc : ContinuousOn A (Set.Icc 0 1))
+  (he : ∀ x ∈ Set.Ioo 0 1, A x = Q x * v x)
+  (hv : MeasureTheory.IntegrableOn (fun x => v x ^ 2) (Set.Icc 0 1) MeasureTheory.volume) (hC : 0 ≤ C)
+  (hQ : ∀ x ∈ Set.Ioo 0 1, Q x ^ 2 ≤ C * |x - a|) : A a = 0
+TraceAudit.prim_end_sq (q : TraceAudit.Space) (hq : TraceAudit.prim q 1 = 0) {a : ℝ} (ha : a = 0 ∨ a = 1) (x : ℝ)
+  (hx : x ∈ Set.Ioo 0 1) : TraceAudit.prim q x ^ 2 ≤ ‖MeasureTheory.MemLp.toLp (TraceAudit.rep q) ⋯‖ ^ 2 * |x - a|
+TraceAudit.form_mixed_integrable {k : ℝ} (hk : 0 < k) {q : TraceAudit.Space} (hq : TraceAudit.prim q 1 = 0)
+  {a : TraceAudit.Space} {v : ℝ → ℝ} (hv : TraceAudit.FormTest k a v) :
+  MeasureTheory.IntegrableOn (fun x => TraceAudit.prim q x * deriv v x) (Set.Icc 0 1) MeasureTheory.volume
+TraceAudit.test_memLp {a : TraceAudit.Space} {v : ℝ → ℝ} (hv : ∀ᵐ (x : ↑TraceAudit.I), ↑↑a x = v ↑x) :
+  MeasureTheory.MemLp v 2 (MeasureTheory.volume.restrict (Set.Icc 0 1))
+TraceAudit.form_ibp {k : ℝ} (hk : 0 < k) {q : TraceAudit.Space} (hq : TraceAudit.prim q 1 = 0) {a : TraceAudit.Space}
+  {v : ℝ → ℝ} (hv : TraceAudit.FormTest k a v) : ∫ (x : ℝ) in 0..1, TraceAudit.prim q x * deriv v x = -inner ℝ q a
+TraceAudit.heun_form_test {k : ℝ} (hk : 0 < k) {f g : TraceAudit.Space} (h : (f, g) ∈ (TraceAudit.heun hk).graph)
+  {a : TraceAudit.Space} {v : ℝ → ℝ} (hv : TraceAudit.FormTest k a v) :
+  inner ℝ g a =
+    inner ℝ ((TraceAudit.potentialOp k) f) a +
+      ∫ (x : ℝ) in 0..1, TraceAudit.prim ((TraceAudit.potentialOp k) f - g) x * deriv v x
+TraceAudit.heun_form_rep {k : ℝ} (hk : 0 < k) {f g : TraceAudit.Space} (h : (f, g) ∈ (TraceAudit.heun hk).graph) :
+  ∃ u,
+    TraceAudit.FormTest k f u ∧
+      ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc 0 1),
+        TraceAudit.prim ((TraceAudit.potentialOp k) f - g) x = TraceAudit.wt k x * deriv u x
+TraceAudit.heun_form_iff {k : ℝ} (hk : 0 < k) (f g : TraceAudit.Space) :
+  (f, g) ∈ (TraceAudit.heun hk).graph ↔
+    ∃ u,
+      TraceAudit.FormTest k f u ∧
+        ∀ (a : TraceAudit.Space) (v : ℝ → ℝ),
+          TraceAudit.FormTest k a v →
+            inner ℝ g a =
+              inner ℝ ((TraceAudit.potentialOp k) f) a + ∫ (x : ℝ) in 0..1, TraceAudit.wt k x * deriv u x * deriv v x
+TraceAudit.wt_compare {k : ℝ} (hk : 0 < k) {x : ℝ} (hx : x ∈ Set.Icc 0 1) :
+  0 ≤ TraceAudit.wt 0 x ∧ TraceAudit.wt 0 x ≤ TraceAudit.wt k x ∧ TraceAudit.wt k x ≤ (1 + k) * TraceAudit.wt 0 x
+TraceAudit.form_energy_meas (k : ℝ) (v : ℝ → ℝ) : Measurable fun x => TraceAudit.wt k x * deriv v x ^ 2
+TraceAudit.form_test_iff_legendre {k : ℝ} (hk : 0 < k) (a : TraceAudit.Space) (v : ℝ → ℝ) :
+  TraceAudit.FormTest k a v ↔ TraceAudit.FormTest 0 a v
+TraceAudit.heun_legendre_bound {k : ℝ} (hk : 0 < k) {f g : TraceAudit.Space} (h : (f, g) ∈ (TraceAudit.heun hk).graph) :
+  ∃ u, TraceAudit.FormTest 0 f u ∧ ∫ (x : ℝ) in 0..1, x * (1 - x) * deriv u x ^ 2 ≤ inner ℝ g f
+TraceAudit.demean_prim (f : TraceAudit.Space) : TraceAudit.prim (TraceAudit.demean f) 1 = 0
+TraceAudit.centered_primitive_vector {x : ℝ} (hx : x ∈ Set.Icc 0 1) :
+  ∃ b, ‖b‖ ^ 2 = x * (1 - x) ∧ ∀ (f : TraceAudit.Space), inner ℝ f b = TraceAudit.prim (TraceAudit.demean f) x
+TraceAudit.centered_energy_sum.{u_1} {k : ℝ} (hk : 0 < k) {ι : Type u_1} {e : ι → TraceAudit.Space}
+  (ho : Orthonormal ℝ e) (s : Finset ι) :
+  ∑ i ∈ s, TraceAudit.fluxEnergy k (TraceAudit.demean (e i)) (TraceAudit.demean (e i)) ≤ 1
+TraceAudit.flux_young {k : ℝ} (hk : 0 < k) (p q : TraceAudit.Space) (hp : TraceAudit.prim p 1 = 0)
+  (hq : TraceAudit.prim q 1 = 0) (t : ℝ) :
+  -2 * t * TraceAudit.fluxEnergy k p q ≤ TraceAudit.fluxEnergy k p p + t ^ 2 * TraceAudit.fluxEnergy k q q
+TraceAudit.resolvent_weight_bound {k z : ℝ} (hk : 0 < k) {f : TraceAudit.Space}
+  (hf : (f, z • f) ∈ (TraceAudit.heun hk).graph) (hn : ‖f‖ = 1) :
+  (1 + z)⁻¹ ≤ ‖inner ℝ f TraceAudit.unity‖ ^ 2 + TraceAudit.fluxEnergy k (TraceAudit.demean f) (TraceAudit.demean f)
+TraceAudit.heun_resolvent_sum.{u_1} {k : ℝ} (hk : 0 < k) {ι : Type u_1} {e : ι → TraceAudit.Space} {z : ι → ℝ}
+  (ho : Orthonormal ℝ e) (he : ∀ (i : ι), (e i, z i • e i) ∈ (TraceAudit.heun hk).graph) :
+  (Summable fun i => (1 + z i)⁻¹) ∧ ∑' (i : ι), (1 + z i)⁻¹ ≤ 2
+TraceAudit.heun_eigen_finite.{u_1} {k : ℝ} (hk : 0 < k) {ι : Type u_1} {e : ι → TraceAudit.Space} {z : ι → ℝ}
+  (ho : Orthonormal ℝ e) (he : ∀ (i : ι), (e i, z i • e i) ∈ (TraceAudit.heun hk).graph) (R : ℝ) : {i | z i ≤ R}.Finite
+TraceAudit.heun_compact_resolvent {k : ℝ} (hk : 0 < k) :
+  ∃ R, IsCompactOperator ⇑R ∧ ∀ (f g : TraceAudit.Space), R f = g ↔ (g, f - g) ∈ (TraceAudit.heun hk).graph
+TraceAudit.M_eq.{u_1} {k : ℝ} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) (hk : 0 < k) :
+  TraceAudit.M j hk = TraceAudit.actualTrace e j hk
+TraceAudit.complex_ideal.{u_1} {k : ℝ} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) (hk : 0 < k) :
+  TraceAudit.IsTrace (TraceAudit.cxMap (TraceAudit.actualProduct j hk))
+      (TraceAudit.idealTrace (TraceAudit.cxMap (TraceAudit.actualProduct j hk))) ∧
+    ↑k * TraceAudit.idealTrace (TraceAudit.cxMap (TraceAudit.actualProduct j hk)) = ↑(TraceAudit.M j hk) ∧
+      Filter.Tendsto
+        (fun s =>
+          TraceAudit.normS1
+            (TraceAudit.cxMap (TraceAudit.actualProduct j hk) -
+              ∑ i ∈ s,
+                ((InnerProductSpace.rankOne ℂ) (TraceAudit.cxLift ((TraceAudit.kernelOp j hk) (e i))))
+                  (TraceAudit.cxLift ((TraceAudit.kernelOp 0 hk) (e i)))))
+        Filter.atTop (nhds 0)
+TraceAudit.complex_all_bases.{u_1} {k : ℝ} {ι : Type u_1} (d : HilbertBasis ι ℂ TraceAudit.CxSpace) (j : ℕ)
+  (hk : 0 < k) :
+  (Summable fun i => ‖inner ℂ (d i) ((TraceAudit.cxMap (TraceAudit.actualProduct j hk)) (d i))‖) ∧
+    ↑k * ∑' (i : ι), inner ℂ (d i) ((TraceAudit.cxMap (TraceAudit.actualProduct j hk)) (d i)) = ↑(TraceAudit.M j hk)
+TraceAudit.ideal_unique (j : ℕ) :
+  ∃! pair,
+    ∀ (k : ↑TraceAudit.PositiveParam), TraceAudit.M j ⋯ = ↑pair.1 k + (Polynomial.aeval ↑k) pair.2 * Real.log (1 + ↑k)
+TraceAudit.ideal_mixed_unique (j : ℕ) (A : ↥TraceAudit.onePoleRing) (b : ℕ → ℚ)
+  (h :
+    ∀ (k : ↑TraceAudit.PositiveParam),
+      TraceAudit.M j ⋯ =
+        ↑A k + (∑ i ∈ Finset.range (j / 2 + 1), ↑(b i) * (↑k - 1) ^ (j - 2 * i) * ↑k ^ i) * Real.log (1 + ↑k)) :
+  A = TraceAudit.rationalPart j ∧ ∀ (i : ℕ), 2 * i ≤ j → b i = TraceAudit.mixed j i ∧ 0 < b i
+TraceAudit.ideal_main {k : ℝ} (j : ℕ) (hk : 0 < k) :
+  IsSelfAdjoint (TraceAudit.heun hk) ∧
+    (∀ (f g : TraceAudit.Space), (f, g) ∈ (TraceAudit.heun hk).graph ↔ TraceAudit.MaximalZero k f g) ∧
+      (∀ (f : TraceAudit.Space),
+          ((TraceAudit.kernelOp 0 hk) ((TraceAudit.kernelOp 0 hk) f), (TraceAudit.actualProduct j hk) f) ∈
+            (TraceAudit.opPow (TraceAudit.heun hk) j).graph) ∧
+        TraceAudit.IsTrace (TraceAudit.actualProduct j hk) (TraceAudit.idealTrace (TraceAudit.actualProduct j hk)) ∧
+          IsSelfAdjoint (TraceAudit.cxPMap (TraceAudit.heun hk)) ∧
+            (∀ (f g : TraceAudit.CxSpace),
+                (f, g) ∈ (TraceAudit.cxPMap (TraceAudit.heun hk)).graph ↔ TraceAudit.CxMaximalZero k f g) ∧
+              (∀ (f : TraceAudit.CxSpace),
+                  TraceAudit.cxChain (TraceAudit.cxPMap (TraceAudit.heun hk)) j
+                    ((TraceAudit.cxMap (TraceAudit.kernelOp 0 hk)) ((TraceAudit.cxMap (TraceAudit.kernelOp 0 hk)) f))
+                    ((TraceAudit.cxMap (TraceAudit.actualProduct j hk)) f)) ∧
+                TraceAudit.IsTrace (TraceAudit.cxMap (TraceAudit.actualProduct j hk))
+                    (TraceAudit.idealTrace (TraceAudit.cxMap (TraceAudit.actualProduct j hk))) ∧
+                  ↑k * TraceAudit.idealTrace (TraceAudit.cxMap (TraceAudit.actualProduct j hk)) = ↑(TraceAudit.M j hk) ∧
+                    (∀ (h : ℕ), 2 * h ≤ j → 0 < TraceAudit.mixed j h) ∧
+                      TraceAudit.M j hk =
+                          ↑(TraceAudit.rationalPart j) ⟨k, hk⟩ +
+                            (∑ h ∈ Finset.range (j / 2 + 1), ↑(TraceAudit.mixed j h) * (k - 1) ^ (j - 2 * h) * k ^ h) *
+                              Real.log (1 + k) ∧
+                        (IsAlgebraic ℚ k → TraceAudit.Classification j k (TraceAudit.M j hk))
+TraceAudit.ideal_classification {k : ℝ} (j : ℕ) (hk : 0 < k) (halg : IsAlgebraic ℚ k) :
+  ((∃ q, TraceAudit.M j hk = ↑q) ↔ k = 1 ∧ Odd j) ∧ (Transcendental ℚ (TraceAudit.M j hk) ↔ ¬(k = 1 ∧ Odd j))
+TraceAudit.unit_frame.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  {x : E} (h : x ≠ 0) : Orthonormal 𝕜 fun x_1 => (↑‖x‖)⁻¹ • x
+TraceAudit.IsS1.op_norm_le.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} (h : TraceAudit.IsS1 T) : ‖T‖ ≤ TraceAudit.normS1 T
+TraceAudit.IsS1.zero_iff.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} (h : TraceAudit.IsS1 T) : TraceAudit.normS1 T = 0 ↔ T = 0
+TraceAudit.IsS1.mul_bound.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} (ht : TraceAudit.IsS1 T) (a : 𝕜) :
+  TraceAudit.IsS1 (a • T) ∧ TraceAudit.normS1 (a • T) ≤ ‖a‖ * TraceAudit.normS1 T
+TraceAudit.IsS1.homogeneous.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} (ht : TraceAudit.IsS1 T) (a : 𝕜) :
+  TraceAudit.normS1 (a • T) = ‖a‖ * TraceAudit.normS1 T
+TraceAudit.IsS1.triangle.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T S : E →L[𝕜] E} (ht : TraceAudit.IsS1 T) (hs : TraceAudit.IsS1 S) :
+  TraceAudit.IsS1 (T + S) ∧ TraceAudit.normS1 (T + S) ≤ TraceAudit.normS1 T + TraceAudit.normS1 S
+TraceAudit.normS1_one.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  (x y : E) :
+  TraceAudit.IsS1 (((InnerProductSpace.rankOne 𝕜) x) y) ∧
+    TraceAudit.normS1 (((InnerProductSpace.rankOne 𝕜) x) y) = ‖x‖ * ‖y‖
+TraceAudit.scores_zero.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (T : E →L[𝕜] E) : 0 ∈ TraceAudit.scores T
+TraceAudit.IsS1.test.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  {T : E →L[𝕜] E} {n : ℕ} {u v : Fin n → E} (h : TraceAudit.IsS1 T) (hu : Orthonormal 𝕜 u) (hv : Orthonormal 𝕜 v) :
+  TraceAudit.score T u v ≤ TraceAudit.normS1 T
+TraceAudit.IsS1.nonneg.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} (h : TraceAudit.IsS1 T) : 0 ≤ TraceAudit.normS1 T
+TraceAudit.normS1_bound.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} {c : ℝ}
+  (h : ∀ {n : ℕ} {u v : Fin n → E}, Orthonormal 𝕜 u → Orthonormal 𝕜 v → TraceAudit.score T u v ≤ c) :
+  TraceAudit.IsS1 T ∧ TraceAudit.normS1 T ≤ c
+TraceAudit.score_sub.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  {n : ℕ} (T S : E →L[𝕜] E) (u v : Fin n → E) :
+  TraceAudit.score (T - S) u v ≤ TraceAudit.score T u v + TraceAudit.score S u v
+TraceAudit.IsS1.sub_bound.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T S : E →L[𝕜] E} (ht : TraceAudit.IsS1 T) (hs : TraceAudit.IsS1 S) :
+  TraceAudit.IsS1 (T - S) ∧ TraceAudit.normS1 (T - S) ≤ TraceAudit.normS1 T + TraceAudit.normS1 S
+TraceAudit.score_one.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  {n : ℕ} {u v : Fin n → E} (hu : Orthonormal 𝕜 u) (hv : Orthonormal 𝕜 v) (x y : E) :
+  TraceAudit.score (((InnerProductSpace.rankOne 𝕜) x) y) u v ≤ ‖x‖ * ‖y‖
+TraceAudit.score_sum.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {ι : Type u_3} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {n : ℕ} (s : Finset ι) (F : ι → E →L[𝕜] E) (u v : Fin n → E) :
+  TraceAudit.score (∑ i ∈ s, F i) u v ≤ ∑ i ∈ s, TraceAudit.score (F i) u v
+TraceAudit.score_cont.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  {n : ℕ} (u v : Fin n → E) : Continuous fun T => TraceAudit.score T u v
+TraceAudit.nuclear_bound.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {ι : Type u_3} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} {x y : ι → E} {b : ℝ}
+  (h : HasSum (fun i => ((InnerProductSpace.rankOne 𝕜) (x i)) (y i)) T) (c : HasSum (fun i => ‖x i‖ * ‖y i‖) b) :
+  TraceAudit.IsS1 T ∧ TraceAudit.normS1 T ≤ b
+TraceAudit.nuclear_tail.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {ι : Type u_3} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} {x y : ι → E} {b : ℝ}
+  (h : HasSum (fun i => ((InnerProductSpace.rankOne 𝕜) (x i)) (y i)) T) (c : HasSum (fun i => ‖x i‖ * ‖y i‖) b)
+  (s : Finset ι) :
+  TraceAudit.IsS1 (T - ∑ i ∈ s, ((InnerProductSpace.rankOne 𝕜) (x i)) (y i)) ∧
+    TraceAudit.normS1 (T - ∑ i ∈ s, ((InnerProductSpace.rankOne 𝕜) (x i)) (y i)) ≤ b - ∑ i ∈ s, ‖x i‖ * ‖y i‖
+TraceAudit.nuclear_tendsto.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {ι : Type u_3} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} {x y : ι → E} {b : ℝ}
+  (h : HasSum (fun i => ((InnerProductSpace.rankOne 𝕜) (x i)) (y i)) T) (c : HasSum (fun i => ‖x i‖ * ‖y i‖) b) :
+  Filter.Tendsto (fun s => TraceAudit.normS1 (T - ∑ i ∈ s, ((InnerProductSpace.rankOne 𝕜) (x i)) (y i))) Filter.atTop
+    (nhds 0)
+TraceAudit.IsS1.diag_bound.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {ι : Type u_3} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} (h : TraceAudit.IsS1 T) (e : HilbertBasis ι 𝕜 E)
+  (s : Finset ι) : ∑ i ∈ s, ‖inner 𝕜 (e i) (T (e i))‖ ≤ TraceAudit.normS1 T
+TraceAudit.IsS1.diag_summable.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {ι : Type u_3} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} (h : TraceAudit.IsS1 T) (e : HilbertBasis ι 𝕜 E) :
+  Summable fun i => ‖inner 𝕜 (e i) (T (e i))‖
+TraceAudit.IsS1.diag_le.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {ι : Type u_3} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} (h : TraceAudit.IsS1 T) (e : HilbertBasis ι 𝕜 E) :
+  ‖TraceAudit.diagTr e T‖ ≤ TraceAudit.normS1 T
+TraceAudit.IsS1.diag_lipschitz.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {ι : Type u_3} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {T S : E →L[𝕜] E} (h : TraceAudit.IsS1 T) (g : TraceAudit.IsS1 S)
+  (e : HilbertBasis ι 𝕜 E) : ‖TraceAudit.diagTr e T - TraceAudit.diagTr e S‖ ≤ TraceAudit.normS1 (T - S)
+TraceAudit.order_indices.{u_1} {ι : Type u_1} [Infinite ι] (z : ι → ℝ) (h : Function.Injective z)
+  (hf : ∀ (R : ℝ), {i | z i ≤ R}.Finite) : ∃ σ, StrictMono fun n => z (σ n)
+TraceAudit.legLevel_mono : StrictMono TraceAudit.legLevel
+TraceAudit.leg_construct (N m : ℕ) (hm : m ≤ N) :
+  ∃ u F,
+    ContDiff ℝ 1 u ∧
+      u 0 ≠ 0 ∧
+        (∀ (x : ℝ), F x = TraceAudit.wt 0 x * deriv u x) ∧
+          (∀ (x : ℝ),
+              HasDerivAt F ((TraceAudit.legLevel N - TraceAudit.legLevel m) * x ^ m - TraceAudit.legLevel N * u x) x) ∧
+            ∀ (f : TraceAudit.Space),
+              (∀ j < m, ∫ (x : ↑TraceAudit.I), ↑x ^ j * ↑↑f x = 0) →
+                ∫ (x : ↑TraceAudit.I), u ↑x * ↑↑f x = ∫ (x : ↑TraceAudit.I), ↑x ^ m * ↑↑f x
+TraceAudit.leg_pair {a : TraceAudit.Space} {u : ℝ → ℝ} (hu : TraceAudit.FormTest 0 a u) :
+  ∃ d,
+    (∀ᵐ (x : ↑TraceAudit.I), ↑↑d x = TraceAudit.legD u x) ∧
+      ‖d‖ ^ 2 = ∫ (x : ℝ) in 0..1, TraceAudit.wt 0 x * deriv u x ^ 2
+TraceAudit.leg_one (n : ℕ) :
+  ∃ p d,
+    p ≠ 0 ∧
+      TraceAudit.LegPair p d ∧
+        (∀ (a b : TraceAudit.Space), TraceAudit.LegPair a b → inner ℝ d b = TraceAudit.legLevel n * inner ℝ p a) ∧
+          ∀ (f : TraceAudit.Space),
+            (∀ j < n, ∫ (x : ↑TraceAudit.I), ↑x ^ j * ↑↑f x = 0) → inner ℝ p f = ∫ (x : ↑TraceAudit.I), ↑x ^ n * ↑↑f x
+TraceAudit.leg_basis :
+  ∃ e D,
+    (∀ (i j : ℕ), inner ℝ (D i) (D j) = TraceAudit.legLevel i * inner ℝ (e i) (e j)) ∧
+      ∀ (i : ℕ) (a b : TraceAudit.Space),
+        TraceAudit.LegPair a b → inner ℝ (D i) b = TraceAudit.legLevel i * inner ℝ (e i) a
+TraceAudit.leg_gap (e : HilbertBasis ℕ ℝ TraceAudit.Space) (D : ℕ → TraceAudit.Space)
+  (hD : ∀ (i j : ℕ), inner ℝ (D i) (D j) = TraceAudit.legLevel i * inner ℝ (e i) (e j)) {a b : TraceAudit.Space}
+  (he : ∀ (i : ℕ), inner ℝ (D i) b = TraceAudit.legLevel i * inner ℝ (e i) a) (n : ℕ)
+  (h : ∀ i < n, inner ℝ (e i) a = 0) : TraceAudit.legLevel n * ‖a‖ ^ 2 ≤ ‖b‖ ^ 2
+TraceAudit.leg_kernel (e : HilbertBasis ℕ ℝ TraceAudit.Space) (n : ℕ) (v : Fin (n + 1) → TraceAudit.Space)
+  (hv : Orthonormal ℝ v) : ∃ c, ∑ i, c i • v i ≠ 0 ∧ ∀ j < n, inner ℝ (e j) (∑ i, c i • v i) = 0
+TraceAudit.leg_strict_comparison {k : ℝ} (hk : 0 < k) {a g : TraceAudit.Space} (h : (a, g) ∈ (TraceAudit.heun hk).graph)
+  (ha : a ≠ 0) : ∃ b, TraceAudit.LegPair a b ∧ ‖b‖ ^ 2 < inner ℝ g a
+TraceAudit.heun_minmax {k : ℝ} (hk : 0 < k) (n : ℕ) (v : Fin (n + 1) → TraceAudit.Space) (hv : Orthonormal ℝ v)
+  (z : Fin (n + 1) → ℝ) (R : ℝ) (he : ∀ (i : Fin (n + 1)), (v i, z i • v i) ∈ (TraceAudit.heun hk).graph)
+  (hz : ∀ (i : Fin (n + 1)), z i ≤ R) : ↑n * (↑n + 1) < R
+TraceAudit.heun_ordered_basis {k : ℝ} (hk : 0 < k) :
+  ∃ e a z,
+    StrictMono z ∧
+      ∀ (n : ℕ),
+        0 < z n ∧
+          ↑n * (↑n + 1) < z n ∧
+            a n ≠ 0 ∧ (TraceAudit.kernelOp 0 hk) (e n) = a n • e n ∧ (e n, z n • e n) ∈ (TraceAudit.heun hk).graph
+TraceAudit.heun_eigen_iff.{u_1} {k : ℝ} (hk : 0 < k) {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (z : ι → ℝ)
+  (he : ∀ (i : ι), (e i, z i • e i) ∈ (TraceAudit.heun hk).graph) (r : ℝ) :
+  (∃ f, f ≠ 0 ∧ (f, r • f) ∈ (TraceAudit.heun hk).graph) ↔ r ∈ Set.range z
+TraceAudit.heun_ordered_spectrum {k : ℝ} (hk : 0 < k) :
+  ∃ z,
+    StrictMono z ∧
+      (∀ (n : ℕ), 0 < z n ∧ ↑n * (↑n + 1) ≤ z n) ∧
+        ∀ (r : ℝ), (∃ f, f ≠ 0 ∧ (f, r • f) ∈ (TraceAudit.heun hk).graph) ↔ r ∈ Set.range z
+TraceAudit.finite_pair.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {ι : Type u_3} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (s : Finset ι) (x y : ι → E) :
+  TraceAudit.MatrixPair (∑ i ∈ s, ((InnerProductSpace.rankOne 𝕜) (x i)) (y i)) (∑ i ∈ s, inner 𝕜 (y i) (x i))
+TraceAudit.MatrixPair.s1.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} {t : 𝕜} (h : TraceAudit.MatrixPair T t) : TraceAudit.IsS1 T
+TraceAudit.MatrixPair.diag.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {ι : Type u_3} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} {t : 𝕜} (h : TraceAudit.MatrixPair T t)
+  (e : HilbertBasis ι 𝕜 E) : TraceAudit.diagTr e T = t
+TraceAudit.IsTrace.diag.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {ι : Type u_3} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} {t : 𝕜} (h : TraceAudit.IsTrace T t) (e : HilbertBasis ι 𝕜 E) :
+  TraceAudit.diagTr e T = t
+TraceAudit.IsTrace.unique.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} {t s : 𝕜} [CompleteSpace E] (h : TraceAudit.IsTrace T t)
+  (g : TraceAudit.IsTrace T s) : t = s
+TraceAudit.IsTrace.value.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} {t : 𝕜} [CompleteSpace E] (h : TraceAudit.IsTrace T t) :
+  TraceAudit.idealTrace T = t
+TraceAudit.IsTrace.lipschitz.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T S : E →L[𝕜] E} {t s : 𝕜} [CompleteSpace E] (h : TraceAudit.IsTrace T t)
+  (g : TraceAudit.IsTrace S s) : ‖t - s‖ ≤ TraceAudit.normS1 (T - S)
+TraceAudit.ideal_nuclear.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {ι : Type u_3} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} {x y : ι → E} {b : ℝ}
+  (h : HasSum (fun i => ((InnerProductSpace.rankOne 𝕜) (x i)) (y i)) T) (c : HasSum (fun i => ‖x i‖ * ‖y i‖) b) :
+  TraceAudit.IsTrace T (∑' (i : ι), inner 𝕜 (y i) (x i)) ∧ Summable fun i => ‖inner 𝕜 (y i) (x i)‖
+TraceAudit.trace_bridge.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} {E : Type u_2} {ι : Type u_3} {κ : Type u_4} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} [CompleteSpace E] {x y : ι → E} {b : ℝ}
+  (h : HasSum (fun i => ((InnerProductSpace.rankOne 𝕜) (x i)) (y i)) T) (c : HasSum (fun i => ‖x i‖ * ‖y i‖) b)
+  (e : HilbertBasis κ 𝕜 E) :
+  TraceAudit.IsTrace T (TraceAudit.idealTrace T) ∧
+    TraceAudit.idealTrace T = ∑' (i : ι), inner 𝕜 (y i) (x i) ∧
+      (Summable fun i => ‖inner 𝕜 (e i) (T (e i))‖) ∧
+        HasSum (fun i => inner 𝕜 (e i) (T (e i))) (TraceAudit.idealTrace T)
+TraceAudit.real_ideal.{u_3} {ι : Type u_3} {k : ℝ} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) (hk : 0 < k) :
+  TraceAudit.IsTrace (TraceAudit.actualProduct j hk) (TraceAudit.idealTrace (TraceAudit.actualProduct j hk)) ∧
+    TraceAudit.actualTrace e j hk = k * TraceAudit.idealTrace (TraceAudit.actualProduct j hk) ∧
+      Filter.Tendsto
+        (fun s =>
+          TraceAudit.normS1
+            (TraceAudit.actualProduct j hk -
+              ∑ i ∈ s,
+                ((InnerProductSpace.rankOne ℝ) ((TraceAudit.kernelOp j hk) (e i))) ((TraceAudit.kernelOp 0 hk) (e i))))
+        Filter.atTop (nhds 0)
+TraceAudit.eigen_source {k z : ℝ} {f : TraceAudit.Space} {u : ℝ → ℝ} (hf : ∀ᵐ (x : ↑TraceAudit.I), ↑↑f x = u ↑x) :
+  TraceAudit.rep ((TraceAudit.potentialOp k) f - z • f) =ᵐ[MeasureTheory.volume.restrict (Set.Icc 0 1)] fun x =>
+    (k * x - z) * u x
+TraceAudit.eigen_slope_bound {k z b M C : ℝ} {q : TraceAudit.Space} {u : ℝ → ℝ} (hk : 0 < k) (hb : b < 1) (hM : 0 ≤ M)
+  (hC : C = (k + |z|) / (1 - b))
+  (hq : TraceAudit.rep q =ᵐ[MeasureTheory.volume.restrict (Set.Icc 0 1)] fun x => (k * x - z) * u x)
+  (hu : ∀ x ∈ Set.Icc 0 b, |u x| ≤ M * Real.exp (C * x)) {x : ℝ} (hx : x ∈ Set.Ioc 0 b) :
+  ‖TraceAudit.slopeF k q x‖ ≤ M * (Real.exp (C * x) * C)
+TraceAudit.eigen_zero_interior {k z : ℝ} {q : TraceAudit.Space} {u : ℝ → ℝ} (hk : 0 < k)
+  (hc : ContinuousOn u (Set.Icc 0 1))
+  (hq : TraceAudit.rep q =ᵐ[MeasureTheory.volume.restrict (Set.Icc 0 1)] fun x => (k * x - z) * u x)
+  (hu : Set.EqOn u (TraceAudit.anti k q) (Set.Icc 0 1)) {b : ℝ} (hb : b ∈ Set.Ioo 0 1) : u b = 0
+TraceAudit.heun_rep_eq {k : ℝ} (hk : 0 < k) {f g : TraceAudit.Space} (h : (f, g) ∈ (TraceAudit.heun hk).graph)
+  {u : ℝ → ℝ} (hc : ContinuousOn u (Set.Icc 0 1)) (hf : ∀ᵐ (x : ↑TraceAudit.I), ↑↑f x = u ↑x) :
+  Set.EqOn u (fun x => u 0 + TraceAudit.anti k ((TraceAudit.potentialOp k) f - g) x) (Set.Icc 0 1)
+TraceAudit.heun_eigen_zero {k z : ℝ} (hk : 0 < k) {f : TraceAudit.Space} (h : (f, z • f) ∈ (TraceAudit.heun hk).graph)
+  {u : ℝ → ℝ} (hc : ContinuousOn u (Set.Icc 0 1)) (hf : ∀ᵐ (x : ↑TraceAudit.I), ↑↑f x = u ↑x) (h0 : u 0 = 0) : f = 0
+TraceAudit.heun_cont_rep {k : ℝ} (hk : 0 < k) {f g : TraceAudit.Space} (h : (f, g) ∈ (TraceAudit.heun hk).graph) :
+  ∃ u, ContinuousOn u (Set.Icc 0 1) ∧ ∀ᵐ (x : ↑TraceAudit.I), ↑↑f x = u ↑x
+TraceAudit.heun_simple {k z : ℝ} (hk : 0 < k) {f g : TraceAudit.Space} (hf : (f, z • f) ∈ (TraceAudit.heun hk).graph)
+  (hg : (g, z • g) ∈ (TraceAudit.heun hk).graph) (hf0 : f ≠ 0) : ∃ c, g = c • f
+TraceAudit.heun_injective.{u_1} {k : ℝ} (hk : 0 < k) {ι : Type u_1} {e : ι → TraceAudit.Space} {z : ι → ℝ}
+  (ho : Orthonormal ℝ e) (he : ∀ (i : ι), (e i, z i • e i) ∈ (TraceAudit.heun hk).graph) : Function.Injective z
+TraceAudit.JetTrace.up_mul_up (M r s : ℕ) (f g : ℝ → ℝ) (i n : Fin M) :
+  (TraceAudit.JetTrace.up M r f * TraceAudit.JetTrace.up M s g) i n =
+    if ↑i = ↑n + s + r then f (↑↑n + ↑s) * g ↑↑n else 0
+TraceAudit.JetTrace.D_mul_up (M r : ℕ) (f : ℝ → ℝ) (i n : Fin M) :
+  (TraceAudit.JetTrace.D M * TraceAudit.JetTrace.up M r f) i n =
+    if ↑i + 1 = ↑n + r then (↑↑n + ↑r) * (↑↑n + ↑r - ↑M) * f ↑↑n else 0
+TraceAudit.JetTrace.up_mul_D (M r : ℕ) (f : ℝ → ℝ) (i n : Fin M) :
+  (TraceAudit.JetTrace.up M r f * TraceAudit.JetTrace.D M) i n =
+    if ↑i + 1 = ↑n + r then f (↑↑n - 1) * (↑↑n * (↑↑n - ↑M)) else 0
+TraceAudit.JetTrace.free_comm (M r : ℕ) :
+  TraceAudit.JetTrace.D M * TraceAudit.JetTrace.A M r - TraceAudit.JetTrace.A M r * TraceAudit.JetTrace.D M =
+    ((2 * ↑r + 1) / 2) •
+        (TraceAudit.JetTrace.W M r * TraceAudit.JetTrace.D M + TraceAudit.JetTrace.D M * TraceAudit.JetTrace.W M r) -
+      (↑r * (↑r ^ 2 - ↑M ^ 2) / 2) • TraceAudit.JetTrace.W M (r - 1)
+TraceAudit.JetTrace.W_comm (M r l : ℕ) :
+  TraceAudit.JetTrace.W M l * TraceAudit.JetTrace.A M r - TraceAudit.JetTrace.A M r * TraceAudit.JetTrace.W M l =
+    ((2 * ↑r + 1) / 2) •
+        (TraceAudit.JetTrace.W M r * TraceAudit.JetTrace.W M l +
+          TraceAudit.JetTrace.W M l * TraceAudit.JetTrace.W M r) -
+      (2 * ↑r + 1 + ↑l) • TraceAudit.JetTrace.W M (r + l)
+TraceAudit.JetTrace.balance_D (M r : ℕ) :
+  (TraceAudit.JetTrace.balance M r) (TraceAudit.JetTrace.D M) =
+    (↑r * (↑r ^ 2 - ↑M ^ 2) / 2) • TraceAudit.JetTrace.W M (r - 1)
+TraceAudit.JetTrace.balance_W (M r l : ℕ) :
+  (TraceAudit.JetTrace.balance M r) (TraceAudit.JetTrace.W M l) = (2 * ↑r + 1 + ↑l) • TraceAudit.JetTrace.W M (r + l)
+TraceAudit.JetTrace.W_vanish (M r : ℕ) (h : M ≤ r) : TraceAudit.JetTrace.W M r = 0
+TraceAudit.JetTrace.W_zero (M : ℕ) : TraceAudit.JetTrace.W M 0 = 1
+TraceAudit.JetTrace.W_trace (M r : ℕ) : Matrix.trace (TraceAudit.JetTrace.W M r) = if r = 0 then ↑M else 0
+TraceAudit.JetTrace.L_expand (M : ℕ) (v : ℕ → ℝ) (s : ℕ) (hs : M ≤ s) :
+  TraceAudit.JetTrace.L M v =
+    TraceAudit.JetTrace.D M + (1 - (2 * ↑M) ^ 2) • ∑ l ∈ Finset.range s, v l • TraceAudit.JetTrace.W M l
+TraceAudit.JetTrace.balance_L (M r : ℕ) (v : ℕ → ℝ) (s : ℕ) (hs : M ≤ s) :
+  (TraceAudit.JetTrace.balance M r) (TraceAudit.JetTrace.L M v) =
+    (↑r * (↑r ^ 2 - ↑M ^ 2) / 2) • TraceAudit.JetTrace.W M (r - 1) +
+      (1 - (2 * ↑M) ^ 2) • ∑ l ∈ Finset.range s, v l • (2 * ↑r + 1 + ↑l) • TraceAudit.JetTrace.W M (r + l)
+TraceAudit.JetTrace.trace_balance (M r j : ℕ) (B : TraceAudit.JetTrace.Mat M) :
+  ((TraceAudit.JetTrace.balance M r) B * B ^ j).trace = (2 * ↑r + 1) * (TraceAudit.JetTrace.W M r * B ^ (j + 1)).trace
+TraceAudit.JetTrace.shifted_zero (M : ℕ) (v : ℕ → ℝ) (r : ℕ) :
+  TraceAudit.JetTrace.shifted M v 0 r = if r = 0 then ↑M else 0
+TraceAudit.JetTrace.shifted_step (M : ℕ) (v : ℕ → ℝ) (j r s : ℕ) (hs : M ≤ s) :
+  TraceAudit.JetTrace.shifted M v (j + 1) r =
+    ↑r * (↑r ^ 2 - (2 * ↑M) ^ 2 / 4) / (2 * (2 * ↑r + 1)) * TraceAudit.JetTrace.shifted M v j (r - 1) +
+      (1 - (2 * ↑M) ^ 2) *
+        ∑ l ∈ Finset.range s, (2 * ↑r + 1 + ↑l) / (2 * ↑r + 1) * v l * TraceAudit.JetTrace.shifted M v j (r + l)
+TraceAudit.JetTrace.shifted_radial (M : ℕ) (d e : ℝ) (j r : ℕ) :
+  TraceAudit.JetTrace.shifted M (TraceAudit.potential d e) j r = ↑M * TraceAudit.radial d e (2 * ↑M) j r
+TraceAudit.JetTrace.quotient_trace (M : ℕ) (hM : 0 < M) (d e : ℝ) (j : ℕ) :
+  Matrix.trace (TraceAudit.JetTrace.L M (TraceAudit.potential d e) ^ j) / ↑M =
+    ∑ h ∈ Finset.range (j / 2 + 1), (Polynomial.aeval (1 - (2 * ↑M) ^ 2)) (TraceAudit.P j h) * d ^ (j - 2 * h) * e ^ h
+TraceAudit.JetTrace.continuation_eval (d e N : ℝ) (j : ℕ) :
+  Polynomial.eval N (TraceAudit.JetTrace.continuation d e j) = TraceAudit.radial d e N j 0
+TraceAudit.JetTrace.continuation_even (d e N : ℝ) (j : ℕ) :
+  Polynomial.eval (-N) (TraceAudit.JetTrace.continuation d e j) =
+    Polynomial.eval N (TraceAudit.JetTrace.continuation d e j)
+TraceAudit.JetTrace.continuation_interpolates (d e : ℝ) (j : ℕ) :
+  TraceAudit.JetTrace.Interpolates d e j (TraceAudit.JetTrace.continuation d e j)
+TraceAudit.JetTrace.continuation_unique (d e : ℝ) (j : ℕ) : ∃! p, TraceAudit.JetTrace.Interpolates d e j p
+TraceAudit.JetTrace.continuation_zero (k : ℝ) (j : ℕ) :
+  Polynomial.eval 0 (TraceAudit.JetTrace.continuation (k - 1) k j) = TraceAudit.logCoeff j k
+TraceAudit.JetTrace.actual_continuation.{u_1} {ι : Type u_1} (b : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) {k : ℝ}
+  (hk : 0 < k) :
+  (∃! p, TraceAudit.JetTrace.Interpolates (k - 1) k j p) ∧
+    ∀ (p : Polynomial ℝ),
+      TraceAudit.JetTrace.Interpolates (k - 1) k j p →
+        TraceAudit.actualTrace b j hk =
+          TraceAudit.normalA (HeunBand.supportBox j) (HeunBand.normalCoeff j) k + Polynomial.eval 0 p * Real.log (1 + k)
+TraceAudit.JetTrace.continuation_degree (d e : ℝ) (j : ℕ) : (TraceAudit.JetTrace.continuation d e j).natDegree ≤ 2 * j
+TraceAudit.JetTrace.spinPolynomial_trace (M : ℕ) (hM : 0 < M) (d e : ℝ) (j : ℕ) :
+  Polynomial.eval (↑M - 1 / 2) (TraceAudit.JetTrace.spinPolynomial d e j) =
+    2 * Matrix.trace (TraceAudit.JetTrace.L M (TraceAudit.potential d e) ^ j)
+TraceAudit.JetTrace.spinPolynomial_derivative (d e : ℝ) (j : ℕ) :
+  Polynomial.eval (-1 / 2) (Polynomial.derivative (TraceAudit.JetTrace.spinPolynomial d e j)) / 2 =
+    Polynomial.eval 0 (TraceAudit.JetTrace.continuation d e j)
+TraceAudit.JetTrace.spinPolynomial_logCoeff (k : ℝ) (j : ℕ) :
+  Polynomial.eval (-1 / 2) (Polynomial.derivative (TraceAudit.JetTrace.spinPolynomial (k - 1) k j)) / 2 =
+    TraceAudit.logCoeff j k
+TraceAudit.JetTrace.interpolatesOver_iff.{u_1} {E : Type u_1} [Field E] [Algebra ℝ E] (d e : ℝ) (j : ℕ)
+  (p : Polynomial E) :
+  TraceAudit.JetTrace.InterpolatesOver d e j p ↔
+    p = Polynomial.map (algebraMap ℝ E) (TraceAudit.JetTrace.continuation d e j)
+TraceAudit.JetTrace.continuation_over_eval.{u_1} {E : Type u_1} [Field E] [Algebra ℝ E] [Algebra ℚ E]
+  [IsScalarTower ℚ ℝ E] (d e : ℝ) (N : E) (j : ℕ) :
+  Polynomial.eval N (Polynomial.map (algebraMap ℝ E) (TraceAudit.JetTrace.continuation d e j)) =
+    ∑ h ∈ Finset.range (j / 2 + 1),
+      (Polynomial.aeval (1 - N ^ 2)) (TraceAudit.P j h) * (algebraMap ℝ E) d ^ (j - 2 * h) * (algebraMap ℝ E) e ^ h
+TraceAudit.JetTrace.W_mul (M r s : ℕ) :
+  TraceAudit.JetTrace.W M r * TraceAudit.JetTrace.W M s = TraceAudit.JetTrace.W M (r + s)
+TraceAudit.JetTrace.W_pow (M r : ℕ) : TraceAudit.JetTrace.W M 1 ^ r = TraceAudit.JetTrace.W M r
+TraceAudit.JetTrace.W_nilpotent (M : ℕ) : TraceAudit.JetTrace.W M 1 ^ M = 0
+TraceAudit.JetTrace.L_apply (M : ℕ) (v : ℕ → ℝ) (i n : Fin M) :
+  TraceAudit.JetTrace.L M v i n =
+    (if ↑i + 1 = ↑n then ↑↑n * (↑↑n - ↑M) else 0) + (1 - (2 * ↑M) ^ 2) * if ↑n ≤ ↑i then v (↑i - ↑n) else 0
+TraceAudit.JetTrace.shifted_support (M : ℕ) (v : ℕ → ℝ) (j r : ℕ) (hr : j < r) : TraceAudit.JetTrace.shifted M v j r = 0
+TraceAudit.JetTrace.radial_dimension_cutoff (M : ℕ) (hM : 0 < M) (d e : ℝ) (j r : ℕ) (hr : M ≤ r) :
+  TraceAudit.radial d e (2 * ↑M) j r = 0
+TraceAudit.SpinMatrix.G_weights (a b N x : ℝ) :
+  have s := (N - 1) / 2;
+  TraceAudit.SpinMatrix.rise a N (x + 1) = -a * (N - 1 - x) * (x + 1 - s + (x - s)) / 2 ∧
+    TraceAudit.SpinMatrix.stay a b N x = (b - a) * ((x - s) ^ 2 + s * (s + 1)) ∧
+      -TraceAudit.SpinMatrix.fall b N (x - 1) = -b * x * (x - 1 - s + (x - s)) / 2
+TraceAudit.SpinMatrix.band_zero (a b : ℝ) (j : ℕ) (d : ℤ) :
+  Polynomial.eval 0 (TraceAudit.SpinMatrix.band a b j d) = HeunBand.twalk a b j d
+TraceAudit.SpinMatrix.entry_succ (a b : ℝ) (N n j : ℕ) (m : ℤ) :
+  TraceAudit.SpinMatrix.entry a b N n (j + 1) m =
+    TraceAudit.SpinMatrix.rise a ↑N ↑m * TraceAudit.SpinMatrix.entry a b N n j (m - 1) +
+        TraceAudit.SpinMatrix.stay a b ↑N ↑m * TraceAudit.SpinMatrix.entry a b N n j m -
+      TraceAudit.SpinMatrix.fall b ↑N ↑m * TraceAudit.SpinMatrix.entry a b N n j (m + 1)
+TraceAudit.SpinMatrix.col_in {N : ℕ} (B : TraceAudit.SpinMatrix.Mat N) (n i : Fin N) :
+  TraceAudit.SpinMatrix.col B n ↑↑i = B i n
+TraceAudit.SpinMatrix.col_out {N : ℕ} (B : TraceAudit.SpinMatrix.Mat N) (n : Fin N) (m : ℤ) (h : m < 0 ∨ ↑N ≤ m) :
+  TraceAudit.SpinMatrix.col B n m = 0
+TraceAudit.SpinMatrix.col_step_in (a b : ℝ) {N : ℕ} (B : TraceAudit.SpinMatrix.Mat N) (n i : Fin N) :
+  TraceAudit.SpinMatrix.col (TraceAudit.SpinMatrix.G a b N * B) n ↑↑i =
+    TraceAudit.SpinMatrix.rise a ↑N ↑↑i * TraceAudit.SpinMatrix.col B n (↑↑i - 1) +
+        TraceAudit.SpinMatrix.stay a b ↑N ↑↑i * TraceAudit.SpinMatrix.col B n ↑↑i -
+      TraceAudit.SpinMatrix.fall b ↑N ↑↑i * TraceAudit.SpinMatrix.col B n (↑↑i + 1)
+TraceAudit.SpinMatrix.col_step (a b : ℝ) {N : ℕ} (B : TraceAudit.SpinMatrix.Mat N) (n : Fin N) (m : ℤ) :
+  TraceAudit.SpinMatrix.col (TraceAudit.SpinMatrix.G a b N * B) n m =
+    TraceAudit.SpinMatrix.rise a ↑N ↑m * TraceAudit.SpinMatrix.col B n (m - 1) +
+        TraceAudit.SpinMatrix.stay a b ↑N ↑m * TraceAudit.SpinMatrix.col B n m -
+      TraceAudit.SpinMatrix.fall b ↑N ↑m * TraceAudit.SpinMatrix.col B n (m + 1)
+TraceAudit.SpinMatrix.entry_eq (a b : ℝ) (N : ℕ) (n : Fin N) (j : ℕ) (m : ℤ) :
+  TraceAudit.SpinMatrix.entry a b N (↑n) j m = TraceAudit.SpinMatrix.col (TraceAudit.SpinMatrix.G a b N ^ j) n m
+TraceAudit.SpinMatrix.trace_formula (a b : ℝ) (N j : ℕ) :
+  Matrix.trace (TraceAudit.SpinMatrix.G a b N ^ j) =
+    ∑ i, Polynomial.eval (↑↑i) (Polynomial.eval (Polynomial.C ↑N) (TraceAudit.SpinMatrix.band a b j 0))
+TraceAudit.SpinMatrix.powerAverage_zero (p : ℕ) :
+  Polynomial.eval 0 (TraceAudit.SpinMatrix.powerAverage p) = ↑(bernoulli p)
+TraceAudit.SpinMatrix.powerAverage_eq (p N : ℕ) :
+  ↑N * Polynomial.eval (↑N) (TraceAudit.SpinMatrix.powerAverage p) = ∑ i, ↑↑i ^ p
+TraceAudit.SpinMatrix.index_average (F : Polynomial ℝ) :
+  ∃ p, Polynomial.eval 0 p = HeunBand.mean F ∧ ∀ (N : ℕ), ↑N * Polynomial.eval (↑N) p = ∑ i, Polynomial.eval (↑↑i) F
+TraceAudit.SpinMatrix.parameter_average (F : Polynomial (Polynomial ℝ)) :
+  ∃ p,
+    Polynomial.eval 0 p = HeunBand.mean (Polynomial.eval 0 F) ∧
+      ∀ (N : ℕ), ↑N * Polynomial.eval (↑N) p = ∑ i, Polynomial.eval (↑↑i) (Polynomial.eval (Polynomial.C ↑N) F)
+TraceAudit.SpinMatrix.samples_unique {a b : ℝ} {j : ℕ} {p q : Polynomial ℝ} (hp : TraceAudit.SpinMatrix.Samples a b j p)
+  (hq : TraceAudit.SpinMatrix.Samples a b j q) : p = q
+TraceAudit.SpinMatrix.spin_interpolation (a b : ℝ) (j : ℕ) :
+  (∃! p, TraceAudit.SpinMatrix.Samples a b j p) ∧
+    ∀ (p : Polynomial ℝ),
+      TraceAudit.SpinMatrix.Samples a b j p → Polynomial.eval 0 p = HeunBand.mean (HeunBand.twalk a b j 0)
+TraceAudit.SpinMatrix.actual_spin.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) {k : ℝ}
+  (hk : 0 < k) :
+  (∃! p, TraceAudit.SpinMatrix.Samples k 1 j p) ∧
+    ∀ (p : Polynomial ℝ),
+      TraceAudit.SpinMatrix.Samples k 1 j p →
+        Polynomial.eval 0 p = TraceAudit.logCoeff j k ∧
+          TraceAudit.actualTrace e j hk =
+            TraceAudit.normalA (HeunBand.supportBox j) (HeunBand.normalCoeff j) k +
+              Polynomial.eval 0 p * Real.log (1 + k)
+TraceAudit.SpinMatrix.G_spinOperator (a b : ℝ) (N : ℕ) :
+  TraceAudit.SpinMatrix.G a b N = TraceAudit.SpinMatrix.spinOperator a b N
+TraceAudit.SpinMatrix.unnormalized_eval {a b : ℝ} {j : ℕ} {p : Polynomial ℝ}
+  (hp : TraceAudit.SpinMatrix.Samples a b j p) (N : ℕ) (hN : 0 < N) :
+  Polynomial.eval (TraceAudit.SpinMatrix.spin N) (TraceAudit.SpinMatrix.unnormalized p) =
+    Matrix.trace (TraceAudit.SpinMatrix.spinOperator a b N ^ j)
+TraceAudit.SpinMatrix.half_derivative (p : Polynomial ℝ) :
+  Polynomial.eval (-1 / 2) (Polynomial.derivative (TraceAudit.SpinMatrix.unnormalized p)) / 2 = Polynomial.eval 0 p
+TraceAudit.SpinMatrix.unnormalized_unique (a b : ℝ) (j : ℕ) :
+  ∃! q,
+    ∀ (N : ℕ),
+      0 < N →
+        Polynomial.eval (TraceAudit.SpinMatrix.spin N) q = Matrix.trace (TraceAudit.SpinMatrix.spinOperator a b N ^ j)
+TraceAudit.SpinMatrix.twalk_scale (x b : ℝ) (j : ℕ) (d : ℤ) :
+  HeunBand.twalk (b * x) b j d = Polynomial.C (b ^ j) * HeunBand.twalk x 1 j d
+TraceAudit.SpinMatrix.spin_homogeneous {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (j : ℕ) :
+  HeunBand.mean (HeunBand.twalk a b j 0) =
+    ∑ h ∈ Finset.range (j / 2 + 1), ↑(TraceAudit.mixed j h) * (a - b) ^ (j - 2 * h) * (a * b) ^ h
+TraceAudit.SpinMatrix.spin_main {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (j : ℕ) :
+  ∃ p q,
+    (∀ (N : ℕ),
+        0 < N →
+          Polynomial.eval (↑N) p = Matrix.trace (TraceAudit.SpinMatrix.spinOperator a b N ^ j) / ↑N ∧
+            Polynomial.eval (TraceAudit.SpinMatrix.spin N) q =
+              Matrix.trace (TraceAudit.SpinMatrix.spinOperator a b N ^ j)) ∧
+      (∀ (t : Polynomial ℝ),
+          (∀ (N : ℕ),
+              0 < N → Polynomial.eval (↑N) t = Matrix.trace (TraceAudit.SpinMatrix.spinOperator a b N ^ j) / ↑N) →
+            t = p) ∧
+        (∀ (t : Polynomial ℝ),
+            (∀ (N : ℕ),
+                0 < N →
+                  Polynomial.eval (TraceAudit.SpinMatrix.spin N) t =
+                    Matrix.trace (TraceAudit.SpinMatrix.spinOperator a b N ^ j)) →
+              t = q) ∧
+          Polynomial.eval (-1 / 2) (Polynomial.derivative q) / 2 = Polynomial.eval 0 p ∧
+            Polynomial.eval 0 p =
+              ∑ h ∈ Finset.range (j / 2 + 1), ↑(TraceAudit.mixed j h) * (a - b) ^ (j - 2 * h) * (a * b) ^ h
+TraceAudit.SpinMatrix.spin_quotient_zero {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {j : ℕ} {p : Polynomial ℝ}
+  (hp : TraceAudit.SpinMatrix.Samples a b j p) :
+  Polynomial.eval 0 p = Polynomial.eval 0 (TraceAudit.JetTrace.continuation (a - b) (a * b) j)
+TraceAudit.SpinMatrix.actual_spin_derivative.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ)
+  {k : ℝ} (hk : 0 < k) :
+  ∃ q,
+    (∀ (N : ℕ),
+        0 < N →
+          Polynomial.eval (TraceAudit.SpinMatrix.spin N) q =
+            Matrix.trace (TraceAudit.SpinMatrix.spinOperator k 1 N ^ j)) ∧
+      (∀ (t : Polynomial ℝ),
+          (∀ (N : ℕ),
+              0 < N →
+                Polynomial.eval (TraceAudit.SpinMatrix.spin N) t =
+                  Matrix.trace (TraceAudit.SpinMatrix.spinOperator k 1 N ^ j)) →
+            t = q) ∧
+        Polynomial.eval (-1 / 2) (Polynomial.derivative q) / 2 = TraceAudit.logCoeff j k ∧
+          TraceAudit.actualTrace e j hk =
+            TraceAudit.normalA (HeunBand.supportBox j) (HeunBand.normalCoeff j) k +
+              Polynomial.eval (-1 / 2) (Polynomial.derivative q) / 2 * Real.log (1 + k)
+TraceAudit.coord_mem_onePole : (fun k => ↑k) ∈ TraceAudit.onePoleRing
+TraceAudit.recip_mem_onePole : (fun k => (1 + ↑k)⁻¹) ∈ TraceAudit.onePoleRing
+TraceAudit.const_mem_onePole (q : ℚ) : (fun x => ↑q) ∈ TraceAudit.onePoleRing
+TraceAudit.polynomial_mem_onePole (p : Polynomial ℚ) : (fun k => (Polynomial.aeval ↑k) p) ∈ TraceAudit.onePoleRing
+TraceAudit.shift_zpow_mem_onePole (n : ℤ) : (fun k => (1 + ↑k) ^ n) ∈ TraceAudit.onePoleRing
+TraceAudit.normalA_mem_onePole (S : Finset (ℕ × ℕ)) (d : ℕ → ℕ → Polynomial ℚ) :
+  (fun k => TraceAudit.normalA S d ↑k) ∈ TraceAudit.onePoleRing
+TraceAudit.mem_onePole_iff (A : ↑TraceAudit.PositiveParam → ℝ) :
+  A ∈ TraceAudit.onePoleRing ↔ ∃ p n, ∀ (k : ↑TraceAudit.PositiveParam), A k = (Polynomial.aeval ↑k) p / (1 + ↑k) ^ n
+TraceAudit.aeval_rat_real (q : ℚ) (p : Polynomial ℚ) : (Polynomial.aeval ↑q) p = ↑(Polynomial.eval q p)
+TraceAudit.polynomial_eq_of_positive {p q : Polynomial ℚ}
+  (h : ∀ (k : ↑TraceAudit.PositiveParam), (Polynomial.aeval ↑k) p = (Polynomial.aeval ↑k) q) : p = q
+TraceAudit.onePole_fraction_eq_iff (p q : Polynomial ℚ) (m n : ℕ) :
+  (∀ (k : ↑TraceAudit.PositiveParam), (Polynomial.aeval ↑k) p / (1 + ↑k) ^ m = (Polynomial.aeval ↑k) q / (1 + ↑k) ^ n) ↔
+    p * (1 + Polynomial.X) ^ n = q * (1 + Polynomial.X) ^ m
+TraceAudit.onePole_localization : IsLocalization.Away (1 + Polynomial.X) ↥TraceAudit.onePoleRing
+TraceAudit.onePole_rat (A : ↥TraceAudit.onePoleRing) (q : ℚ) (hq : 0 < ↑q) : ∃ r, ↑A ⟨↑q, hq⟩ = ↑r
+TraceAudit.log_decomposition_unique {A D : ↥TraceAudit.onePoleRing} {B E : Polynomial ℚ}
+  (h :
+    ∀ (k : ↑TraceAudit.PositiveParam),
+      ↑A k + (Polynomial.aeval ↑k) B * Real.log (1 + ↑k) = ↑D k + (Polynomial.aeval ↑k) E * Real.log (1 + ↑k)) :
+  A = D ∧ B = E
+TraceAudit.aeval_mixedPoly (j : ℕ) (b : ℕ → ℚ) (k : ℝ) :
+  (Polynomial.aeval k) (TraceAudit.mixedPoly j b) =
+    ∑ i ∈ Finset.range (j / 2 + 1), ↑(b i) * (k - 1) ^ (j - 2 * i) * k ^ i
+TraceAudit.mixedPoly_unique {j : ℕ} {b c : ℕ → ℚ} (he : TraceAudit.mixedPoly j b = TraceAudit.mixedPoly j c) (h : ℕ)
+  (hh : 2 * h ≤ j) : b h = c h
+TraceAudit.mixed_unique_on_positive {j : ℕ} {b c : ℕ → ℚ}
+  (h :
+    ∀ (k : ℝ),
+      0 < k →
+        ∑ i ∈ Finset.range (j / 2 + 1), ↑(b i) * (k - 1) ^ (j - 2 * i) * k ^ i =
+          ∑ i ∈ Finset.range (j / 2 + 1), ↑(c i) * (k - 1) ^ (j - 2 * i) * k ^ i)
+  (i : ℕ) : 2 * i ≤ j → b i = c i
+TraceAudit.actual_decomposition.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ)
+  (k : ↑TraceAudit.PositiveParam) :
+  TraceAudit.actualTrace e j ⋯ =
+    ↑(TraceAudit.rationalPart j) k +
+      (Polynomial.aeval ↑k) (TraceAudit.mixedPoly j (TraceAudit.mixed j)) * Real.log (1 + ↑k)
+TraceAudit.actual_decomposition_unique.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ) :
+  ∃! pair,
+    ∀ (k : ↑TraceAudit.PositiveParam),
+      TraceAudit.actualTrace e j ⋯ = ↑pair.1 k + (Polynomial.aeval ↑k) pair.2 * Real.log (1 + ↑k)
+TraceAudit.actual_mixed_unique.{u_1} {ι : Type u_1} (e : HilbertBasis ι ℝ TraceAudit.Space) (j : ℕ)
+  (A : ↥TraceAudit.onePoleRing) (b : ℕ → ℚ)
+  (h :
+    ∀ (k : ↑TraceAudit.PositiveParam),
+      TraceAudit.actualTrace e j ⋯ =
+        ↑A k + (∑ i ∈ Finset.range (j / 2 + 1), ↑(b i) * (↑k - 1) ^ (j - 2 * i) * ↑k ^ i) * Real.log (1 + ↑k)) :
+  A = TraceAudit.rationalPart j ∧ ∀ (i : ℕ), 2 * i ≤ j → b i = TraceAudit.mixed j i ∧ 0 < b i
+TraceAudit.ordered_trace {k : ℝ} (hk : 0 < k) :
+  ∃ e a z,
+    StrictMono z ∧
+      (∀ (n : ℕ),
+          0 < z n ∧
+            ↑n * (↑n + 1) < z n ∧
+              a n ≠ 0 ∧ (TraceAudit.kernelOp 0 hk) (e n) = a n • e n ∧ (e n, z n • e n) ∈ (TraceAudit.heun hk).graph) ∧
+        ∀ (j : ℕ),
+          (Summable fun n => ‖z n ^ j * a n ^ 2‖) ∧
+            TraceAudit.normS1 (TraceAudit.actualProduct j hk) = ∑' (n : ℕ), ‖z n ^ j * a n ^ 2‖ ∧
+              TraceAudit.M j hk = k * ∑' (n : ℕ), z n ^ j * a n ^ 2
+TraceAudit.ideal_spin_derivative {k : ℝ} (j : ℕ) (hk : 0 < k) :
+  ∃ q,
+    (∀ (N : ℕ),
+        0 < N →
+          Polynomial.eval (TraceAudit.SpinMatrix.spin N) q =
+            Matrix.trace (TraceAudit.SpinMatrix.spinOperator k 1 N ^ j)) ∧
+      (∀ (t : Polynomial ℝ),
+          (∀ (N : ℕ),
+              0 < N →
+                Polynomial.eval (TraceAudit.SpinMatrix.spin N) t =
+                  Matrix.trace (TraceAudit.SpinMatrix.spinOperator k 1 N ^ j)) →
+            t = q) ∧
+        Polynomial.eval (-1 / 2) (Polynomial.derivative q) / 2 = TraceAudit.logCoeff j k ∧
+          TraceAudit.M j hk =
+            TraceAudit.normalA (HeunBand.supportBox j) (HeunBand.normalCoeff j) k +
+              Polynomial.eval (-1 / 2) (Polynomial.derivative q) / 2 * Real.log (1 + k)

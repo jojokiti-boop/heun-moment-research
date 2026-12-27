@@ -1,0 +1,196 @@
+name = "TraceAudit"
+version = "0.4.0"
+defaultTargets = ["Review4"]
+
+[[require]]
+name = "mathlib"
+path = ".lake/packages/mathlib"
+
+[[lean_lib]]
+name = "TraceAudit"
+
+[[lean_lib]]
+name = "Mean"
+
+[[lean_lib]]
+name = "Lift"
+
+[[lean_lib]]
+name = "ModThree"
+
+[[lean_lib]]
+name = "Positive"
+
+[[lean_lib]]
+name = "Expansion"
+
+[[lean_lib]]
+name = "Mixed"
+
+[[lean_lib]]
+name = "Normal"
+
+[[lean_lib]]
+name = "Jet"
+
+[[lean_lib]]
+name = "Sign"
+
+[[lean_lib]]
+name = "Precision"
+
+[[lean_lib]]
+name = "Diagonal"
+
+[[lean_lib]]
+name = "DiagonalPower"
+
+[[lean_lib]]
+name = "Band"
+
+[[lean_lib]]
+name = "BandOrder"
+
+[[lean_lib]]
+name = "Radial"
+
+[[lean_lib]]
+name = "Laurent"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Gauge"
+
+[[lean_lib]]
+name = "RadialSeries"
+
+[[lean_lib]]
+name = "BandTrace"
+
+[[lean_lib]]
+name = "GaugeUnit"
+
+[[lean_lib]]
+name = "GaugeODE"
+
+[[lean_lib]]
+name = "GaugePower"
+
+[[lean_lib]]
+name = "GaugeStep"
+
+[[lean_lib]]
+name = "GaugeTop"
+
+[[lean_lib]]
+name = "TracePair"
+
+[[lean_lib]]
+name = "Kernels"
+
+[[lean_lib]]
+name = "Operator"
+
+[[lean_lib]]
+name = "Representatives"
+
+[[lean_lib]]
+name = "TraceCyclic"
+
+[[lean_lib]]
+name = "SymmetricKernel"
+
+[[lean_lib]]
+name = "RegularCore"
+
+[[lean_lib]]
+name = "Main"
+
+[[lean_lib]]
+name = "BaseFlux"
+
+[[lean_lib]]
+name = "BoundFlux"
+
+[[lean_lib]]
+name = "GreenFlux"
+
+[[lean_lib]]
+name = "Inclusion"
+
+[[lean_lib]]
+name = "FullGraph"
+
+[[lean_lib]]
+name = "Commutation"
+
+[[lean_lib]]
+name = "Actual"
+
+[[lean_lib]]
+name = "Review3"
+
+[[lean_lib]]
+name = "Spectral3"
+
+[[lean_lib]]
+name = "KernelCompact"
+
+[[lean_lib]]
+name = "KernelInjective"
+
+[[lean_lib]]
+name = "GraphCriterion"
+
+[[lean_lib]]
+name = "SpectralBasis"
+
+[[lean_lib]]
+name = "DomainEquiv"
+
+[[lean_lib]]
+name = "PowerGraph"
+
+[[lean_lib]]
+name = "DiagDomain"
+
+[[lean_lib]]
+name = "Nuclear"
+
+[[lean_lib]]
+name = "STrace"
+
+[[lean_lib]]
+name = "CxBridge"
+
+[[lean_lib]]
+name = "Unique"
+
+[[lean_lib]]
+name = "Simple"
+
+[[lean_lib]]
+name = "FormBounds"
+
+[[lean_lib]]
+name = "Review4"
+
+[[lean_lib]]
+name = "Spin4"
+
+[[lean_lib]]
+name = "DiagonalNorm"
+
+[[lean_lib]]
+name = "IdealMain"
+
+[[lean_lib]]
+name = "Ordering"
+
+[[lean_lib]]
+name = "NormLaws"
+
+[[lean_lib]]
+name = "SpinMatrix"

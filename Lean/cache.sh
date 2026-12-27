@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+lake build cache
+for dir in .lake/packages/*; do
+  case "$dir" in */mathlib) continue;; esac
+  mkdir -p .lake/packages/mathlib/.lake/packages
+  dest=".lake/packages/mathlib/.lake/packages/${dir##*/}"
+  test -d "$dest" || ln -s "$PWD/$dir" "$dest"
+done
+lake env sh -ec 'cd .lake/packages/mathlib
+exec .lake/build/bin/cache --repo=leanprover-community/mathlib4 get Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.Polynomial.Derivative Mathlib.Analysis.Calculus.Deriv.ZPow Mathlib.Analysis.Calculus.ParametricIntegral Mathlib.Analysis.InnerProductSpace.Adjoint Mathlib.Analysis.InnerProductSpace.LinearPMap Mathlib.Analysis.InnerProductSpace.Spectrum Mathlib.Analysis.InnerProductSpace.l2Space Mathlib.Analysis.Normed.Operator.Compact.Basic Mathlib.Analysis.SpecialFunctions.Integrability.Basic Mathlib.Analysis.SpecialFunctions.Integrals.Basic Mathlib.Analysis.SpecialFunctions.Log.Basic Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Data.Rat.Cast.Order Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.AlgebraicClosure Mathlib.LinearAlgebra.Matrix.Notation Mathlib.LinearAlgebra.Matrix.Trace Mathlib.MeasureTheory.Constructions.UnitInterval Mathlib.MeasureTheory.Function.ContinuousMapDense Mathlib.MeasureTheory.Function.L2Space Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions Mathlib.MeasureTheory.Integral.DominatedConvergence Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm Mathlib.MeasureTheory.Integral.Prod Mathlib.MeasureTheory.Measure.SeparableMeasure Mathlib.NumberTheory.Bernoulli Mathlib.NumberTheory.Transcendental.Lindemann.Basic Mathlib.Order.OrderIsoNat Mathlib.RingTheory.Algebraic.Basic Mathlib.RingTheory.Polynomial.Pochhammer Mathlib.RingTheory.Polynomial.Tower Mathlib.RingTheory.PowerSeries.Derivative Mathlib.RingTheory.PowerSeries.NoZeroDivisors Mathlib.Tactic.FieldSimp Mathlib.Tactic.Linarith Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Positivity Mathlib.Tactic.Ring Mathlib.Topology.CompactOpen Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli Mathlib.Topology.ContinuousMap.Weierstrass'

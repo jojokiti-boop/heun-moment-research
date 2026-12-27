@@ -1,0 +1,90 @@
+{
+  "version": "1.3.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "scope": "leanprover-community",
+      "name": "plausible",
+      "dir": ".lake/packages/plausible",
+      "inherited": true,
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "leanprover-community",
+      "name": "LeanSearchClient",
+      "dir": ".lake/packages/LeanSearchClient",
+      "inherited": true,
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "leanprover-community",
+      "name": "importGraph",
+      "dir": ".lake/packages/importGraph",
+      "inherited": true,
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "leanprover-community",
+      "name": "proofwidgets",
+      "dir": ".lake/packages/proofwidgets",
+      "inherited": true,
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.lean"
+    },
+    {
+      "type": "path",
+      "scope": "leanprover-community",
+      "name": "aesop",
+      "dir": ".lake/packages/aesop",
+      "inherited": true,
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "leanprover-community",
+      "name": "Qq",
+      "dir": ".lake/packages/Qq",
+      "inherited": true,
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "leanprover-community",
+      "name": "batteries",
+      "dir": ".lake/packages/batteries",
+      "inherited": true,
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "leanprover",
+      "name": "Cli",
+      "dir": ".lake/packages/Cli",
+      "inherited": true,
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "mathlib",
+      "dir": ".lake/packages/mathlib",
+      "inherited": false,
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.lean"
+    }
+  ],
+  "name": "TraceAudit",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}
