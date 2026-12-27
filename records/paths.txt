@@ -1,0 +1,40 @@
+TraceAudit.actual_main -> TraceAudit.classical_graph -> TraceAudit.domain_iff
+TraceAudit.actual_main -> TraceAudit.power_kernel -> TraceAudit.regular_heun -> TraceAudit.regular_inclusion
+TraceAudit.actual_main -> TraceAudit.heun_selfadjoint
+TraceAudit.actual_main -> TraceAudit.power_kernel
+TraceAudit.actual_main -> TraceAudit.weighted_graph -> TraceAudit.square_range
+TraceAudit.actual_main -> TraceAudit.actualProduct -> TraceAudit.actualProduct._proof_1 -> TraceAudit.weighted_eq
+TraceAudit.actual_main -> TraceAudit.actual_trace_mixed
+TraceAudit.actual_main -> TraceAudit.actual_classification -> TraceAudit.trace_classification
+TraceAudit.actual_main -> TraceAudit.power_kernel -> TraceAudit.kernel_graph_step
+TraceAudit.actual_main -> TraceAudit.actual_classification -> TraceAudit.trace_classification -> TraceAudit.trace_exact -> TraceAudit.trace_integral
+TraceAudit.actual_main -> TraceAudit.actual_trace_mixed -> TraceAudit.trace_mixed -> TraceAudit.actual_logCoeff
+TraceAudit.actual_classification -> TraceAudit.actualTrace_eq -> TraceAudit.actual_eq -> TraceAudit.weighted_eq -> TraceAudit.weighted_graph
+TraceAudit.actual_classification -> TraceAudit.trace_classification
+TraceAudit.actual_classification -> TraceAudit.trace_classification -> TraceAudit.scalarClassification
+TraceAudit.spectral_main -> TraceAudit.heun_basis -> TraceAudit.kernel_injective
+TraceAudit.spectral_main -> TraceAudit.heun_basis -> TraceAudit.kernel_compact
+TraceAudit.spectral_main -> TraceAudit.heun_basis -> TraceAudit.joint_basis
+TraceAudit.spectral_main -> TraceAudit.heun_basis -> TraceAudit.bounded_commute -> TraceAudit.domain_action
+TraceAudit.spectral_main -> TraceAudit.diag_domain
+TraceAudit.spectral_main -> TraceAudit.diag_graph
+TraceAudit.spectral_main -> TraceAudit.diag_sum
+TraceAudit.spectral_main -> TraceAudit.eigen_trace
+TraceAudit.spectral_main -> TraceAudit.actual_classification
+TraceAudit.commutes_powers -> TraceAudit.commutes_full
+TraceAudit.commutes_powers -> TraceAudit.commutes_full -> TraceAudit.domain_action -> TraceAudit.kernel_first_selfadjoint
+TraceAudit.ideal_main -> TraceAudit.real_ideal
+TraceAudit.ideal_main -> TraceAudit.complex_ideal
+TraceAudit.ideal_main -> TraceAudit.cx_direct_graph
+TraceAudit.ideal_main -> TraceAudit.actual_trace_mixed
+TraceAudit.ideal_main -> TraceAudit.actual_classification
+TraceAudit.complex_ideal -> TraceAudit.trace_bridge
+TraceAudit.complex_ideal -> TraceAudit.trace_bridge -> TraceAudit.ideal_nuclear
+TraceAudit.complex_ideal -> TraceAudit.nuclear_tendsto
+TraceAudit.ideal_unique -> TraceAudit.actual_decomposition_unique
+TraceAudit.ideal_unique -> TraceAudit.actual_decomposition_unique -> TraceAudit.log_decomposition_unique
+TraceAudit.ordered_trace -> TraceAudit.heun_ordered_basis
+TraceAudit.ordered_trace -> TraceAudit.heun_ordered_basis -> TraceAudit.heun_minmax
+TraceAudit.ordered_trace -> TraceAudit.normS1_diagonal
+TraceAudit.ideal_spin_derivative -> TraceAudit.SpinMatrix.actual_spin_derivative
+Selected reference paths PASS
